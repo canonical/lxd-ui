@@ -25,6 +25,11 @@ const StopInstanceBtn: FC<Props> = ({ instance }) => {
   // A frozen instance can only be stopped with force
   const isFrozen = isInstanceFrozen(instance);
   const [isForce, setForce] = useState(isFrozen);
+  const [prevIsFrozen, setPrevIsFrozen] = useState(isFrozen);
+  if (isFrozen !== prevIsFrozen) {
+    setPrevIsFrozen(isFrozen);
+    setForce(isFrozen);
+  }
   const queryClient = useQueryClient();
   const { canUpdateInstanceState } = useInstanceEntitlements();
   const isForceRef = useRef(isForce);
@@ -34,10 +39,6 @@ const StopInstanceBtn: FC<Props> = ({ instance }) => {
   useEffect(() => {
     isForceRef.current = isForce;
   }, [isForce]);
-
-  useEffect(() => {
-    setForce(isFrozen);
-  }, [isFrozen]);
 
   const clearCache = () => {
     queryClient.invalidateQueries({

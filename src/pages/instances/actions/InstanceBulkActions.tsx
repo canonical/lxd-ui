@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC } from "react";
+import { useState, type FC } from "react";
 import { updateInstanceBulkAction } from "api/instances";
 import { useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "util/queryKeys";
@@ -37,10 +37,11 @@ const InstanceBulkActions: FC<Props> = ({ instances, onStart, onFinish }) => {
     instances.filter(canUpdateInstanceState),
   );
   const [isForce, setForce] = useState(isForceDefault);
-
-  useEffect(() => {
+  const [prevIsForceDefault, setPrevIsForceDefault] = useState(isForceDefault);
+  if (isForceDefault !== prevIsForceDefault) {
+    setPrevIsForceDefault(isForceDefault);
     setForce(isForceDefault);
-  }, [isForceDefault]);
+  }
 
   const clearCache = () => {
     queryClient.invalidateQueries({
