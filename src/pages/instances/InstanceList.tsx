@@ -1,4 +1,5 @@
 import { useEffect, useState, type FC } from "react";
+import { getCreateRestriction } from "util/projects";
 import {
   Button,
   Col,
@@ -88,6 +89,7 @@ import InstanceEmptyState from "pages/instances/InstanceEmptyState";
 import ProjectRichChip from "pages/projects/ProjectRichChip";
 import { ROOT_PATH } from "util/rootPath";
 import DsIcon from "components/DsIcon";
+import { InstanceRichChip } from "pages/instances/InstanceRichChip";
 
 const loadHidden = () => {
   const saved = localStorage.getItem("instanceListHiddenColumns");
@@ -557,6 +559,12 @@ const InstanceList: FC = () => {
                   "u-no-margin--bottom",
                 )}
                 instance={instance}
+                instanceLink={
+                  <InstanceRichChip
+                    instanceName={instance.name}
+                    projectName={instance.project}
+                  />
+                }
               />
             ),
             role: "cell",
@@ -641,9 +649,12 @@ const InstanceList: FC = () => {
 
   const projectForCreation = isAllProjects ? defaultProject : project;
   const projectForCreationName = projectForCreation?.name ?? "default";
-  const createInstanceRestriction = canCreateInstances(projectForCreation)
-    ? ""
-    : `You do not have permission to create instances in project ${projectForCreationName}`;
+  const createInstanceRestriction = getCreateRestriction({
+    canCreate: canCreateInstances(projectForCreation),
+    isAllProjects,
+    noPermissionMessage: `You do not have permission to create instances in project ${projectForCreationName}`,
+    selectProjectMessage: "Select a project to create an instance",
+  });
 
   return (
     <>

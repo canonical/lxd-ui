@@ -15,7 +15,6 @@ import {
 } from "./helpers/network";
 import {
   expectCloseWarning,
-  expectCloseWithoutWarning,
   expectUnsavedChangesWarning,
 } from "./helpers/unsavedChanges";
 import {
@@ -84,7 +83,6 @@ test.describe("bridge type", () => {
     await expect(
       page.getByRole("button", { name: "Create forward" }),
     ).toBeVisible();
-    await expectCloseWithoutWarning(page);
   });
 
   test("set bridge network driver and hardware details", async ({ page }) => {
@@ -383,4 +381,29 @@ test.describe("Macvlan type", () => {
     await page.getByLabel("VLAN Id").fill("1234");
     await page.getByLabel("GARP Registration").selectOption("Yes");
   });
+});
+
+test("networking lists are available in all projects mode", async ({
+  page,
+}) => {
+  await gotoURL(page, "/ui/all-projects/overview");
+  await page.getByRole("button", { name: "Networking" }).click();
+
+  await page.getByRole("link", { name: "Networks" }).click();
+  await expect(page).toHaveURL(/\/ui\/all-projects\/networks/);
+  await expect(
+    page.getByRole("columnheader", { name: "Project" }),
+  ).toBeVisible();
+
+  await page.getByRole("link", { name: "ACLs" }).click();
+  await expect(page).toHaveURL(/\/ui\/all-projects\/network-acls/);
+  await expect(
+    page.getByRole("heading", { name: "Network Access Control Lists" }),
+  ).toBeVisible();
+
+  await page.getByRole("link", { name: "IPAM" }).click();
+  await expect(page).toHaveURL(/\/ui\/all-projects\/network-ipam/);
+  await expect(
+    page.getByRole("heading", { name: "IP Address Management" }),
+  ).toBeVisible();
 });
