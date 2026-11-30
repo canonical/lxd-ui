@@ -1,0 +1,37 @@
+.details-table {
+  thead th {
+    font-size: 1rem;
+    font-weight: $font-weight-bold;
+    line-height: 1.5rem;
+    text-transform: none;
+  }
+
+  td {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+.details-list {
+  display: grid;
+  gap: $spv--large $sph--large;
+  grid-template-columns: minmax(0, 1fr);
+
+  .details-list-row {
+    align-items: first baseline;
+    display: grid;
+    gap: $sph--large;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  dt,
+  dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  dt {
+    font-weight: normal;
+  }
+}
