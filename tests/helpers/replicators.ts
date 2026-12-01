@@ -142,11 +142,11 @@ export const runReplicatorFromDetailPage = async (
   const runDialog = page.getByRole("dialog", { name: `${mode} replicator` });
   await expect(runDialog).toBeVisible();
   await expect(
-    runDialog.getByText(`Project ${project} is in leader mode`),
+    runDialog.getByText(`Confirming that project ${project} is in leader mode`),
   ).toBeVisible();
   await expect(
     runDialog.getByText(
-      `Target cluster using link ${clusterLink} is reachable`,
+      `Confirming that cluster link ${clusterLink} is reachable`,
     ),
   ).toBeVisible();
   await runDialog.getByRole("button", { name: mode }).click();
@@ -169,11 +169,13 @@ export const testLeaderPreflightChecks = async (
   await openReplicatorRunModal(page, replicatorName);
   const dialog = page.getByRole("dialog", { name: "Run replicator" });
   await expect(
-    dialog.getByText(`Project ${projectName} is in leader mode`),
+    dialog.getByText(
+      `Confirming that project ${projectName} is in leader mode`,
+    ),
   ).toBeVisible();
   await expect(
     dialog.getByText(
-      `Target cluster using link ${clusterLinkName} is reachable`,
+      `Confirming that cluster link ${clusterLinkName} is reachable`,
     ),
   ).toBeVisible();
   await expect(
@@ -193,7 +195,9 @@ export const testStandbyPreflightChecks = async (
   await openReplicatorRunModal(page, replicatorName, "Restore");
   const dialog = page.getByRole("dialog", { name: "Restore replicator" });
   await expect(
-    dialog.getByText(`Project ${projectName} is in standby mode`),
+    dialog.getByText(
+      `Confirming that project ${projectName} is in standby mode`,
+    ),
   ).toBeVisible();
   await expect(
     dialog.getByText(
@@ -202,7 +206,7 @@ export const testStandbyPreflightChecks = async (
   ).toBeVisible();
   await expect(
     dialog.getByText(
-      `Target cluster using link ${clusterLinkName} is reachable`,
+      `Confirming that cluster link ${clusterLinkName} is reachable`,
     ),
   ).toBeVisible();
   await expect(

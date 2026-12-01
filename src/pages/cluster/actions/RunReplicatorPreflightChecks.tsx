@@ -50,7 +50,7 @@ const RunReplicatorPreflightChecks: FC<Props> = ({
     id: "project-mode",
     label: projectMode ? (
       <>
-        Project{" "}
+        Confirming that project{" "}
         <ProjectRichChip
           projectName={replicator.project}
           urlSuffix="/configuration/replication"
@@ -137,7 +137,7 @@ const RunReplicatorPreflightChecks: FC<Props> = ({
     id: "cluster-link-reachable",
     label: (
       <>
-        Target cluster using link{" "}
+        Confirming that cluster link{" "}
         <ClusterLinkRichChip clusterLink={replicator.config?.cluster} /> is
         reachable
       </>
