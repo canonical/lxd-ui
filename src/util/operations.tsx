@@ -63,10 +63,6 @@ export const getVolumeSnapshotName = (operation?: LxdOperation): string => {
   return "";
 };
 
-const getProjectParam = (url?: string): string =>
-  (url && new URL(url, "http://localhost").searchParams.get("project")) ||
-  "default";
-
 export const getProjectName = (operation?: LxdOperation): string => {
   const urls = getOperationEntityUrls(operation, [
     ...(operation?.resources?.instances || []),
@@ -76,8 +72,11 @@ export const getProjectName = (operation?: LxdOperation): string => {
   const instanceUrl = urls
     .filter((url) => url.startsWith("/1.0/instances/"))
     .pop();
+  const url = imageUrl ?? instanceUrl ?? "";
 
-  return getProjectParam(imageUrl ?? instanceUrl);
+  return (
+    new URL(url, "http://localhost").searchParams.get("project") || "default"
+  );
 };
 
 export const getFingerprint = (result: LxdEvent | LxdOperation): string => {
