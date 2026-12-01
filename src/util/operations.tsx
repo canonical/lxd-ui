@@ -63,42 +63,21 @@ export const getVolumeSnapshotName = (operation?: LxdOperation): string => {
   return "";
 };
 
+const getProjectParam = (url?: string): string =>
+  (url && new URL(url, "http://localhost").searchParams.get("project")) ||
+  "default";
+
 export const getProjectName = (operation?: LxdOperation): string => {
-  // the url can be
-  // /1.0/images/<image_fingerprint>?project=<project_name>
-  // /1.0/instances/<instance_name>?project=<project_name>
-  // /1.0/instances/<instance_name>?other=params&project=<project_name>
-  // /1.0/instances/<instance_name>?other=params&project=<project_name>&other=params
-  // when no project parameter is present, the project will be "default"
-
-  if (!operation) {
-    return "default";
-  }
-
   const urls = getOperationEntityUrls(operation, [
-    ...(operation.resources?.instances || []),
-    ...(operation.resources?.images || []),
+    ...(operation?.resources?.instances || []),
+    ...(operation?.resources?.images || []),
   ]);
-  if (urls.length === 0) {
-    return "default";
-  }
+  const imageUrl = urls.filter((url) => url.startsWith("/1.0/images/")).pop();
+  const instanceUrl = urls
+    .filter((url) => url.startsWith("/1.0/instances/"))
+    .pop();
 
-  const imageURLs = urls.filter((item) => item.startsWith("/1.0/images/"));
-  if (imageURLs.length > 0) {
-    return (
-      imageURLs
-        .map((item) => item.split("project=")[1])
-        .pop()
-        ?.split("&")[0] ?? "default"
-    );
-  }
-  return (
-    urls
-      .filter((item) => item.startsWith("/1.0/instances/"))
-      .map((item) => item.split("project=")[1])
-      .pop()
-      ?.split("&")[0] ?? "default"
-  );
+  return getProjectParam(imageUrl ?? instanceUrl);
 };
 
 export const getFingerprint = (result: LxdEvent | LxdOperation): string => {

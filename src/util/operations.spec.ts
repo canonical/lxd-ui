@@ -159,6 +159,59 @@ describe("getProjectName", () => {
 
     expect(name).toBe("target");
   });
+
+  it.each([
+    ["a%26b", "a&b"],
+    ["dev%3Aeu", "dev:eu"],
+    ["50%25", "50%"],
+    ["c%2B%2B", "c++"],
+    ["q%3F%3D%23", "q?=#"],
+  ])(
+    "decodes the encoded project name %s from an instance operation",
+    (encoded, decoded) => {
+      const operation = craftOperation(
+        [],
+        `/1.0/instances/testInstance3?project=${encoded}`,
+      );
+      const name = getProjectName(operation);
+
+      expect(name).toBe(decoded);
+    },
+  );
+
+  it("decodes the encoded project name from an image operation", () => {
+    const operation = craftOperation(
+      [],
+      "/1.0/images/333449f566531c586d405772afaf9ced7eb9c2ca2f191d487c63b170f62b3172?project=img%26proj",
+    );
+    const name = getProjectName(operation);
+
+    expect(name).toBe("img&proj");
+  });
+
+  it("falls back to the default project when the project parameter is empty", () => {
+    const operation = craftOperation(
+      [],
+      "/1.0/instances/testInstance4?project=",
+    );
+    const name = getProjectName(operation);
+
+    expect(name).toBe("default");
+  });
+
+  it("reads only the project parameter and ignores similarly named ones", () => {
+    const operation = craftOperation(
+      [],
+      "/1.0/instances/testInstance5?xproject=wrong&project=right",
+    );
+    const name = getProjectName(operation);
+
+    expect(name).toBe("right");
+  });
+
+  it("falls back to the default project when there is no operation", () => {
+    expect(getProjectName(undefined)).toBe("default");
+  });
 });
 
 describe("getInstanceSnapshotName", () => {
