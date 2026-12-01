@@ -21,12 +21,28 @@
 }
 
 .replicator-detail {
-  th {
-    width: 33%;
+  table:not(.details-table) {
+    th {
+      width: 33%;
+    }
+
+    td:not(.status-cell) {
+      padding-left: 1.8rem;
+    }
   }
 
-  td:not(.status-cell) {
-    padding-left: 1.8rem;
+  h5 {
+    text-transform: uppercase;
+  }
+
+  .details-list-row {
+    dt .explanation-tooltip-wrapper {
+      display: inline;
+
+      .explanation-tooltip-icon {
+        margin-left: $sph--small;
+      }
+    }
   }
 }
 
