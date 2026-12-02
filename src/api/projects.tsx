@@ -17,6 +17,7 @@ const projectEntitlements = [
   "can_create_storage_buckets",
   "can_delete",
   "can_edit",
+  "can_view_instances",
 ];
 
 export const fetchProjects = async (

@@ -30,10 +30,12 @@ test("Replicator", async ({ page }, testInfo) => {
   const replicatorRow = page.getByRole("row").filter({ hasText: replicator });
   await replicatorRow.getByRole("link", { name: replicator }).click();
   await expect(page.getByRole("heading", { name: "General" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Target" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sync" })).toBeVisible();
-  await expect(page.getByRole("cell", { name: project })).toBeVisible();
-  await expect(page.getByRole("cell", { name: clusterLink })).toBeVisible();
+  await expect(page.getByRole("gridcell", { name: "Leader" })).toBeVisible();
+  await expect(page.getByRole("gridcell", { name: clusterLink })).toBeVisible();
+  await expect(
+    page.getByRole("gridcell", { name: "Not configured" }),
+  ).toBeVisible();
 
   // Edit replicator from detail page before running it.
   const updatedDescription = "Replication schedule updated by Replicator test";
@@ -46,9 +48,11 @@ test("Replicator", async ({ page }, testInfo) => {
     updatedSchedule,
   );
   await expect(
-    page.getByRole("cell", { name: updatedDescription }),
+    page.getByRole("gridcell", { name: updatedDescription }),
   ).toBeVisible();
-  await expect(page.getByRole("cell", { name: updatedSchedule })).toBeVisible();
+  await expect(
+    page.getByRole("gridcell", { name: updatedSchedule }),
+  ).toBeVisible();
 
   await runReplicatorFromDetailPage(
     page,

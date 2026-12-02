@@ -21,7 +21,7 @@
 }
 
 .replicator-detail {
-  table:not(.details-table) {
+  .replicator-sync {
     th {
       width: 33%;
     }
@@ -31,18 +31,26 @@
     }
   }
 
-  h5 {
-    text-transform: uppercase;
-  }
+  .replicator-general {
+    margin-bottom: $spv--x-large;
 
-  .details-list-row {
-    dt .explanation-tooltip-wrapper {
+    .description {
+      @include u-line-clamp-truncate(3);
+    }
+
+    // Keep the help icon next to the last word when a label wraps.
+    .explanation-tooltip-wrapper {
       display: inline;
 
       .explanation-tooltip-icon {
         margin-left: $sph--small;
       }
     }
+  }
+
+  // Pragma h5 style, remove after the Pragma migration (WD-38790).
+  h5 {
+    text-transform: uppercase;
   }
 }
 

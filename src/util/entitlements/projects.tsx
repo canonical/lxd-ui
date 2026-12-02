@@ -74,6 +74,13 @@ export const useProjectEntitlements = () => {
       project?.access_entitlements,
     ) || hasEntitlement(isFineGrained, "admin", project?.access_entitlements);
 
+  const canViewInstances = (project?: LxdProject) =>
+    hasEntitlement(
+      isFineGrained,
+      "can_view_instances",
+      project?.access_entitlements,
+    );
+
   return {
     canCreateImageAliases,
     canCreateImages,
@@ -86,5 +93,6 @@ export const useProjectEntitlements = () => {
     canDeleteProject,
     canEditProject,
     canCreateReplicators,
+    canViewInstances,
   };
 };
