@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">86.55% </span>
+                <span class="strong">73.94% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>103/119</span>
+                <span class='fraction'>88/119</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>11/11</span>
+                <span class='fraction'>9/9</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">56.25% </span>
+                <span class="strong">43.75% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>9/16</span>
+                <span class='fraction'>7/16</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">84.37% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>96/96</span>
+                <span class='fraction'>81/96</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line high'></div>
+    <div class='status-line medium'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -187,33 +187,33 @@
 <span class="cline-any cline-yes">75x</span>
 <span class="cline-any cline-yes">87x</span>
 <span class="cline-any cline-yes">87x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">87x</span>
 <span class="cline-any cline-yes">87x</span>
-<span class="cline-any cline-yes">44x</span>
-<span class="cline-any cline-yes">44x</span>
-<span class="cline-any cline-yes">44x</span>
-<span class="cline-any cline-yes">44x</span>
-<span class="cline-any cline-yes">44x</span>
-<span class="cline-any cline-yes">44x</span>
-<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-yes">42x</span>
+<span class="cline-any cline-yes">42x</span>
+<span class="cline-any cline-yes">42x</span>
+<span class="cline-any cline-yes">42x</span>
+<span class="cline-any cline-yes">42x</span>
+<span class="cline-any cline-yes">42x</span>
+<span class="cline-any cline-yes">42x</span>
 <span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-yes">44x</span>
-<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-yes">42x</span>
+<span class="cline-any cline-yes">42x</span>
 <span class="cline-any cline-yes">87x</span>
 <span class="cline-any cline-yes">87x</span>
 <span class="cline-any cline-yes">21x</span>
@@ -282,22 +282,22 @@ export const fetchClusterLinks = <span class="fstat-no" title="function not cove
     });
 };
 &nbsp;
-export const fetchClusterLink = <span class="fstat-no" title="function not covered" >async (</span>
-  link: string,
-  isFineGrained: boolean | null,
-): Promise&lt;LxdClusterLink&gt; =&gt; {
-  const params = <span class="cstat-no" title="statement not covered" >new URLSearchParams();</span>
-<span class="cstat-no" title="statement not covered" >  params.set("recursion", "2");</span>
-<span class="cstat-no" title="statement not covered" >  addEntitlements(params, isFineGrained, clusterLinkEntitlements);</span>
-&nbsp;
-<span class="cstat-no" title="statement not covered" >  return fetch(</span>
-    `${ROOT_PATH}/1.0/cluster/links/${encodeURIComponent(link)}?${params.toString()}`,
-  )
-    .then(handleResponse)
-    .then((data: LxdApiResponse&lt;LxdClusterLink&gt;) =&gt; {
-<span class="cstat-no" title="statement not covered" >      return data.metadata;</span>
-    });
-};
+export const fetchClusterLink = <span class="fstat-no" title="function not covered" ><span class="fstat-no" title="function not covered" >async (</span></span>
+<span class="cstat-no" title="statement not covered" >  link: string,</span>
+<span class="cstat-no" title="statement not covered" >  isFineGrained: boolean | null,</span>
+<span class="cstat-no" title="statement not covered" >): Promise&lt;LxdClusterLink&gt; =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >  const params = <span class="cstat-no" title="statement not covered" >new URLSearchParams();</span></span>
+<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" >  params.set("recursion", "2");</span></span>
+<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" >  addEntitlements(params, isFineGrained, clusterLinkEntitlements);</span></span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" >  return fetch(</span></span>
+<span class="cstat-no" title="statement not covered" >    `${ROOT_PATH}/1.0/cluster/links/${encodeURIComponent(link)}?${params.toString()}`,</span>
+<span class="cstat-no" title="statement not covered" >  )</span>
+<span class="cstat-no" title="statement not covered" >    .then(handleResponse)</span>
+<span class="cstat-no" title="statement not covered" >    .<span class="fstat-no" title="function not covered" >then((d</span>ata: LxdApiResponse&lt;LxdClusterLink&gt;) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" >      return data.metadata;</span></span>
+<span class="cstat-no" title="statement not covered" >    });</span>
+<span class="cstat-no" title="statement not covered" >};</span>
 &nbsp;
 export const fetchClusterLinkState = <span class="fstat-no" title="function not covered" >async (</span>
   link: string,
@@ -358,7 +358,7 @@ export const deleteClusterLink = <span class="fstat-no" title="function not cove
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-02T15:54:52.928Z
+                at 2026-12-02T16:18:12.984Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
