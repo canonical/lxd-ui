@@ -1,18 +1,16 @@
 import type { FC } from "react";
-import { ContextualMenu, Spinner } from "@canonical/react-components";
+import { Spinner } from "@canonical/react-components";
+import OverflowList from "components/OverflowList";
 import UsedByItem from "components/UsedByItem";
-import ResourceLink from "components/ResourceLink";
 import { useLoadVolumes } from "context/useVolumes";
 import { useProjectsProfiles } from "context/useProfiles";
 import type { LxdDiskDevice } from "types/device";
-import { getLinkTarget, type LxdUsedBy } from "util/usedBy";
+import { getLinkTarget } from "util/usedBy";
 import {
   getDeviceVolumes,
   getVolumeInstances,
   getVolumeProfiles,
 } from "util/volumeUsage";
-
-const MAX_LINES = 2;
 
 export const UNKNOWN_USED_BY = <span className="u-text--muted">Unknown</span>;
 
@@ -74,53 +72,22 @@ const DeviceUsedBy: FC<Props> = ({
     return "-";
   }
 
-  const renderInstance = (instance: LxdUsedBy) => (
-    <UsedByItem
-      key={`${instance.project}/${instance.name}`}
-      item={instance}
-      activeProject={project}
-      type="instance"
-      to={getLinkTarget(instance, "instance")}
-    />
-  );
-
-  if (instances.length <= MAX_LINES) {
-    return <>{instances.map(renderInstance)}</>;
-  }
-
-  const [first, ...others] = instances;
-
   return (
-    <>
-      {renderInstance(first)}
-      <ContextualMenu
-        toggleLabel={`+${others.length}`}
-        toggleAppearance="base"
-        toggleClassName="u-no-margin--bottom u-no-padding--left u-text--muted"
-        toggleProps={{
-          dense: true,
-          small: true,
-          "aria-label": `Show ${others.length} more instances`,
-        }}
-        position="left"
-      >
-        <div className="p-contextual-menu__group">
-          {others.map((instance) => (
-            <div
-              key={`${instance.project}/${instance.name}`}
-              className="p-contextual-menu__link"
-            >
-              {instance.project !== project && `${instance.project} / `}
-              <ResourceLink
-                type="instance"
-                value={instance.name}
-                to={getLinkTarget(instance, "instance")}
-              />
-            </div>
-          ))}
-        </div>
-      </ContextualMenu>
-    </>
+    <OverflowList
+      label="instances"
+      collapseAbove={2}
+      items={instances.map((instance) => ({
+        key: `${instance.project}/${instance.name}`,
+        content: (
+          <UsedByItem
+            item={instance}
+            activeProject={project}
+            type="instance"
+            to={getLinkTarget(instance, "instance")}
+          />
+        ),
+      }))}
+    />
   );
 };
 
