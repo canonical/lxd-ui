@@ -1,11 +1,7 @@
 import { MainTable } from "@canonical/react-components";
+import DetailsList, { type Detail } from "components/DetailsList";
 import { useIsScreenBelow } from "context/useIsScreenBelow";
-import type { FC, ReactNode } from "react";
-
-type Detail = (
-  | { label: string; id?: string }
-  | { label: Exclude<ReactNode, string>; id: string }
-) & { value: ReactNode };
+import type { FC } from "react";
 
 interface Props {
   details: Detail[];
@@ -16,19 +12,7 @@ const DetailsTable: FC<Props> = ({ details, caption }) => {
   const isListView = useIsScreenBelow(1090);
 
   if (isListView) {
-    return (
-      <dl className="details-list" aria-label={caption}>
-        {details.map(({ id, label, value }) => (
-          <div
-            key={typeof label === "string" ? (id ?? label) : id}
-            className="details-list-row"
-          >
-            <dt className="u-text--muted u-no-padding u-no-margin">{label}</dt>
-            <dd className="u-no-padding u-no-margin">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    );
+    return <DetailsList details={details} caption={caption} />;
   }
 
   return (

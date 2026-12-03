@@ -1,6 +1,7 @@
-import { getCephMirroringState } from "./replicator";
+import { getCephMirroringState, getLastSuccessStartedAt } from "./replicator";
 import type { LxdInstance } from "types/instance";
 import type { LxdProject } from "types/project";
+import type { LxdReplicator, LxdReplicatorStatus } from "types/replicator";
 import type { LxdStoragePool } from "types/storage";
 
 const pool = (
@@ -185,4 +186,25 @@ describe("getCephMirroringState", () => {
     const instances = [instance("ceph2"), instance("ceph3")];
     expect(getCephMirroringState(pools, instances, project)).toBe("incomplete");
   });
+});
+
+describe("getLastSuccessStartedAt", () => {
+  const replicator = (last_run_status: LxdReplicatorStatus) =>
+    ({
+      last_run_at: "2026-09-04T13:04:00Z",
+      last_run_status,
+    }) as LxdReplicator;
+
+  it("is the latest run start when the latest run completed", () => {
+    expect(getLastSuccessStartedAt(replicator("Completed"))).toBe(
+      "2026-09-04T13:04:00Z",
+    );
+  });
+
+  it.each<LxdReplicatorStatus>(["Running", "Failed", "Pending"])(
+    "is unknown when the latest run is %s",
+    (status) => {
+      expect(getLastSuccessStartedAt(replicator(status))).toBeUndefined();
+    },
+  );
 });

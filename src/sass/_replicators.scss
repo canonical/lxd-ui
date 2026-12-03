@@ -21,6 +21,20 @@
 }
 
 .replicator-detail {
+  .replicator-run-list {
+    margin-top: $spv--small;
+
+    @include large {
+      row-gap: $spv--small;
+    }
+
+    .details-list-row {
+      @include large {
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+      }
+    }
+  }
+
   .replicator-sync {
     th {
       width: 33%;
@@ -37,7 +51,10 @@
     .description {
       @include u-line-clamp-truncate(3);
     }
+  }
 
+  .replicator-general,
+  .replicator-run-list {
     // Keep the help icon next to the last word when a label wraps.
     .explanation-tooltip-wrapper {
       display: inline;
@@ -51,6 +68,32 @@
   // Pragma h5 style, remove after the Pragma migration (WD-38790).
   h5 {
     text-transform: uppercase;
+  }
+
+  .replicator-runs {
+    margin-bottom: $spv--x-large;
+  }
+
+  .replicator-run {
+    border-bottom: $border-default;
+    border-top: $border-default;
+    padding: $spv--small 0 $spv--large;
+  }
+
+  .replicator-run-header {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    font-weight: normal;
+    gap: $spv--x-small $sph--large;
+  }
+
+  .replicator-run-started {
+    margin-left: auto;
+
+    @include mobile {
+      margin-left: 0;
+    }
   }
 }
 
