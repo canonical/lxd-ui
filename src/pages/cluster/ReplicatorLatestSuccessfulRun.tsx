@@ -28,7 +28,10 @@ const ReplicatorLatestSuccessfulRun: FC<Props> = ({ replicator }) => {
   );
 
   return (
-    <section className="replicator-run" aria-labelledby={titleId}>
+    <section
+      className="replicator-run replicator-run--static"
+      aria-labelledby={titleId}
+    >
       <h3 className="p-heading--5 u-no-margin--bottom u-no-max-width">
         <ReplicatorRunHeader
           title="Latest successful run"
