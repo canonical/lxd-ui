@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { ContextualMenu } from "@canonical/react-components";
+import OverflowList from "components/OverflowList";
 import VolumeSnapshotLinkChip from "pages/storage/VolumeSnapshotLinkChip";
 import type { CustomVolumeSnapshotLink } from "util/instanceSnapshots";
 
@@ -12,48 +12,23 @@ const CustomVolumeSnapshotLinks: FC<Props> = ({ links }) => {
     return "-";
   }
 
-  const renderLink = (link: CustomVolumeSnapshotLink) => (
-    <>
-      <span>{link.deviceLabel}</span>
-      <VolumeSnapshotLinkChip name={link.snapshotName} volume={link.volume} />
-    </>
-  );
-
   return (
-    <div className="snapshot-link">
-      {renderLink(links[0])}
-      {links.length > 1 && (
-        <ContextualMenu
-          position="left"
-          scrollOverflow
-          toggleAppearance="base"
-          toggleClassName="snapshot-links-toggle u-no-margin--bottom u-text--muted"
-          toggleLabel={`+${links.length - 1}`}
-          toggleProps={{
-            "aria-label": `Show ${links.length - 1} more custom disk snapshots`,
-            "aria-haspopup": "dialog",
-            dense: true,
-            small: true,
-          }}
-          dropdownProps={{
-            role: "dialog",
-            "aria-label": "Custom disk snapshots",
-          }}
-          dropdownClassName="snapshot-links-menu"
-        >
-          <ul className="p-list u-no-margin--bottom">
-            {links.slice(1).map((link) => (
-              <li
-                key={`${link.volume.pool}/${link.volume.name}/${link.snapshotName}/${link.deviceLabel}`}
-                className="p-list__item snapshot-link"
-              >
-                {renderLink(link)}
-              </li>
-            ))}
-          </ul>
-        </ContextualMenu>
-      )}
-    </div>
+    <OverflowList
+      className="snapshot-link"
+      label="custom disk snapshots"
+      items={links.map((link) => ({
+        key: `${link.volume.pool}/${link.volume.name}/${link.snapshotName}/${link.deviceLabel}`,
+        content: (
+          <>
+            <span>{link.deviceLabel}</span>
+            <VolumeSnapshotLinkChip
+              name={link.snapshotName}
+              volume={link.volume}
+            />
+          </>
+        ),
+      }))}
+    />
   );
 };
 

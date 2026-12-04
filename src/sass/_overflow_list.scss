@@ -1,0 +1,17 @@
+.overflow-list {
+  &__toggle,
+  &__toggle:hover,
+  &__toggle[aria-expanded="true"] {
+    background-color: transparent;
+  }
+
+  &__menu {
+    padding: $spv--small $sph--small;
+  }
+
+  &__item {
+    align-items: center;
+    display: flex;
+    gap: $sph--small;
+  }
+}

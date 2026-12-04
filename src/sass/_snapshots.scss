@@ -2,16 +2,6 @@
   align-items: center;
   display: flex;
   gap: $sph--small;
-
-  .snapshot-links-toggle,
-  .snapshot-links-toggle:hover,
-  .snapshot-links-toggle[aria-expanded="true"] {
-    background-color: transparent;
-  }
-}
-
-.snapshot-links-menu {
-  padding: $spv--small $sph--small;
 }
 
 .snapshot-list {
@@ -69,7 +59,7 @@
   .u-row:hover {
     background-color: $colors--theme--background-hover;
 
-    button:not(.snapshot-links-toggle):hover {
+    button:not(.overflow-list__toggle):hover {
       background-color: $colors--theme--background-active;
     }
   }

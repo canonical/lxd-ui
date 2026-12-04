@@ -19,8 +19,9 @@
       display: none;
     }
 
-    .p-contextual-menu__toggle {
-      background-color: transparent;
+    // line up "+N" with the instance above it
+    .overflow-list__toggle {
+      padding-left: 0;
     }
 
     // truncate long instance names, the full name shows on hover. The rich
