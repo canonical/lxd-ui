@@ -52,6 +52,31 @@
   h5 {
     text-transform: uppercase;
   }
+
+  .replicator-runs {
+    margin-bottom: $spv--x-large;
+  }
+
+  .replicator-run {
+    border-top: 1px solid $colors--theme--border-default;
+    padding-top: $spv--small;
+
+    &__header {
+      align-items: baseline;
+      display: flex;
+      flex-wrap: wrap;
+      font-weight: normal;
+      gap: $spv--x-small $sph--large;
+    }
+
+    &__started {
+      margin-left: auto;
+    }
+
+    > table th {
+      width: 10rem;
+    }
+  }
 }
 
 .run-replicator-modal {
