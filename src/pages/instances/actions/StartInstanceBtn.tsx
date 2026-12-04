@@ -54,7 +54,7 @@ const StartInstanceBtn: FC<Props> = ({
         className={classnames(iconClassname, {
           "u-animation--spin": showSpinner,
         })}
-        icon={showSpinner ? "spinner" : "play"}
+        icon={showSpinner ? "spinner" : "stream-start"}
       />
       {hasLabel && <span>Start instance</span>}
     </Button>

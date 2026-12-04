@@ -108,7 +108,7 @@ const InstanceBulkActions: FC<Props> = ({ instances, onStart, onFinish }) => {
     <div className="p-segmented-control bulk-actions">
       <div className="p-segmented-control__list bulk-action-frame">
         <InstanceBulkAction
-          icon="play"
+          icon="stream-start"
           isLoading={activeAction === "start"}
           isDisabled={activeAction === "start"}
           onClick={() => {
@@ -139,7 +139,7 @@ const InstanceBulkActions: FC<Props> = ({ instances, onStart, onFinish }) => {
           restrictedInstances={restrictedInstances}
         />
         <InstanceBulkAction
-          icon="pause"
+          icon="media-pause"
           isLoading={activeAction === "freeze"}
           isDisabled={activeAction === "freeze"}
           onClick={() => {
@@ -151,7 +151,7 @@ const InstanceBulkActions: FC<Props> = ({ instances, onStart, onFinish }) => {
           restrictedInstances={restrictedInstances}
         />
         <InstanceBulkAction
-          icon="stop"
+          icon="media-stop"
           isLoading={activeAction === "stop"}
           isDisabled={false}
           onClick={() => {

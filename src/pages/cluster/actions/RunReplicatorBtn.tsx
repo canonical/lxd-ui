@@ -265,7 +265,7 @@ const RunReplicatorBtn: FC<Props> = ({
       }}
       disabled={Boolean(disabledReason())}
     >
-      <DsIcon icon="play" />
+      <DsIcon icon="stream-start" />
       {hasLabel && <span>{buttonLabel}</span>}
     </ConfirmationButton>
   );

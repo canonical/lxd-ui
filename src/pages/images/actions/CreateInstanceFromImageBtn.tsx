@@ -53,7 +53,7 @@ const CreateInstanceFromImageBtn: FC<Props> = ({
       hasIcon
       disabled={!!disabledReason || !canCreateInstances(project)}
     >
-      <DsIcon icon="play" />
+      <DsIcon icon="stream-start" />
     </Button>
   );
 };
