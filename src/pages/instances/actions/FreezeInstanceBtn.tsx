@@ -93,7 +93,7 @@ const FreezeInstanceBtn: FC<Props> = ({ instance, instanceLink }) => {
       shiftClickEnabled
       showShiftClickHint
     >
-      <DsIcon icon="pause" />
+      <DsIcon icon="media-pause" />
     </MountedConfirmationButton>
   );
 };

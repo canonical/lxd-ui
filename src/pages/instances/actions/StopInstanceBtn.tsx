@@ -113,7 +113,7 @@ const StopInstanceBtn: FC<Props> = ({ instance, instanceLink }) => {
       shiftClickEnabled
       showShiftClickHint
     >
-      <DsIcon icon="stop" />
+      <DsIcon icon="media-stop" />
     </MountedConfirmationButton>
   );
 };

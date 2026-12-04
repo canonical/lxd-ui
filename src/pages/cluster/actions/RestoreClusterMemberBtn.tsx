@@ -155,7 +155,7 @@ const RestoreClusterMemberBtn: FC<Props> = ({
       title="Restore cluster member"
       className={classnames(className, "has-icon u-no-margin--bottom")}
     >
-      <DsIcon icon="play" />
+      <DsIcon icon="stream-start" />
       {hasLabel && <span>Restore</span>}
     </ConfirmationButton>
   );
