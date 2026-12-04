@@ -64,6 +64,22 @@ describe("OverflowList", () => {
     expect(dialog?.textContent).toBe("betagamma");
   });
 
+  it("shows more than one item before the toggle", async () => {
+    act(() => {
+      root.render(
+        <OverflowList
+          items={[...items, { key: "delta", content: "delta" }]}
+          label="instances"
+          collapseAbove={3}
+        />,
+      );
+    });
+
+    expect(container.textContent).toBe("alphabeta+2");
+    const dialog = await openMenu();
+    expect(dialog?.textContent).toBe("gammadelta");
+  });
+
   it("collapses above one item and reuses the content in the menu", async () => {
     act(() => {
       root.render(

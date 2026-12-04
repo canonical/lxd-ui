@@ -38,6 +38,11 @@
       @include u-line-clamp-truncate(3);
     }
 
+    // line up "+N" with the schedule above it
+    .overflow-list__toggle {
+      padding-left: 0;
+    }
+
     // Keep the help icon next to the last word when a label wraps.
     .explanation-tooltip-wrapper {
       display: inline;

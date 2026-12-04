@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import ItemName from "components/ItemName";
 import ResourceLabel from "components/ResourceLabel";
 import { ROOT_PATH } from "util/rootPath";
+import { cronToTextLines } from "util/helpers";
 import { useReplicator } from "context/useReplicators";
 import ClusterLinkStatus from "./ClusterLinkStatus";
 import { useClusterLink } from "context/useClusterLinks";
@@ -95,7 +96,9 @@ const ReplicatorRichTooltip: FC<Props> = ({ replicatorName, project }) => {
     },
     {
       title: "Schedule",
-      value: replicator?.config?.schedule || "-",
+      value: replicator?.config?.schedule
+        ? cronToTextLines(replicator.config.schedule).join("; ")
+        : "-",
       valueTitle: replicator?.config?.schedule || "",
     },
     {
