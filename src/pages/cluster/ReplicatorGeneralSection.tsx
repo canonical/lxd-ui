@@ -8,7 +8,7 @@ import { useStoragePools } from "context/useStoragePools";
 import ClusterLinkRichChip from "pages/cluster/ClusterLinkRichChip";
 import type { LxdReplicator } from "types/replicator";
 import { useProjectEntitlements } from "util/entitlements/projects";
-import { capitalizeFirstLetter } from "util/helpers";
+import { capitalizeFirstLetter, cronToText } from "util/helpers";
 import { getCephMirroringState } from "util/replicator";
 
 interface Props {
@@ -137,7 +137,16 @@ const ReplicatorGeneralSection: FC<Props> = ({ replicator }) => {
               "-"
             ),
           },
-          { label: "Schedule", value: replicator.config.schedule || "-" },
+          {
+            label: "Schedule",
+            value: replicator.config.schedule ? (
+              <div title={replicator.config.schedule}>
+                {cronToText(replicator.config.schedule)}
+              </div>
+            ) : (
+              "-"
+            ),
+          },
           {
             id: "ceph-rbd-mirroring",
             label: (
