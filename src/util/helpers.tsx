@@ -9,6 +9,7 @@ import { addTarget } from "util/target";
 import { debounceAsync } from "util/debounce";
 import crypto from "crypto";
 import { ROOT_PATH } from "util/rootPath";
+import cronstrue from "cronstrue";
 
 export const UNDEFINED_DATE = "0001-01-01T00:00:00Z";
 
@@ -160,6 +161,22 @@ export const handleRawResponse = async (
     throw Error(result.error);
   }
   return response;
+};
+
+export const cronToText = (schedule: string): string => {
+  try {
+    // LXD only allows comma-separated lists for aliases like @daily
+    const parts = schedule.startsWith("@") ? schedule.split(",") : [schedule];
+    return parts
+      .map((part) =>
+        cronstrue.toString(part.trim(), {
+          use24HourTimeFormat: true,
+        }),
+      )
+      .join("; ");
+  } catch {
+    return schedule;
+  }
 };
 
 export const humanFileSize = (bytes: number, precision = 1): string => {
