@@ -152,6 +152,7 @@ export const useOperationsWithChildren = () => {
     error,
     isLoading,
     isFetching,
+    dataUpdatedAt,
   } = useQuery({
     queryKey: [queryKeys.operations, "with-children"],
     queryFn: async () => fetchOperations(null, "2"),
@@ -168,5 +169,6 @@ export const useOperationsWithChildren = () => {
     error,
     isLoading,
     isFetching,
+    dataUpdatedAt,
   };
 };

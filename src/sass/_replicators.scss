@@ -52,6 +52,67 @@
   h5 {
     text-transform: uppercase;
   }
+
+  .replicator-runs {
+    margin-bottom: $spv--x-large;
+  }
+
+  .replicator-run {
+    border-top: 1px solid $colors--theme--border-default;
+    padding-top: $spv--small;
+
+    &__header {
+      align-items: baseline;
+      display: flex;
+      flex-wrap: wrap;
+      font-weight: normal;
+      gap: $spv--x-small $sph--large;
+    }
+
+    // Puts the Accordion's arrow on the same line as the header.
+    .p-accordion__tab {
+      align-items: center;
+      display: flex;
+    }
+
+    .p-accordion__tab .replicator-run__header {
+      flex: 1;
+    }
+
+    // Lines up with the title of a run that has the Accordion's arrow.
+    &--static {
+      padding-left: map-get($icon-sizes, default) + $sph--large * 2;
+    }
+
+    &__started {
+      margin-left: auto;
+    }
+
+    > table th {
+      width: 10rem;
+    }
+
+    // Wide enough for the step columns, so narrow screens scroll it sideways.
+    &__table {
+      overflow-x: auto;
+
+      table {
+        min-width: 50rem;
+      }
+    }
+
+    &__filter {
+      max-width: 20rem;
+    }
+
+    &__heading-detail {
+      font-weight: normal;
+    }
+
+    &__error-link {
+      margin-left: $sph--small;
+    }
+  }
 }
 
 .run-replicator-modal {
