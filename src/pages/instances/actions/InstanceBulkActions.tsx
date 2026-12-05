@@ -12,6 +12,7 @@ import {
 import { pluralize } from "util/helpers";
 import InstanceBulkAction from "pages/instances/actions/InstanceBulkAction";
 import { getPromiseSettledCounts } from "util/promises";
+import { useUpdateStateOnDefaultChange } from "util/useUpdateStateOnDefaultChange";
 import { useEventQueue } from "context/eventQueue";
 import { useInstanceEntitlements } from "util/entitlements/instances";
 import { getInstanceKey } from "util/instances";
@@ -37,11 +38,7 @@ const InstanceBulkActions: FC<Props> = ({ instances, onStart, onFinish }) => {
     instances.filter(canUpdateInstanceState),
   );
   const [isForce, setForce] = useState(isForceDefault);
-  const [prevIsForceDefault, setPrevIsForceDefault] = useState(isForceDefault);
-  if (isForceDefault !== prevIsForceDefault) {
-    setPrevIsForceDefault(isForceDefault);
-    setForce(isForceDefault);
-  }
+  useUpdateStateOnDefaultChange(isForceDefault, setForce);
 
   const clearCache = () => {
     queryClient.invalidateQueries({

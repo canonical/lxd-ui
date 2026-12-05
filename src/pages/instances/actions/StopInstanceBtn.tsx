@@ -13,6 +13,7 @@ import MountedConfirmationButton from "components/MountedConfirmationButton";
 import { InstanceRichChip } from "../InstanceRichChip";
 import DsIcon from "components/DsIcon";
 import { isInstanceFrozen } from "util/instanceStatus";
+import { useUpdateStateOnDefaultChange } from "util/useUpdateStateOnDefaultChange";
 
 interface Props {
   instance: LxdInstance;
@@ -25,11 +26,7 @@ const StopInstanceBtn: FC<Props> = ({ instance }) => {
   // A frozen instance can only be stopped with force
   const isFrozen = isInstanceFrozen(instance);
   const [isForce, setForce] = useState(isFrozen);
-  const [prevIsFrozen, setPrevIsFrozen] = useState(isFrozen);
-  if (isFrozen !== prevIsFrozen) {
-    setPrevIsFrozen(isFrozen);
-    setForce(isFrozen);
-  }
+  useUpdateStateOnDefaultChange(isFrozen, setForce);
   const queryClient = useQueryClient();
   const { canUpdateInstanceState } = useInstanceEntitlements();
   const isForceRef = useRef(isForce);
