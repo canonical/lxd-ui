@@ -163,7 +163,7 @@ const EvacuateClusterMemberBtn: FC<Props> = ({
       title="Evacuate cluster member"
       className={classnames(className, "has-icon u-no-margin--bottom")}
     >
-      <DsIcon icon="stop" />
+      <DsIcon icon="media-stop" />
       {hasLabel && <span>Evacuate</span>}
     </ConfirmationButton>
   );
