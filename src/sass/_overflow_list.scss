@@ -5,6 +5,10 @@
     background-color: transparent;
   }
 
+  &__toggle:hover {
+    text-decoration: underline;
+  }
+
   &__menu {
     padding: $spv--small $sph--small;
   }
