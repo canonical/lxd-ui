@@ -136,9 +136,13 @@ export const visitNetworkConfiguration = async (page: Page, tab: string) => {
 export const createNetworkForward = async (page: Page, network: string) => {
   const serverClustered = await isServerClustered(page);
   await visitNetwork(page, network);
-  await page.getByText("/24").getByRole("button").click();
-
-  const networkSubnet = await page.inputValue("input#ipv4_address");
+  await page.getByRole("button", { name: "Edit", exact: true }).first().click();
+  const ipv4Address = page.getByRole("textbox", {
+    name: "IPv4 address",
+    exact: true,
+  });
+  await expect(ipv4Address).toHaveValue(/^\d+\.\d+\.\d+\.1\/24$/);
+  const networkSubnet = await ipv4Address.inputValue();
 
   const listenAddress = networkSubnet.replace("1/24", "1");
 
