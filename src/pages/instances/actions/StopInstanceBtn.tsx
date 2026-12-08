@@ -11,6 +11,8 @@ import { useInstanceEntitlements } from "util/entitlements/instances";
 import ResourceLabel from "components/ResourceLabel";
 import MountedConfirmationButton from "components/MountedConfirmationButton";
 import DsIcon from "components/DsIcon";
+import { isInstanceFrozen } from "util/instanceStatus";
+import { useUpdateStateOnDefaultChange } from "util/useUpdateStateOnDefaultChange";
 
 interface Props {
   instance: LxdInstance;
@@ -21,7 +23,10 @@ const StopInstanceBtn: FC<Props> = ({ instance, instanceLink }) => {
   const eventQueue = useEventQueue();
   const instanceLoading = useInstanceLoading();
   const toastNotify = useToastNotification();
-  const [isForce, setForce] = useState(false);
+  // A frozen instance can only be stopped with force
+  const isFrozen = isInstanceFrozen(instance);
+  const [isForce, setForce] = useState(isFrozen);
+  useUpdateStateOnDefaultChange(isFrozen, setForce);
   const queryClient = useQueryClient();
   const { canUpdateInstanceState } = useInstanceEntitlements();
   const isForceRef = useRef(isForce);
@@ -103,7 +108,7 @@ const StopInstanceBtn: FC<Props> = ({ instance, instanceLink }) => {
         ),
         onConfirm: handleStop,
         close: () => {
-          setForce(false);
+          setForce(isFrozen);
         },
         confirmButtonLabel: canUpdateInstanceState(instance)
           ? "Stop"

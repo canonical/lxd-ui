@@ -4,10 +4,15 @@ import { useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "util/queryKeys";
 import ConfirmationCheckbox from "components/ConfirmationCheckbox";
 import type { LxdInstance, LxdInstanceAction } from "types/instance";
-import { instanceActionLabel, instanceActions } from "util/instanceBulkActions";
+import {
+  instanceActionLabel,
+  instanceActions,
+  isForceStopDefault,
+} from "util/instanceBulkActions";
 import { pluralize } from "util/helpers";
 import InstanceBulkAction from "pages/instances/actions/InstanceBulkAction";
 import { getPromiseSettledCounts } from "util/promises";
+import { useUpdateStateOnDefaultChange } from "util/useUpdateStateOnDefaultChange";
 import { useEventQueue } from "context/eventQueue";
 import { useInstanceEntitlements } from "util/entitlements/instances";
 import { getInstanceKey } from "util/instances";
@@ -27,9 +32,13 @@ const InstanceBulkActions: FC<Props> = ({ instances, onStart, onFinish }) => {
   const [activeAction, setActiveAction] = useState<LxdInstanceAction | null>(
     null,
   );
-  const [isForce, setForce] = useState(false);
   const { canUpdateInstanceState } = useInstanceEntitlements();
   const viewBulkDetails = useBulkDetails();
+  const isForceDefault = isForceStopDefault(
+    instances.filter(canUpdateInstanceState),
+  );
+  const [isForce, setForce] = useState(isForceDefault);
+  useUpdateStateOnDefaultChange(isForceDefault, setForce);
 
   const clearCache = () => {
     queryClient.invalidateQueries({
@@ -90,7 +99,7 @@ const InstanceBulkActions: FC<Props> = ({ instances, onStart, onFinish }) => {
           );
           delayedClearCache();
         }
-        setForce(false);
+        setForce(isForceDefault);
         onFinish();
         setActiveAction(null);
       })
