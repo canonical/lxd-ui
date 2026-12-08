@@ -172,7 +172,7 @@ const ExportInstanceModal: FC<Props> = ({ instance, close }) => {
         {hasCustomDisks && (
           <Notification
             severity="information"
-            title="Custom disks wil be ignored"
+            title="Custom disks will be ignored"
           >
             This instance has {customDiskDevices.length} custom{" "}
             {pluralize("disk", customDiskDevices.length)}, which will be ignored

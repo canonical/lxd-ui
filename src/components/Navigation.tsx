@@ -772,7 +772,7 @@ const Navigation: FC = () => {
                           href={`${ROOT_PATH}/oidc/login`}
                         >
                           <DsIcon icon="security" />
-                          <span>Login with SSO instead</span>
+                          <span>Log in with SSO instead</span>
                         </a>
                       )}
                       <AuthenticationTlsStepper />

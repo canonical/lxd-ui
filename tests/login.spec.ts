@@ -7,7 +7,7 @@ import {
 } from "./helpers/auth";
 
 const loginUser = async (page: Page) => {
-  await page.getByRole("link", { name: "Login with SSO" }).click();
+  await page.getByRole("link", { name: "Log in with SSO" }).click();
   await page.getByLabel("Email address").click();
   await page.getByLabel("Email address").fill(process.env.LXD_OIDC_USER || "");
   await page.getByLabel("Password *").click();
