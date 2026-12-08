@@ -8,7 +8,6 @@ import { useStoragePools } from "context/useStoragePools";
 import ClusterLinkRichChip from "pages/cluster/ClusterLinkRichChip";
 import type { LxdReplicator } from "types/replicator";
 import { useProjectEntitlements } from "util/entitlements/projects";
-import { capitalizeFirstLetter } from "util/helpers";
 import { getCephMirroringState } from "util/replicator";
 
 interface Props {
@@ -48,14 +47,20 @@ const ReplicatorGeneralSection: FC<Props> = ({ replicator }) => {
 
   // Cached data stays after a failed refetch, so check the errors first.
   // Without an error, missing data is still loading (the queries wait for auth).
-  const getReplicaMode = (): ReactNode => {
+  const getReplicatorMode = (): ReactNode => {
     if (projectError) {
       return getUnknown(PROJECT_LOAD_FAILED);
     }
     if (!project) {
       return <Spinner />;
     }
-    return capitalizeFirstLetter(project.replica_mode ?? "") || "None";
+    if (project.replica_mode === "leader") {
+      return "Replicate";
+    }
+    if (project.replica_mode === "standby") {
+      return "Restore";
+    }
+    return "-";
   };
 
   const getCephMirroring = (): ReactNode => {
@@ -114,8 +119,17 @@ const ReplicatorGeneralSection: FC<Props> = ({ replicator }) => {
         caption="General"
         details={[
           {
-            label: "Project replica mode",
-            value: getReplicaMode(),
+            id: "replicator-mode",
+            label: (
+              <ExplanationTooltip
+                explanation="A run in replicate mode starts a disaster recovery back up, while a run in restore mode synchronizes from the target to this project."
+                docPath="/howto/disaster_recovery_replicators/#fail-over-to-the-secondary-cluster"
+                docLabel="Learn more about replicator modes in the docs"
+              >
+                Replicator mode
+              </ExplanationTooltip>
+            ),
+            value: getReplicatorMode(),
           },
           {
             label: "Cluster link used",

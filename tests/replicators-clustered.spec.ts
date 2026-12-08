@@ -31,7 +31,13 @@ test("Replicator", async ({ page }, testInfo) => {
   await replicatorRow.getByRole("link", { name: replicator }).click();
   await expect(page.getByRole("heading", { name: "General" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sync" })).toBeVisible();
-  await expect(page.getByRole("gridcell", { name: "Leader" })).toBeVisible();
+  await expect(page.getByText("Leader", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("link", {
+      name: "Demote to standby in project configuration",
+    }),
+  ).toBeVisible();
+  await expect(page.getByRole("gridcell", { name: "Replicate" })).toBeVisible();
   await expect(page.getByRole("gridcell", { name: clusterLink })).toBeVisible();
   await expect(
     page.getByRole("gridcell", { name: "Not configured" }),
