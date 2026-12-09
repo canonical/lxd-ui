@@ -147,6 +147,30 @@ describe("loadImagesFromRegistry", () => {
     expect(result).toEqual({ images: [], error: "error" });
   });
 
+  it.each([
+    {
+      aliases: [
+        { name: "debian/trixie/cloud", description: "" },
+        { name: "debian/13/cloud", description: "" },
+      ],
+      expected: "debian/trixie/cloud,debian/13/cloud",
+    },
+    { aliases: [{ name: "my-image", description: "" }], expected: "my-image" },
+    { aliases: [], expected: "" },
+    { aliases: null, expected: "" },
+  ])(
+    "keeps every alias of a registry image as $expected",
+    async ({ aliases, expected }) => {
+      vi.mocked(fetchRegistryImages).mockResolvedValue([
+        { ...lxdImage, aliases } as LxdImage,
+      ]);
+
+      const result = await loadImagesFromRegistry(customRegistry, false);
+
+      expect(result.images[0].aliases).toBe(expected);
+    },
+  );
+
   it("merges built-in Ubuntu images by title and architecture, keeping the first match", async () => {
     vi.mocked(fetchRegistryImages).mockResolvedValue([
       { ...lxdImage, type: "virtual-machine" },
