@@ -268,6 +268,7 @@ const InstanceSnapshots = (props: Props) => {
                 className="u-no-margin--right"
                 onFailure={onFailure}
                 onSuccess={onSuccess}
+                isDisabled={snapshotsDisabled}
               />
               <InstanceAddSnapshotBtn
                 instance={instance}

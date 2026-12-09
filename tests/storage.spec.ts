@@ -100,7 +100,7 @@ test("storage volume migrate pool", async ({ page }) => {
 test("storage volume edit snapshot configuration", async ({ page }) => {
   await visitVolume(page, volume);
   await page.getByTestId("tab-link-Snapshots").click();
-  await page.getByText("See configuration").click();
+  await page.getByText("Configure snapshots").click();
   await page.getByRole("button", { name: "Create override" }).first().click();
 
   await setInput(

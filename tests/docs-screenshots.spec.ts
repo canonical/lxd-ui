@@ -396,7 +396,7 @@ test("storage volume snapshots", async ({ page }) => {
     clip: getClipPosition(240, 0, 1420, 320),
   });
 
-  await page.getByRole("button", { name: "See configuration" }).click();
+  await page.getByRole("button", { name: "Configure snapshots" }).click();
   await page.screenshot({
     path: "tests/screenshots/doc/images/storage/storage_volumes_snapshots_configuration.png",
     clip: getClipPosition(280, 190, 1165, 640),
@@ -703,7 +703,7 @@ test("LXD - UI Folder - Instances", async ({ page }) => {
     clip: getClipPosition(240, 0, 1440, 760),
   });
   await page.getByTestId("tab-link-Snapshots").click();
-  await page.getByRole("button", { name: "See configuration" }).click();
+  await page.getByRole("button", { name: "Configure snapshots" }).click();
   await page
     .getByRole("row", { name: "Schedule Schedule for" })
     .getByRole("button")

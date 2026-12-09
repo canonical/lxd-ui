@@ -332,7 +332,7 @@ test.describe("Given a user with Viewer Server permissions...", () => {
       page.getByRole("button", { name: "Create snapshot" }),
     ).toBeDisabled();
     await expect(
-      page.getByRole("button", { name: "See configuration" }),
+      page.getByRole("button", { name: "Configure snapshots" }),
     ).toBeDisabled();
 
     // Custom ISOs

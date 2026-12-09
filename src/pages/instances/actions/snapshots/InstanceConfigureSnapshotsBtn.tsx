@@ -22,6 +22,16 @@ const InstanceConfigureSnapshotsBtn: FC<Props> = ({
   const { openPortal, closePortal, isOpen, Portal } = usePortal();
   const { canEditInstance } = useInstanceEntitlements();
 
+  const getDisabledReason = () => {
+    if (!canEditInstance(instance)) {
+      return "You do not have permission to configure this instance";
+    }
+    if (isDisabled) {
+      return `Snapshots are disabled for project ${instance.project}`;
+    }
+    return "";
+  };
+
   return (
     <>
       {isOpen && (
@@ -40,13 +50,9 @@ const InstanceConfigureSnapshotsBtn: FC<Props> = ({
         onClick={openPortal}
         className={className}
         disabled={isDisabled || !canEditInstance(instance)}
-        title={
-          canEditInstance()
-            ? ""
-            : "You do not have permission to configure this instance"
-        }
+        title={getDisabledReason()}
       >
-        See configuration
+        Configure snapshots
       </Button>
     </>
   );
