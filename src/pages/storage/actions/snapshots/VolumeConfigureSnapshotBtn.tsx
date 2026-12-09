@@ -18,6 +18,16 @@ const VolumeConfigureSnapshotBtn: FC<Props> = ({
   const { openPortal, closePortal, isOpen, Portal } = usePortal();
   const { canEditVolume } = useStorageVolumeEntitlements();
 
+  const getDisabledReason = () => {
+    if (!canEditVolume(volume)) {
+      return "You do not have permission to configure this volume";
+    }
+    if (isDisabled) {
+      return `Snapshots are disabled for project ${volume.project}`;
+    }
+    return "";
+  };
+
   return (
     <>
       {isOpen && (
@@ -31,13 +41,9 @@ const VolumeConfigureSnapshotBtn: FC<Props> = ({
         onClick={openPortal}
         className={className}
         disabled={!canEditVolume(volume) || isDisabled}
-        title={
-          canEditVolume(volume)
-            ? "Configure snapshot"
-            : "You do not have permission to configure this volume"
-        }
+        title={getDisabledReason()}
       >
-        See configuration
+        Configure snapshots
       </Button>
     </>
   );

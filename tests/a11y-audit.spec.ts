@@ -252,7 +252,7 @@ test.describe("instances", () => {
     skipIfNotA11yProject(testInfo.project.name);
     await visitInstance(page, instance);
     await page.getByRole("tab", { name: "Snapshots" }).click();
-    await page.getByRole("button", { name: "See configuration" }).click();
+    await page.getByRole("button", { name: "Configure snapshots" }).click();
     await runA11yAuditForModal(page, testInfo);
   });
 

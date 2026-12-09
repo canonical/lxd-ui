@@ -255,6 +255,7 @@ const StorageVolumeSnapshots: FC<Props> = ({ volume }) => {
               <VolumeConfigureSnapshotBtn
                 volume={volume}
                 className="u-no-margin--right"
+                isDisabled={snapshotsDisabled}
               />
               <VolumeAddSnapshotBtn
                 volume={volume}
