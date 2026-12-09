@@ -327,7 +327,7 @@ export const IDENTITY_MODAL_TEXT: Record<
             <Link to={location.origin}>{location.origin}</Link>.
           </>,
           <>
-            Select <b>Setup TLS login</b> and follow the instructions to
+            Select <b>Set up TLS login</b> and follow the instructions to
             configure the browser certificate.
           </>,
           <>

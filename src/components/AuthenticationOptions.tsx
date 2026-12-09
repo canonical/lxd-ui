@@ -26,7 +26,7 @@ const AuthenticationOptions: FC = () => {
             className="p-button--positive auth-option-link"
             href={`${ROOT_PATH}/oidc/login`}
           >
-            Login with SSO
+            Log in with SSO
           </a>
         )}
         {!hasOidc && (

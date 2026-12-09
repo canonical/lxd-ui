@@ -36,7 +36,7 @@ const Login: FC = () => {
                   href={`${ROOT_PATH}/oidc/login`}
                 >
                   <DsIcon icon="security" />
-                  <span>Login with SSO</span>
+                  <span>Log in with SSO</span>
                 </a>
                 <Link to={`${ROOT_PATH}/ui/login/certificate-generate`}>
                   <span>Set up TLS login</span>
