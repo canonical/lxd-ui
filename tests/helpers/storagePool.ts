@@ -17,6 +17,7 @@ export const createPool = async (
   page: Page,
   pool: string,
   driver = storageDriverLabels[dirDriver],
+  size?: string,
 ) => {
   await visitLandingPage(page);
   await page.getByRole("button", { name: "Storage" }).click();
@@ -31,6 +32,9 @@ export const createPool = async (
   await page.getByRole("option", { name: driver }).click();
   if (driver === storageDriverLabels[cephObject]) {
     await page.getByLabel("Rados gateway endpoint").fill("http://localhost");
+  }
+  if (size) {
+    await page.getByRole("spinbutton", { name: "Size" }).fill(size);
   }
   await page.getByRole("button", { name: "Create", exact: true }).click();
   await dismissNotification(page, `Storage pool ${pool} created.`);

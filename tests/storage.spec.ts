@@ -154,7 +154,8 @@ test("navigate to custom volume via pool used by list", async ({ page }) => {
 
 test("storage pool with driver zfs", async ({ page }) => {
   const pool = randomPoolName();
-  await createPool(page, pool, storageDriverLabels[zfsDriver]);
+  // The CI runner can have less than the 5GiB LXD needs for a default sized pool
+  await createPool(page, pool, storageDriverLabels[zfsDriver], "1");
 
   const poolRow = page.getByRole("row").filter({ hasText: pool });
   await expect(poolRow.getByRole("link", { name: pool })).toBeVisible();

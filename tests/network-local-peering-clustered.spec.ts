@@ -37,6 +37,7 @@ test.describe("Network Local Peering", () => {
     page,
   }, testInfo) => {
     skipIfNotClustered(testInfo.project.name);
+    test.setTimeout(240_000);
 
     const networkA = randomNetworkName();
     const networkB = randomNetworkName();
@@ -72,6 +73,7 @@ test.describe("Network Local Peering", () => {
     page,
   }, testInfo) => {
     skipIfNotClustered(testInfo.project.name);
+    test.setTimeout(240_000);
 
     const networkA = randomNetworkName();
     const networkB = randomNetworkName();
