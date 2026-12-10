@@ -6,6 +6,7 @@ import {
   getOverviewUrl,
   getProjectSwitchTarget,
   getSubpageFromUrl,
+  sortProjectsWithFavorites,
 } from "./projects";
 import { ROOT_PATH } from "util/rootPath";
 
@@ -166,5 +167,113 @@ describe("addProjectOrAllProjects", () => {
     const params = new URLSearchParams();
     addProjectOrAllProjects(params, ALL_PROJECTS);
     expect(params.toString()).toBe("all-projects=true");
+  });
+});
+
+describe("sortProjectsWithFavorites", () => {
+  it.each([false, true])(
+    "keeps ALL_PROJECTS first whether or not it is a favorite (in favorites: %s)",
+    (isFavorite) => {
+      const projects = [
+        { name: "zulu" },
+        { name: "alpha" },
+        { name: ALL_PROJECTS },
+      ];
+      const favorites = new Set(["alpha"]);
+      if (isFavorite) {
+        favorites.add(ALL_PROJECTS);
+      }
+
+      const sorted = sortProjectsWithFavorites(projects, favorites);
+
+      expect(sorted.map((project) => project.name)).toEqual([
+        ALL_PROJECTS,
+        "alpha",
+        "zulu",
+      ]);
+    },
+  );
+
+  it("sorts favorites and non-favorites alphabetically without prioritizing default", () => {
+    const projects = [
+      { name: "zulu" },
+      { name: "default" },
+      { name: "charlie" },
+      { name: "bravo" },
+      { name: "alpha" },
+      { name: "echo" },
+    ];
+    const favorites = new Set(["echo", "bravo", "default"]);
+
+    const sorted = sortProjectsWithFavorites(projects, favorites);
+
+    expect(sorted.map((project) => project.name)).toEqual([
+      "bravo",
+      "default",
+      "echo",
+      "alpha",
+      "charlie",
+      "zulu",
+    ]);
+  });
+
+  it("sorts non-favorite default alphabetically after favorites", () => {
+    const projects = [
+      { name: "default" },
+      { name: "zulu" },
+      { name: "alpha" },
+      { name: "bravo" },
+    ];
+
+    const sorted = sortProjectsWithFavorites(projects, new Set(["zulu"]));
+
+    expect(sorted.map((project) => project.name)).toEqual([
+      "zulu",
+      "alpha",
+      "bravo",
+      "default",
+    ]);
+  });
+
+  it("sorts alphabetically with no favorites", () => {
+    const projects = [
+      { name: "zulu" },
+      { name: ALL_PROJECTS },
+      { name: "default" },
+      { name: "alpha" },
+    ];
+
+    const sorted = sortProjectsWithFavorites(projects, new Set());
+
+    expect(sorted.map((project) => project.name)).toEqual([
+      ALL_PROJECTS,
+      "alpha",
+      "default",
+      "zulu",
+    ]);
+  });
+
+  it("returns an empty array for no projects", () => {
+    const projects: readonly { name: string }[] = [];
+
+    const sorted = sortProjectsWithFavorites(projects, new Set(["missing"]));
+
+    expect(sorted).toEqual([]);
+  });
+
+  it("does not mutate the input and preserves project objects", () => {
+    const zulu = Object.freeze({ name: "zulu", description: "last" });
+    const alpha = Object.freeze({ name: "alpha", description: "first" });
+    const projects = Object.freeze([zulu, alpha]);
+    const favorites: ReadonlySet<string> = new Set(["alpha"]);
+
+    const sorted = sortProjectsWithFavorites(projects, favorites);
+
+    expect(projects).toEqual([zulu, alpha]);
+    expect(sorted).not.toBe(projects);
+    expect(sorted).toEqual([alpha, zulu]);
+    expect(sorted[0]).toBe(alpha);
+    expect(sorted[1]).toBe(zulu);
+    expect(favorites).toEqual(new Set(["alpha"]));
   });
 });

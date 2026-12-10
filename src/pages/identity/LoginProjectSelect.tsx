@@ -6,6 +6,7 @@ import {
   useToastNotification,
 } from "@canonical/react-components";
 import { useProjects } from "context/useProjects";
+import { useProjectFavorites } from "context/useProjectFavorites";
 import { ALL_PROJECTS } from "util/projects";
 import {
   getDefaultProject,
@@ -18,7 +19,9 @@ import DsIcon from "components/DsIcon";
 const LoginProjectSelect: FC = () => {
   const [isEditMode, setEditMode] = useState(false);
   const { data: projects = [] } = useProjects();
-  const [value, setValue] = useState<string>(loadLoginProject() || "");
+  const { setFavorite } = useProjectFavorites();
+  const savedLoginProject = loadLoginProject();
+  const [value, setValue] = useState<string>(savedLoginProject || "");
   const toastNotify = useToastNotification();
 
   const projectOptions = [
@@ -37,7 +40,7 @@ const LoginProjectSelect: FC = () => {
 
   const handleSave = () => {
     saveLoginProject(value);
-
+    setFavorite(value);
     toastNotify.success(<>Login project updated.</>);
     setEditMode(false);
   };
@@ -47,7 +50,7 @@ const LoginProjectSelect: FC = () => {
   };
 
   const onCancel = () => {
-    setValue(loadLoginProject() || "");
+    setValue(savedLoginProject || "");
     setEditMode(false);
   };
 
