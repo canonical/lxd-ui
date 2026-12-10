@@ -158,7 +158,7 @@ jobs:
           cp build/ui/index.html build/index.html
 
       - name: Set up LXD and serve the packaged UI
-        uses: ./.github/actions/setup-lxd
+        uses: $/.github/actions/setup-lxd
         with:
           lxd_channel: ${{ matrix.lxd_channel }}
           deployment: ${{ matrix.deployment }}

@@ -38,6 +38,6 @@ jobs:
     needs: create-tag-from-version-file
     permissions:
       contents: write
-    uses: ./.github/workflows/release-tarball.yml
+    uses: $/.github/workflows/release-tarball.yml
     with:
       tag: ${{ needs.create-tag-from-version-file.outputs.tag }}
