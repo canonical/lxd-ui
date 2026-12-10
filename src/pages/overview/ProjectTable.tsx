@@ -5,12 +5,17 @@ import type {
   MainTableRow,
 } from "@canonical/react-components/dist/components/MainTable/MainTable";
 import { MainTable, TablePagination } from "@canonical/react-components";
+import DsIcon from "components/DsIcon";
+import { useSharedProjectFavorites } from "context/useProjectFavorites";
 import ProjectDefaultNetwork from "pages/projects/ProjectDefaultNetwork";
 import ProjectDefaultStorage from "pages/projects/ProjectDefaultStorage";
 import { ITEMS_PER_PAGE } from "pages/overview/overviewConstants";
 import type { LxdProject } from "types/project";
-import { defaultFirst } from "util/helpers";
-import { getInstancesUsedByProject, getOverviewUrl } from "util/projects";
+import {
+  getInstancesUsedByProject,
+  getOverviewUrl,
+  sortProjectsWithFavorites,
+} from "util/projects";
 import { ROOT_PATH } from "util/rootPath";
 
 interface Props {
@@ -19,7 +24,15 @@ interface Props {
 }
 
 const ProjectTable: FC<Props> = ({ projects, isAllProjects = false }) => {
+  const { favorites, isFavorite } = useSharedProjectFavorites();
+  const sortedProjects = sortProjectsWithFavorites(projects, favorites);
+
   const headers: MainTableHeader[] = [
+    {
+      content: <span className="u-off-screen">Favorites</span>,
+      heading: "Favorites",
+      className: "favorite-column",
+    },
     { content: "Name" },
     { content: "Description" },
     {
@@ -43,26 +56,21 @@ const ProjectTable: FC<Props> = ({ projects, isAllProjects = false }) => {
     ]),
   );
 
-  const sortedProjects = isAllProjects
-    ? [...projects].sort((a, b) => {
-        const instanceCountDiff =
-          (instanceCounts.get(b.name) ?? 0) - (instanceCounts.get(a.name) ?? 0);
-
-        if (instanceCountDiff !== 0) {
-          return instanceCountDiff;
-        }
-
-        return defaultFirst(a, b) || a.name.localeCompare(b.name);
-      })
-    : projects;
-
   const rows: MainTableRow[] = sortedProjects.map((project) => {
     const instanceCount = instanceCounts.get(project.name) ?? 0;
-
+    const favorite = isFavorite(project.name);
     return {
       key: project.name,
       className: "u-row",
       columns: [
+        {
+          content: favorite ? (
+            <DsIcon icon="starred" aria-hidden="true" />
+          ) : null,
+          role: "cell",
+          "aria-label": favorite ? "Favorite" : "Not a favorite",
+          className: "favorite-column",
+        },
         {
           content: isAllProjects ? (
             <Link

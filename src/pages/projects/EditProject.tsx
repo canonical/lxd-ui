@@ -1,4 +1,4 @@
-import { useEffect, type FC } from "react";
+import { useEffect, useState, type FC } from "react";
 import {
   Button,
   useListener,
@@ -20,6 +20,7 @@ import type { FormikProps } from "formik/dist/types";
 import ProjectForm from "pages/projects/forms/ProjectForm";
 import ProjectConfigurationHeader from "pages/projects/ProjectConfigurationHeader";
 import { useAuth } from "context/auth";
+import { useSharedProjectFavorites } from "context/useProjectFavorites";
 import FormFooterLayout from "components/forms/FormFooterLayout";
 import { useNavigate, useParams } from "react-router-dom";
 import { slugify } from "util/slugify";
@@ -29,6 +30,8 @@ import { useProjectEntitlements } from "util/entitlements/projects";
 import { ROOT_PATH } from "util/rootPath";
 import ProjectRichChip from "pages/projects/ProjectRichChip";
 import { validateImageRestriction } from "pages/projects/forms/ImageRestrictionForm";
+import { getFormChangeCount } from "util/formChangeCount";
+import { ensureEditMode } from "util/editMode";
 
 interface Props {
   project: LxdProject;
@@ -42,6 +45,9 @@ const EditProject: FC<Props> = ({ project }) => {
   const queryClient = useQueryClient();
   const { section } = useParams<{ section?: string }>();
   const { canEditProject } = useProjectEntitlements();
+  const { isFavorite, setFavorite } = useSharedProjectFavorites();
+  const [favoriteDraft, setFavoriteDraft] = useState<boolean | undefined>();
+  const currentFavorite = isFavorite(project.name);
 
   const { data: profile } = useProfile("default", project.name);
   const updateFormHeight = () => {
@@ -67,12 +73,44 @@ const EditProject: FC<Props> = ({ project }) => {
     validate: validateImageRestriction,
     enableReinitialize: true,
     onSubmit: (values) => {
+      const projectChangeCount = getFormChangeCount(formik);
+      if (isRestricted && projectChangeCount > 0) {
+        notify.failure(
+          "Project update failed",
+          new Error("You do not have permission to edit this project."),
+        );
+        formik.setSubmitting(false);
+        return;
+      }
+
+      const favoriteToSave =
+        favoriteDraft !== currentFavorite ? favoriteDraft : undefined;
+      const saveFavorite = () => {
+        if (favoriteToSave !== undefined) {
+          setFavorite(project.name, favoriteToSave);
+        }
+        setFavoriteDraft(undefined);
+      };
+
+      if (projectChangeCount === 0) {
+        if (favoriteToSave === undefined) {
+          formik.setSubmitting(false);
+          return;
+        }
+        saveFavorite();
+        formik.setFieldValue("readOnly", true);
+        formik.setSubmitting(false);
+        toastNotify.success("Favorite projects updated.");
+        return;
+      }
+
       const projectPayload = getProjectPayload(project, values) as LxdProject;
 
       projectPayload.etag = project.etag;
 
       updateProject(projectPayload)
         .then(() => {
+          saveFavorite();
           toastNotify.success(
             <>
               Project{" "}
@@ -98,6 +136,8 @@ const EditProject: FC<Props> = ({ project }) => {
   });
 
   const baseUrl = `${ROOT_PATH}/ui/project/${encodeURIComponent(project.name)}/configuration`;
+  const favoriteChanged =
+    favoriteDraft !== undefined && favoriteDraft !== currentFavorite;
 
   const setSection = (newSection: string) => {
     if (newSection === PROJECT_DETAILS) {
@@ -118,21 +158,34 @@ const EditProject: FC<Props> = ({ project }) => {
         section={section ?? slugify(PROJECT_DETAILS)}
         updateSection={setSection}
         isEdit={true}
+        favorite={favoriteDraft ?? currentFavorite}
+        onFavoriteChange={(favorite) => {
+          setFavoriteDraft(favorite === currentFavorite ? undefined : favorite);
+          ensureEditMode(formik);
+        }}
       />
-      {!isRestricted && (
+      {(!isRestricted || favoriteDraft !== undefined) && (
         <FormFooterLayout>
           {formik.values.readOnly ? null : (
             <>
               <Button
                 appearance="base"
-                onClick={async () => formik.setValues(initialValues)}
+                disabled={formik.isSubmitting}
+                onClick={async () => {
+                  setFavoriteDraft(undefined);
+                  await formik.setValues(initialValues);
+                }}
               >
                 Cancel
               </Button>
               <FormSubmitBtn
                 formik={formik}
                 baseUrl={baseUrl}
-                disabled={!formik.values.name}
+                disabled={
+                  !formik.values.name ||
+                  (isRestricted && getFormChangeCount(formik) > 0)
+                }
+                additionalChangeCount={favoriteChanged ? 1 : 0}
               />
             </>
           )}

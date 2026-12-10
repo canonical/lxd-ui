@@ -30,49 +30,122 @@
 
   .p-search-box .p-search-box__input,
   .p-search-box .p-search-box__input:hover {
-    background: black !important;
-    border-color: white !important;
-    color: white;
+    background: transparent !important;
+    border-color: transparent !important;
+    color: $colors--theme--text-default;
   }
 
   .list {
+    border-top: 1px solid $colors--theme--border-default;
     box-shadow: 0 $sp-unit $sp-unit 0 rgb(0 0 0 / 50%);
-    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0 $sph--large;
     width: 21rem;
 
-    .all-projects {
-      margin-bottom: $spv--small;
+    .project-search {
+      border-bottom: 1px solid $colors--theme--border-default;
+      flex-shrink: 0;
+    }
+
+    .create-project,
+    .project-search,
+    .projects {
+      margin-left: -$sph--large;
+      margin-right: -$sph--large;
+      width: calc(100% + 2 * $sph--large);
+    }
+
+    .create-project {
+      flex-shrink: 0;
+      padding: $spv--small ($sph--large * 2);
     }
 
     .projects {
       max-height: 20rem;
+      overflow-anchor: none;
       overflow-y: auto;
 
+      .project-row {
+        align-items: center;
+        display: flex;
+        padding-left: $sph--small;
+        padding-right: $sph--large;
+
+        &:hover {
+          background-color: $colors--theme--background-hover;
+        }
+      }
+
+      .favorite-slot {
+        align-items: center;
+        align-self: flex-start;
+        display: flex;
+        flex: 0 0 2rem;
+        height: map-get($settings-text-default, line-height) + 2 * $spv--small;
+        justify-content: center;
+        padding: $spv--small 0;
+      }
+
+      .favorite-toggle:not(.is-favorite) svg {
+        opacity: 0;
+      }
+
+      .favorite-toggle,
+      .favorite-toggle:hover,
+      .favorite-toggle:active,
+      .favorite-toggle[aria-pressed="true"] {
+        background-color: transparent;
+      }
+
+      .project-row:hover .favorite-toggle svg,
+      .project-row:focus-within .favorite-toggle svg {
+        opacity: 1;
+      }
+
       .link {
-        padding-bottom: $spv--small;
-        padding-left: 2rem;
-        padding-top: $spv--small;
+        flex: 1;
+        min-width: 0;
+        padding: $spv--small 0;
+
+        &:hover,
+        &:active {
+          background-color: transparent;
+        }
+      }
+
+      .project-summary {
+        align-items: baseline;
+        display: flex;
+        gap: $sph--small;
+        justify-content: space-between;
       }
 
       .name {
-        display: inline-block;
-        vertical-align: top;
-        width: 10rem;
+        min-width: 0;
       }
 
       .count {
         color: $color-mid-light;
+        flex-shrink: 0;
       }
 
       .description {
         color: $color-mid-light;
-        width: 12rem;
       }
     }
 
     hr {
       background-color: $colors--theme--background-default;
-      margin-top: $spv--large;
+      flex-shrink: 0;
+      margin: $spv--small 0;
+
+      &.create-project-separator {
+        background-color: $colors--theme--border-default;
+        margin-left: -1rem;
+        margin-right: -1rem;
+        width: calc(100% + 2rem);
+      }
     }
   }
 }
@@ -88,6 +161,10 @@
       border: 0;
       border-bottom: 1px solid $colors--dark-theme--border-high-contrast;
       margin-left: $sph--x-large;
+
+      &[aria-expanded="true"] {
+        border-bottom-color: transparent;
+      }
     }
   }
 }
