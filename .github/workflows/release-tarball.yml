@@ -179,3 +179,73 @@ jobs:
           LXD_CHANNEL: ${{ matrix.lxd_channel }}
           PLAYWRIGHT_HTML_OPEN: never
         run: npx playwright test --project "$BROWSER:lxd-${LXD_CHANNEL//\//-}:$DEPLOYMENT"
+
+  publish:
+    if: ${{ github.repository == 'canonical/lxd-ui' }}
+    needs: [build, e2e]
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: ui-release-${{ needs.build.outputs.target }}
+      cancel-in-progress: false
+    steps:
+      - name: Download the tested UI
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lxd-ui-tarball
+          path: ${{ runner.temp }}/ui-package
+
+      - name: Publish GitHub Release assets
+        working-directory: ${{ runner.temp }}/ui-package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.build.outputs.target }}
+          VERSIONED: ${{ needs.build.outputs.versioned }}
+          UI_COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          sha256sum --check lxd-ui.tar.gz.sha256
+          assets=(lxd-ui.tar.gz lxd-ui.tar.gz.sha256)
+
+          if [[ "$VERSIONED" == true ]]; then
+            tag_commit="$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)"
+            if [[ "$tag_commit" != "$UI_COMMIT" ]]; then
+              echo "Tag $RELEASE_TAG does not match the tested commit $UI_COMMIT" >&2
+              exit 1
+            fi
+
+            if ! existing="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name')"; then
+              gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" \
+                --notes "" "${assets[@]}"
+              exit
+            fi
+
+            # Preserve existing versioned assets so downstream checksum pins stay valid.
+            for asset in "${assets[@]}"; do
+              if grep -Fxq "$asset" <<< "$existing"; then
+                gh release download "$RELEASE_TAG" --pattern "$asset" --output "$asset.published"
+                cmp "$asset" "$asset.published"
+              else
+                gh release upload "$RELEASE_TAG" "$asset"
+              fi
+            done
+          else
+            branch="${RELEASE_TAG#edge-}"
+            branch_tip="$(gh api "repos/$GH_REPO/git/ref/heads/$branch" --jq .object.sha)"
+            if [[ "$branch_tip" != "$UI_COMMIT" ]]; then
+              echo "$branch has advanced past $UI_COMMIT. Skipping this rolling release."
+              exit 0
+            fi
+
+            if gh release view "$RELEASE_TAG" > /dev/null; then
+              gh release upload "$RELEASE_TAG" --clobber lxd-ui.tar.gz.sha256 lxd-ui.tar.gz
+              gh api --method PATCH "repos/$GH_REPO/git/refs/tags/$RELEASE_TAG" \
+                -f sha="$UI_COMMIT" -F force=true --silent
+            else
+              gh release create "$RELEASE_TAG" --target "$UI_COMMIT" --prerelease --latest=false \
+                --title "LXD UI ($branch)" --notes "Latest successful UI build from $branch." \
+                "${assets[@]}"
+            fi
+          fi
