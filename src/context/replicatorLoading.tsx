@@ -8,7 +8,11 @@ import {
 import { useOperations } from "context/operationsProvider";
 import type { LxdOperation } from "types/operation";
 import type { LxdReplicator, LxdReplicatorStatus } from "types/replicator";
-import { getOperationEntityUrls } from "util/operations";
+import {
+  getOperationReplicatorKeys,
+  getReplicatorKey,
+  isRunningReplicatorOperation,
+} from "util/replicator";
 
 interface ReplicatorLoadingType {
   getStatus: (replicator: LxdReplicator) => LxdReplicatorStatus;
@@ -31,40 +35,6 @@ const ReplicatorRunningContext = createContext<ReplicatorLoadingType>({
   setLastRunError: () => undefined,
   clearLastRunError: () => undefined,
 });
-
-const getReplicatorKey = ({
-  name,
-  project,
-}: Pick<LxdReplicator, "name" | "project">) => `${project}/${name}`;
-
-export const parseReplicatorKeyFromUrl = (url: string): string | null => {
-  try {
-    const parsed = new URL(url, "http://localhost");
-    const pathParts = parsed.pathname.split("/").filter(Boolean);
-    const replicatorIndex = pathParts.indexOf("replicators");
-
-    if (replicatorIndex === -1 || !pathParts[replicatorIndex + 1]) {
-      return null;
-    }
-
-    const name = decodeURIComponent(pathParts[replicatorIndex + 1]);
-    const project = parsed.searchParams.get("project") || "default";
-
-    return getReplicatorKey({ name, project });
-  } catch {
-    return null;
-  }
-};
-
-const getOperationReplicatorKeys = (operation: LxdOperation): string[] => {
-  return getOperationEntityUrls(operation, [])
-    .map(parseReplicatorKeyFromUrl)
-    .filter((key): key is string => Boolean(key));
-};
-
-const isRunningReplicatorOperation = (operation: LxdOperation): boolean => {
-  return operation.description === "Running replicator";
-};
 
 const isFailedReplicatorOperation = (operation: LxdOperation): boolean => {
   return (

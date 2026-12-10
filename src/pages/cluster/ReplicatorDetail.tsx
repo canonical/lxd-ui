@@ -7,8 +7,11 @@ import { useReplicatorLoading } from "context/replicatorLoading";
 import { useReplicator } from "context/useReplicators";
 import ReplicatorDetailHeader from "pages/cluster/ReplicatorDetailHeader";
 import ReplicatorGeneralSection from "pages/cluster/ReplicatorGeneralSection";
+import ReplicatorLatestRun from "pages/cluster/ReplicatorLatestRun";
+import ReplicatorLatestSuccessfulRun from "pages/cluster/ReplicatorLatestSuccessfulRun";
 import ReplicatorRunTime from "pages/cluster/ReplicatorRunTime";
 import ReplicatorStatus from "pages/cluster/ReplicatorStatus";
+import { isoTimeToString } from "util/helpers";
 import EditReplicatorPanel from "pages/cluster/panels/EditReplicatorPanel";
 import usePanelParams, { panels } from "util/usePanelParams";
 
@@ -31,6 +34,9 @@ const ReplicatorDetail: FC = () => {
   } = useReplicator(name, project || "default");
   const replicatorRunning = useReplicatorLoading();
 
+  const isLatestRunFailed =
+    !!replicator && replicatorRunning.getStatus(replicator) === "Failed";
+
   const lastRunError = replicator
     ? replicatorRunning.getLastRunError(replicator)
     : undefined;
@@ -49,12 +55,25 @@ const ReplicatorDetail: FC = () => {
     );
   }
 
+  // The failed run card replaces the empty state when nothing succeeded yet.
+  const showLatestSuccessfulRun =
+    !!isoTimeToString(replicator.last_success_at ?? "") || !isLatestRunFailed;
+
   return (
     <>
       <CustomLayout header={<ReplicatorDetailHeader replicator={replicator} />}>
         <NotificationRow />
         <Row className="replicator-detail">
           <ReplicatorGeneralSection replicator={replicator} />
+          <h5>Runs</h5>
+          <div className="replicator-runs">
+            {showLatestSuccessfulRun && (
+              <ReplicatorLatestSuccessfulRun replicator={replicator} />
+            )}
+            {isLatestRunFailed && (
+              <ReplicatorLatestRun replicator={replicator} />
+            )}
+          </div>
 
           <Row className="section replicator-sync">
             <Col size={3}>
