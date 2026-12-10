@@ -70,15 +70,15 @@ const ClusterMemberDetailSystem: FC<Props> = ({ resources, state }) => {
         {resources?.system.firmware && (
           <>
             <tr>
-              <th className="u-text--muted">Firmware Vendor</th>
+              <th className="u-text--muted">Firmware vendor</th>
               <td>{resources.system.firmware.vendor}</td>
             </tr>
             <tr>
-              <th className="u-text--muted">Firmware Date</th>
+              <th className="u-text--muted">Firmware date</th>
               <td>{resources.system.firmware.date}</td>
             </tr>
             <tr>
-              <th className="u-text--muted">Firmware Version</th>
+              <th className="u-text--muted">Firmware version</th>
               <td>{resources.system.firmware.version}</td>
             </tr>
           </>
@@ -88,19 +88,19 @@ const ClusterMemberDetailSystem: FC<Props> = ({ resources, state }) => {
         {resources?.system.chassis && (
           <>
             <tr>
-              <th className="u-text--muted">Chassis Vendor</th>
+              <th className="u-text--muted">Chassis vendor</th>
               <td>{resources.system.chassis.vendor}</td>
             </tr>
             <tr>
-              <th className="u-text--muted">Chassis Type</th>
+              <th className="u-text--muted">Chassis type</th>
               <td>{resources.system.chassis.type}</td>
             </tr>
             <tr>
-              <th className="u-text--muted">Chassis Serial</th>
+              <th className="u-text--muted">Chassis serial</th>
               <td>{resources.system.chassis.serial || "N/A"}</td>
             </tr>
             <tr>
-              <th className="u-text--muted">Chassis Version</th>
+              <th className="u-text--muted">Chassis version</th>
               <td>{resources.system.chassis.version || "N/A"}</td>
             </tr>
           </>
@@ -110,19 +110,19 @@ const ClusterMemberDetailSystem: FC<Props> = ({ resources, state }) => {
         {resources?.system.motherboard && (
           <>
             <tr>
-              <th className="u-text--muted">Motherboard Vendor</th>
+              <th className="u-text--muted">Motherboard vendor</th>
               <td>{resources.system.motherboard.vendor}</td>
             </tr>
             <tr>
-              <th className="u-text--muted">Motherboard Product</th>
+              <th className="u-text--muted">Motherboard product</th>
               <td>{resources.system.motherboard.product}</td>
             </tr>
             <tr>
-              <th className="u-text--muted">Motherboard Serial</th>
+              <th className="u-text--muted">Motherboard serial</th>
               <td>{resources.system.motherboard.serial || "N/A"}</td>
             </tr>
             <tr>
-              <th className="u-text--muted">Motherboard Version</th>
+              <th className="u-text--muted">Motherboard version</th>
               <td>{resources.system.motherboard.version || "N/A"}</td>
             </tr>
           </>

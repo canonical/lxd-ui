@@ -34,7 +34,7 @@ test.describe("Initial access with bearer token", () => {
 
     await expect(
       page.getByText(
-        "LXD uses mutual TLS for server client-server authentication. Your browser must have a client certificate installed and selected in order to proceed.",
+        "LXD uses mutual TLS for client-server authentication. Your browser must have a client certificate installed and selected in order to proceed.",
       ),
     ).toBeVisible();
 

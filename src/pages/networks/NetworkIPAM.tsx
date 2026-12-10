@@ -180,7 +180,7 @@ const NetworkIPAM: FC = () => {
           <PageHeader.Left>
             <PageHeader.Title>
               <NetworkIPAMExplanationTooltip>
-                IP Address Management
+                IP address management
               </NetworkIPAMExplanationTooltip>
             </PageHeader.Title>
           </PageHeader.Left>

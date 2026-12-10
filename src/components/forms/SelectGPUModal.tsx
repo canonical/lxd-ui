@@ -66,7 +66,7 @@ const SelectGPUModal: FC<Props> = ({ onSelect, onClose }) => {
             {
               content: card.pci_address,
               role: "cell",
-              "aria-label": "PCI Address",
+              "aria-label": "PCI address",
               onClick: selectCard,
             },
             {

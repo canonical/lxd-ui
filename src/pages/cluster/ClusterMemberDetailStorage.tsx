@@ -26,10 +26,10 @@ const ClusterMemberDetailStorage: FC<Props> = ({ resources }) => {
               <div>Mounted: {disk.mounted ? "Yes" : "No"}</div>
               <div>Removable: {disk.removable ? "Yes" : "No"}</div>
               <div>RPM: {disk.rpm}</div>
-              <div>Block Size: {humanFileSize(disk.block_size)}</div>
-              <div>PCI Address: {disk.pci_address}</div>
-              <div>NUMA Node: {disk.numa_node}</div>
-              <div>Device Path: {disk.device_path}</div>
+              <div>Block size: {humanFileSize(disk.block_size)}</div>
+              <div>PCI address: {disk.pci_address}</div>
+              <div>NUMA node: {disk.numa_node}</div>
+              <div>Device path: {disk.device_path}</div>
               <div>Device ID: {disk.device_id}</div>
               <div>WWN: {disk.wwn}</div>
 

@@ -145,7 +145,7 @@ const ExportInstanceModal: FC<Props> = ({ instance, close }) => {
     <Modal
       close={close}
       className="export-instance-modal"
-      title="Export Instance"
+      title="Export instance"
       buttonRow={
         <>
           <Button

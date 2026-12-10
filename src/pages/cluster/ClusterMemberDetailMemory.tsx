@@ -79,7 +79,7 @@ const ClusterMemberDetailMemory: FC<Props> = ({ resources, state, member }) => {
         </tr>
         {resources?.memory.nodes?.map((node, index) => (
           <tr key={index}>
-            <th className="u-text--muted">NUMA Node {node.numa_node}</th>
+            <th className="u-text--muted">NUMA node {node.numa_node}</th>
             <td>
               <div>Used: {humanFileSize(node.used)}</div>
               <div>Total: {humanFileSize(node.total)}</div>

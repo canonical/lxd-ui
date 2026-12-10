@@ -211,7 +211,7 @@ const ProjectRichTooltip: FC<Props> = ({ projectName }) => {
       valueTitle: computeLimits.length > 0 ? computeLimits.join(", ") : "-",
     },
     {
-      title: "Storage & Network",
+      title: "Storage & network",
       value:
         storageNetworkLimits.length > 0 ? (
           <List

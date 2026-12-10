@@ -19,11 +19,11 @@ const ClusterMemberDetailPCI: FC<Props> = ({ resources }) => {
               <div>
                 Product: {device.product} ({device.product_id})
               </div>
-              <div>PCI Address: {device.pci_address}</div>
+              <div>PCI address: {device.pci_address}</div>
               <div>Driver: {device.driver || "N/A"}</div>
-              <div>Driver Version: {device.driver_version || "N/A"}</div>
-              <div>NUMA Node: {device.numa_node}</div>
-              <div>IOMMU Group: {device.iommu_group}</div>
+              <div>Driver version: {device.driver_version || "N/A"}</div>
+              <div>NUMA node: {device.numa_node}</div>
+              <div>IOMMU group: {device.iommu_group}</div>
               {/* Optionally show VPD if it contains keys */}
               {device.vpd && Object.keys(device.vpd).length > 0 && (
                 <div>

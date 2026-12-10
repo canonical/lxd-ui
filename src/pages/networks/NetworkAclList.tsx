@@ -58,11 +58,11 @@ const NetworkAclList: FC = () => {
       : []),
     { content: "Description", sortKey: "description" },
     {
-      content: "Ingress Rules",
+      content: "Ingress rules",
       sortKey: "ingress",
       className: "u-align--right",
     },
-    { content: "Egress Rules", sortKey: "egress", className: "u-align--right" },
+    { content: "Egress rules", sortKey: "egress", className: "u-align--right" },
     { content: "Used by", sortKey: "usedBy", className: "u-align--right" },
   ];
 

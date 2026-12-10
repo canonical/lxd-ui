@@ -62,15 +62,15 @@ const CertificateGenerate: FC = () => {
             title="TLS login"
             severity="information"
           >
-            LXD uses mutual TLS for server client-server authentication. Your
-            browser must have a client certificate installed and selected in
-            order to proceed.{" "}
+            LXD uses mutual TLS for client-server authentication. Your browser
+            must have a client certificate installed and selected in order to
+            proceed.{" "}
             <a
               href="https://github.com/canonical/lxd-ui/wiki/Authentication-Setup-FAQ"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Authentication Setup FAQ
+              Authentication setup FAQ
               <DsIcon className="external-link-icon" icon="external-link" />
             </a>
           </Notification>

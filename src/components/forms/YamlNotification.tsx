@@ -36,7 +36,7 @@ const YamlNotification: FC<Props> = ({ entity, docPath }) => {
   return (
     <Notification
       severity="information"
-      title="YAML Configuration"
+      title="YAML configuration"
       onDismiss={handleClose}
       actions={[
         <DocLink docPath={docPath} key="learn-more-link">

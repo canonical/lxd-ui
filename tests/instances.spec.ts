@@ -371,7 +371,7 @@ test("instance yaml edit", async ({ page }) => {
   await page.getByRole("button", { name: "Save changes" }).click();
   await dismissNotification(page, `Instance ${vmInstance} updated.`);
 
-  await page.getByText("YAML Configuration").click();
+  await page.getByText("YAML configuration").click();
   await assertTextVisible(page, "DescriptionA-new-description");
 });
 
@@ -379,7 +379,7 @@ test("Copy an instance", async ({ page }) => {
   await visitInstance(page, instance);
   await page.getByRole("button", { name: "Copy" }).click();
   await page
-    .getByRole("dialog", { name: "Copy Instance" })
+    .getByRole("dialog", { name: "Copy instance" })
     .getByRole("button", { name: "Copy" })
     .click();
 
