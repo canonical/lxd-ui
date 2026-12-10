@@ -69,9 +69,17 @@ interface Props {
   formik: FormikProps<ProjectDetailsFormValues>;
   project?: LxdProject;
   isEdit: boolean;
+  favorite: boolean;
+  onFavoriteChange: (favorite: boolean) => void;
 }
 
-const ProjectDetailsForm: FC<Props> = ({ formik, project, isEdit }) => {
+const ProjectDetailsForm: FC<Props> = ({
+  formik,
+  project,
+  isEdit,
+  favorite,
+  onFavoriteChange,
+}) => {
   const { data: networks = [] } = useNetworks(project?.name || "default");
   const managedNetworks = networks.filter((network) => network.managed);
   const isDefaultProject = formik.values.name === "default";
@@ -110,6 +118,17 @@ const ProjectDetailsForm: FC<Props> = ({ formik, project, isEdit }) => {
               required
             />
           )}
+
+          <CheckboxInput
+            id="favorite"
+            name="favorite"
+            label="Include in my favorite projects"
+            checked={favorite}
+            disabled={isEdit && formik.isSubmitting}
+            onChange={(event) => {
+              onFavoriteChange(event.currentTarget.checked);
+            }}
+          />
 
           <AutoExpandingTextArea
             id="description"

@@ -34,6 +34,7 @@ import { slugify } from "util/slugify";
 import { fetchProfile, updateProfile } from "api/profiles";
 import { useProfile } from "context/useProfiles";
 import { useAuth } from "context/auth";
+import { useSharedProjectFavorites } from "context/useProjectFavorites";
 import ProjectRichChip from "pages/projects/ProjectRichChip";
 import type { ProjectFormValues } from "types/forms/project";
 import {
@@ -49,7 +50,9 @@ const CreateProject: FC = () => {
   const queryClient = useQueryClient();
   const controllerState = useState<AbortController | null>(null);
   const [section, setSection] = useState(slugify(PROJECT_DETAILS));
+  const [favorite, setFavorite] = useState(false);
   const { isFineGrained } = useAuth();
+  const { setCreatedProjectFavorite } = useSharedProjectFavorites();
 
   const { data: defaultProjectDefaultProfile } = useProfile(
     "default",
@@ -136,6 +139,7 @@ const CreateProject: FC = () => {
         }),
       )
         .then(async () => {
+          setCreatedProjectFavorite(values.name, favorite);
           if (
             (!values.default_instance_storage_pool && !hasNetwork) ||
             values.features_profiles === false
@@ -203,6 +207,8 @@ const CreateProject: FC = () => {
           setSection(slugify(newSection));
         }}
         isEdit={false}
+        favorite={favorite}
+        onFavoriteChange={setFavorite}
       />
       <FormFooterLayout>
         <Button appearance="base" onClick={async () => navigate(-1)}>

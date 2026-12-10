@@ -1,11 +1,21 @@
-import { createContext, useContext, type FC, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useMemo,
+  type FC,
+  type ReactNode,
+} from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "util/queryKeys";
 import { fetchCertificates } from "api/certificates";
 import { fetchProjects } from "api/projects";
 import { fetchCurrentIdentity } from "api/auth-identities";
 import { useSupportedFeatures } from "./useSupportedFeatures";
-import { getLoginProject } from "util/loginProject";
+import { getLoginProject, useLoginProject } from "util/loginProject";
+import {
+  ProjectFavoritesContext,
+  useProjectFavorites,
+} from "context/useProjectFavorites";
 import { AUTH_METHOD, type LXDAuthMethod } from "util/authentication";
 import type { LxdIdentity } from "types/permissions";
 
@@ -46,6 +56,8 @@ interface ProviderProps {
 }
 
 export const AuthProvider: FC<ProviderProps> = ({ children }) => {
+  // Subscribe to both settings changes in this tab and storage events in others.
+  useLoginProject();
   const { isSettingsLoading, settings, settingsError } = useSupportedFeatures();
 
   const authMethod = settings?.auth_user_method ?? null;
@@ -81,6 +93,7 @@ export const AuthProvider: FC<ProviderProps> = ({ children }) => {
     data: projects = [],
     isLoading: isProjectsLoading,
     error: projectError,
+    isSuccess: areProjectsLoaded,
   } = useQuery({
     queryKey: [queryKeys.projects],
     queryFn: async () => fetchProjects(isFineGrained()),
@@ -88,6 +101,15 @@ export const AuthProvider: FC<ProviderProps> = ({ children }) => {
   });
 
   const defaultProject = getLoginProject(projects);
+  const validProjectNames = useMemo(
+    () =>
+      areProjectsLoaded ? projects.map((project) => project.name) : undefined,
+    [areProjectsLoaded, projects],
+  );
+  const projectFavorites = useProjectFavorites(
+    areProjectsLoaded ? defaultProject : undefined,
+    validProjectNames,
+  );
   const isTls = authMethod === AUTH_METHOD.TLS;
 
   const {
@@ -134,7 +156,9 @@ export const AuthProvider: FC<ProviderProps> = ({ children }) => {
         currentIdentity: currentIdentity ?? null,
       }}
     >
-      {children}
+      <ProjectFavoritesContext.Provider value={projectFavorites}>
+        {children}
+      </ProjectFavoritesContext.Provider>
     </AuthContext.Provider>
   );
 };

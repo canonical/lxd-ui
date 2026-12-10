@@ -12,12 +12,14 @@ import {
   getLoginProject,
   loadLoginProject,
   saveLoginProject,
+  useLoginProject,
 } from "util/loginProject";
 import DsIcon from "components/DsIcon";
 
 const LoginProjectSelect: FC = () => {
   const [isEditMode, setEditMode] = useState(false);
   const { data: projects = [] } = useProjects();
+  const savedLoginProject = useLoginProject();
   const [value, setValue] = useState<string>(loadLoginProject() || "");
   const toastNotify = useToastNotification();
 
@@ -103,9 +105,9 @@ const LoginProjectSelect: FC = () => {
           hasIcon
         >
           <div className="readmode-value u-truncate">
-            {value === ALL_PROJECTS
+            {savedLoginProject === ALL_PROJECTS
               ? "All projects"
-              : value || getDefaultProject(projects)}
+              : getLoginProject(projects)}
           </div>
           <DsIcon icon="edit" className="edit-icon" />
         </Button>
