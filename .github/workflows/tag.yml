@@ -3,29 +3,41 @@ name: Tag creation for release
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   create-tag-from-version-file:
-    runs-on: ubuntu-latest
+    if: ${{ github.repository == 'canonical/lxd-ui' && (github.ref_name == 'main' || github.ref_name == 'stable-6') && github.ref_type == 'branch' }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.tag.outputs.name }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.ref }}
-          fetch-depth: 0
-      - name: Create tag
+          persist-credentials: false
+
+      - name: Create the version tag
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          # First we get the target tag name from the version file
-          tag_name="$(cat src/util/version.tsx | grep UI_VERSION | cut -d '"' -f2)"
-          
-          # If tag already exists, fail
-          if git rev-parse -q --verify "refs/tags/$tag_name" >/dev/null; then
-            echo "Tag $tag_name already exists, exiting"
+          tag="$(sed -n 's/^export const UI_VERSION = "\([^"]*\)";$/\1/p' src/util/version.tsx)"
+          if [[ ! "$tag" =~ ^[0-9]+(\.[0-9]+)+([-+][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid UI version tag: $tag" >&2
             exit 1
           fi
-          
-          # Now we create the tag and push it to the remote
-          git tag "$tag_name"
-          git push origin "$tag_name"
+          gh api --method POST "repos/$GH_REPO/git/refs" --silent \
+            -f ref="refs/tags/$tag" -f sha="$(git rev-parse HEAD)"
+          echo "name=$tag" >> "$GITHUB_OUTPUT"
+
+  release-tarball:
+    needs: create-tag-from-version-file
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release-tarball.yml
+    with:
+      tag: ${{ needs.create-tag-from-version-file.outputs.tag }}
