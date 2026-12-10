@@ -97,3 +97,12 @@ export const getCephMirroringState = (
   }
   return usedPools.some(isHidden) ? undefined : "mirrored";
 };
+
+// LXD reports when the latest run started, but not when the latest successful
+// run started. They are the same run only while the latest run is completed.
+export const getLastSuccessStartedAt = (
+  replicator: LxdReplicator,
+): string | undefined =>
+  replicator.last_run_status === "Completed"
+    ? replicator.last_run_at
+    : undefined;
