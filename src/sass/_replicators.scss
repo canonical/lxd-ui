@@ -21,6 +21,18 @@
 }
 
 .replicator-detail {
+  .replicator-project-list {
+    @include large {
+      row-gap: $spv--small;
+    }
+
+    .details-list-row {
+      @include large {
+        grid-template-columns: 10rem minmax(0, 1fr);
+      }
+    }
+  }
+
   .replicator-sync {
     th {
       width: 33%;
