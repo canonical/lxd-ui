@@ -124,3 +124,58 @@ jobs:
             ${{ runner.temp }}/ui-package/lxd-ui.tar.gz.sha256
           if-no-files-found: error
           retention-days: 7
+
+  e2e:
+    name: End-to-end tests
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON(needs.build.outputs.versioned == 'true' && '["chromium", "firefox"]' || '["chromium"]') }}
+        lxd_channel: ${{ fromJSON(needs.build.outputs.versioned == 'true' && '["latest/edge", "latest/stable"]' || '["latest/edge"]') }}
+        deployment: ${{ fromJSON(needs.build.outputs.versioned == 'true' && '["unclustered", "clustered", "single-node-cluster"]' || '["unclustered"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the packaged UI
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lxd-ui-tarball
+          path: ${{ runner.temp }}/ui-package
+
+      - name: Extract the UI under test
+        run: |
+          package="$RUNNER_TEMP/ui-package"
+          (cd "$package" && sha256sum --check lxd-ui.tar.gz.sha256)
+          mkdir -p build
+          tar -xf "$package/lxd-ui.tar.gz" -C build ui
+          cp build/ui/index.html build/index.html
+
+      - name: Set up LXD and serve the packaged UI
+        uses: ./.github/actions/setup-lxd
+        with:
+          lxd_channel: ${{ matrix.lxd_channel }}
+          deployment: ${{ matrix.deployment }}
+          browser: ${{ matrix.browser }}
+          static_ui: 'true'
+          lxd_oidc_client_id: "RYDnMpkygLAMfeo17lU7LYwWGxisRuRR"
+          lxd_oidc_client_secret: "CNKX4UmrZKZJq5rJy5VM_JfcNPqkws1rwWWQk_q0oyZ8gABARr19ic7xrhPssGA1"
+          lxd_oidc_issuer: "https://dev-h6c02msuggpi6ijh.eu.auth0.com/"
+          lxd_oidc_audience: "https://dev-h6c02msuggpi6ijh.eu.auth0.com/api/v2/"
+          lxd_oidc_user: "lxd-ui-e2e-tests@example.org"
+          lxd_oidc_password: "lxd-ui-e2e-password"
+          lxd_oidc_groups_claim: "lxd-idp-groups"
+
+      - name: Run Playwright tests
+        env:
+          BROWSER: ${{ matrix.browser }}
+          DEPLOYMENT: ${{ matrix.deployment }}
+          LXD_CHANNEL: ${{ matrix.lxd_channel }}
+          PLAYWRIGHT_HTML_OPEN: never
+        run: npx playwright test --project "$BROWSER:lxd-${LXD_CHANNEL//\//-}:$DEPLOYMENT"
