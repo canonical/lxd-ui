@@ -42,7 +42,7 @@ const ImageRegistryDetailHeader: FC<Props> = ({ imageRegistry }) => {
     }
 
     if (!imageRegistry) {
-      return "Invalid Image Registry: Cannot be renamed";
+      return "Invalid image registry: cannot be renamed";
     }
 
     if (imageRegistry.builtin) {

@@ -79,7 +79,7 @@ const InstanceCreateDetailsForm: FC<Props> = ({
       <Row>
         <Col size={12}>
           <Label forId="select-image" required>
-            Base Image
+            Base image
           </Label>
           <div className="p-form__control u-clearfix base-image">
             {formik.values.image ? (

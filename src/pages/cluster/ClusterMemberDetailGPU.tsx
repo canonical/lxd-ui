@@ -15,11 +15,11 @@ const ClusterMemberDetailGPU: FC<Props> = ({ resources }) => {
             <td>
               <div>Product: {card.product}</div>
               <div>Vendor: {card.vendor}</div>
-              <div>PCI Address: {card.pci_address}</div>
+              <div>PCI address: {card.pci_address}</div>
               <div>
                 Driver: {card.driver} ({card.driver_version})
               </div>
-              <div>NUMA Node: {card.numa_node}</div>
+              <div>NUMA node: {card.numa_node}</div>
 
               {/* DRM info */}
               {card.drm && (

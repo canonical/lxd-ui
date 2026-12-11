@@ -39,7 +39,7 @@ const ImageRegistryRichTooltip: FC<Props> = ({
 
   const rows: TooltipRow[] = [
     {
-      title: "Image Registry",
+      title: "Image registry",
       value: imageRegistry ? (
         <Link
           to={imageRegistryUrl}

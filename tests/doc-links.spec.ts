@@ -90,7 +90,7 @@ test("Ensure the documentation link text and link targets are present: Instance 
     "/documentation/reference/instance_options/#instance-options-snapshots-names",
   );
 
-  await page.getByText("YAML Configuration").click();
+  await page.getByText("YAML configuration").click();
 
   await validateLink(
     page,

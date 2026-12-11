@@ -39,7 +39,7 @@ const GpuDeviceInput: FC<Props> = ({ device, onChange, disableReason }) => {
       <Input
         key={key}
         type="text"
-        label={isPci ? "PCI Address" : "ID"}
+        label={isPci ? "PCI address" : "ID"}
         value={isPci ? device.pci : device.id}
         onChange={(e) =>
           onChange?.(
