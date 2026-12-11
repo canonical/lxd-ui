@@ -9,6 +9,7 @@ import { addTarget } from "util/target";
 import { debounceAsync } from "util/debounce";
 import crypto from "crypto";
 import { ROOT_PATH } from "util/rootPath";
+import cronstrue from "cronstrue";
 
 export const UNDEFINED_DATE = "0001-01-01T00:00:00Z";
 
@@ -161,6 +162,19 @@ export const handleRawResponse = async (
   }
   return response;
 };
+
+// LXD splits schedule lists on ", ", plain commas belong to the cron fields
+export const splitSchedule = (schedule: string): string[] =>
+  schedule.split(", ");
+
+export const cronToTextLines = (schedule: string): string[] =>
+  splitSchedule(schedule).map((part) => {
+    try {
+      return cronstrue.toString(part, { use24HourTimeFormat: true });
+    } catch {
+      return part;
+    }
+  });
 
 export const humanFileSize = (bytes: number, precision = 1): string => {
   if (Math.abs(bytes) < 1000) {

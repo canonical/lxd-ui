@@ -33,11 +33,16 @@ const OverflowList: FC<Props> = ({
     );
   }
 
-  const [first, ...hidden] = items;
+  // keep the collapsed list within collapseAbove rows, counting the "+N" row
+  const shownCount = Math.max(collapseAbove - 1, 1);
+  const shown = items.slice(0, shownCount);
+  const hidden = items.slice(shownCount);
 
   return (
     <div className={wrapperClassName}>
-      {first.content}
+      {shown.map((item) => (
+        <Fragment key={item.key}>{item.content}</Fragment>
+      ))}
       <ContextualMenu
         position="left"
         scrollOverflow
