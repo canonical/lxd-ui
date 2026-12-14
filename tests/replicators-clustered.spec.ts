@@ -50,9 +50,7 @@ test("Replicator", async ({ page }, testInfo) => {
   await expect(
     page.getByRole("gridcell", { name: updatedDescription }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("gridcell", { name: updatedSchedule }),
-  ).toBeVisible();
+  await expect(page.getByRole("gridcell", { name: "At 02:30" })).toBeVisible();
 
   await runReplicatorFromDetailPage(
     page,

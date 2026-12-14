@@ -2,13 +2,18 @@ import { useEffect, type FC, type ReactNode } from "react";
 import { Spinner, useNotify } from "@canonical/react-components";
 import DetailsTable from "components/DetailsTable";
 import ExplanationTooltip from "components/ExplanationTooltip";
+import OverflowList from "components/OverflowList";
 import { useInstances } from "context/useInstances";
 import { useProject } from "context/useProjects";
 import { useStoragePools } from "context/useStoragePools";
 import ClusterLinkRichChip from "pages/cluster/ClusterLinkRichChip";
 import type { LxdReplicator } from "types/replicator";
 import { useProjectEntitlements } from "util/entitlements/projects";
-import { capitalizeFirstLetter } from "util/helpers";
+import {
+  capitalizeFirstLetter,
+  cronToTextLines,
+  splitSchedule,
+} from "util/helpers";
 import { getCephMirroringState } from "util/replicator";
 
 interface Props {
@@ -104,6 +109,12 @@ const ReplicatorGeneralSection: FC<Props> = ({ replicator }) => {
     );
   };
 
+  const scheduleCrons = splitSchedule(replicator.config.schedule ?? "");
+  const scheduleLines = cronToTextLines(replicator.config.schedule ?? "");
+  // with 4+ schedules only the first 2 show, then "+N"
+  const lastShownSchedule =
+    scheduleCrons.length > 3 ? 1 : scheduleCrons.length - 1;
+
   return (
     <section
       className="replicator-general"
@@ -137,7 +148,31 @@ const ReplicatorGeneralSection: FC<Props> = ({ replicator }) => {
               "-"
             ),
           },
-          { label: "Schedule", value: replicator.config.schedule || "-" },
+          {
+            id: "schedule",
+            label: (
+              <ExplanationTooltip explanation="Replicator run schedule from inputted cron expression, shown in server time.">
+                Schedule
+              </ExplanationTooltip>
+            ),
+            value: replicator.config.schedule ? (
+              <OverflowList
+                label="schedules"
+                collapseAbove={3}
+                items={scheduleCrons.map((cron, index) => ({
+                  key: `${index}`,
+                  content: (
+                    <div title={cron}>
+                      {scheduleLines[index]}
+                      {index < lastShownSchedule && ";"}
+                    </div>
+                  ),
+                }))}
+              />
+            ) : (
+              "-"
+            ),
+          },
           {
             id: "ceph-rbd-mirroring",
             label: (
