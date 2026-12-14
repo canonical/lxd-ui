@@ -12,6 +12,7 @@ const ClusterServer: FC = () => {
   return (
     <BaseLayout
       mainClassName="cluster-server"
+      titleLabel="Server"
       title={<ServerExplanationTooltip>Server</ServerExplanationTooltip>}
     >
       <Row>

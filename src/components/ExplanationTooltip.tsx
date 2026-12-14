@@ -3,6 +3,7 @@ import classNames from "classnames";
 import { Tooltip } from "@canonical/react-components";
 import DocLink from "components/DocLink";
 import DsIcon from "components/DsIcon";
+import LabelWithIcon from "components/LabelWithIcon";
 
 interface Props {
   explanation: ReactNode;
@@ -19,30 +20,38 @@ const ExplanationTooltip: FC<Props> = ({
   className,
   children,
 }) => {
-  const tooltip = (
-    <Tooltip
-      zIndex={1000}
-      tooltipClassName="explanation-tooltip-portal"
-      position="top-center"
-      message={
-        <span className="explanation-tooltip">
-          <span>{explanation}</span>
-          {docPath && (
-            <DocLink docPath={docPath} hasExternalIcon>
-              {docLabel}
-            </DocLink>
-          )}
-        </span>
-      }
-    >
-      <DsIcon icon="help" className="explanation-tooltip-icon" />
-    </Tooltip>
-  );
-
   return (
     <span className={classNames("explanation-tooltip-wrapper", className)}>
-      {children}
-      {tooltip}
+      <LabelWithIcon
+        icon={
+          <Tooltip
+            zIndex={1000}
+            tooltipClassName="explanation-tooltip-portal"
+            position="top-center"
+            message={
+              <span className="explanation-tooltip">
+                <span>{explanation}</span>
+                {docPath && (
+                  <DocLink docPath={docPath} hasExternalIcon>
+                    {docLabel}
+                  </DocLink>
+                )}
+              </span>
+            }
+          >
+            <DsIcon
+              icon="help"
+              aria-label="Help"
+              tabIndex={0}
+              className={classNames("explanation-tooltip-icon", {
+                "explanation-tooltip-icon--with-label": children,
+              })}
+            />
+          </Tooltip>
+        }
+      >
+        {children}
+      </LabelWithIcon>
     </span>
   );
 };

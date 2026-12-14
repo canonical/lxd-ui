@@ -135,7 +135,7 @@ const ReplicatorList: FC<Props> = ({ variant = "main", project, cluster }) => {
           content: <ReplicatorStatus replicator={replicator} />,
           role: "cell",
           "aria-label": "Status",
-          className: "status-cell",
+          className: "status-cell u-nowrap",
         },
         {
           content: <ReplicatorRunTime replicator={replicator} />,

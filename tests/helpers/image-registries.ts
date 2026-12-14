@@ -95,9 +95,12 @@ export const deleteImageRegistry = async (page: Page, name: string) => {
 export const openImageRegistryEditPanel = async (page: Page, name: string) => {
   await visitImageRegistry(page, name);
   await page.getByRole("button").filter({ hasText: "Edit registry" }).click();
-  await page
-    .getByRole("heading", { name: "Edit image registry", exact: true })
-    .isVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Edit image registry Help",
+      exact: true,
+    }),
+  ).toBeVisible();
 };
 
 export const validateRegistryRow = async (

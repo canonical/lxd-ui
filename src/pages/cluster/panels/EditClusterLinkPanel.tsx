@@ -110,13 +110,16 @@ const EditClusterLinkPanel: FC<Props> = ({ identity, clusterLink }) => {
   return (
     <SidePanel>
       <SidePanel.Header>
-        <SidePanel.HeaderTitle className="u-truncate">
+        <h2
+          className="p-panel__title u-truncate"
+          aria-label="Edit cluster link"
+        >
           <ClusterLinkExplanationTooltip>
             <span title={`Edit cluster link ${clusterLink.name}`}>
               Edit cluster link
             </span>
           </ClusterLinkExplanationTooltip>
-        </SidePanel.HeaderTitle>
+        </h2>
       </SidePanel.Header>
       <Row className="u-no-padding">
         {error && (

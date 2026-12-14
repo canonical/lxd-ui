@@ -82,7 +82,7 @@ const ProjectTable: FC<Props> = ({ projects, isAllProjects = false }) => {
         },
         {
           content: (
-            <span className="description" title={project.description}>
+            <span className="description u-nowrap" title={project.description}>
               {project.description || "-"}
             </span>
           ),

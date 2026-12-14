@@ -7,7 +7,6 @@ const ProfileExplanationTooltip: FC<{
 }> = ({ children, additionalInformation }) => {
   return (
     <ExplanationTooltip
-      className="explanation-tooltip-wrapper--inline"
       explanation={
         additionalInformation
           ? additionalInformation

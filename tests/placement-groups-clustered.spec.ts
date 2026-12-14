@@ -41,7 +41,7 @@ test("apply placement group to profile", async ({ page }, testInfo) => {
   await createProfile(page, profile);
   await editProfile(page, profile);
   await page
-    .getByRole("button", { name: "Placement group", exact: true })
+    .getByRole("button", { name: "Placement group Help", exact: true })
     .click();
   await page
     .getByLabel("sub")
@@ -63,7 +63,7 @@ test("apply placement group to instance", async ({ page }, testInfo) => {
   await createInstance(page, instance);
   await editInstance(page, instance);
   await page
-    .getByRole("button", { name: "Placement group", exact: true })
+    .getByRole("button", { name: "Placement group Help", exact: true })
     .click();
   await page
     .getByLabel("sub")

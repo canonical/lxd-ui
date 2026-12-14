@@ -91,7 +91,7 @@ const DiskDeviceFormRoot: FC<Props> = ({
           getConfigurationRowBase({
             className: "override-with-form disk-device-root-header-row",
             configuration: (
-              <div className="disk-device-root-header u-flex u-gap--small">
+              <div className="disk-device-root-header u-flex u-gap--small u-nowrap">
                 <h2 className="p-heading--4 u-no-margin--bottom">
                   Root storage
                 </h2>

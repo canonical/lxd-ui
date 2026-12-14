@@ -49,13 +49,6 @@
 
   .override-with-form {
     &.disk-device-root-header-row {
-      .configuration {
-        .disk-device-root-header {
-          align-items: baseline;
-          white-space: nowrap;
-        }
-      }
-
       .override {
         > :first-child {
           padding-top: calc($sph--large - 3px);

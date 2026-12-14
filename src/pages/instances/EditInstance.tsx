@@ -302,7 +302,7 @@ const EditInstance: FC<Props> = ({ instance }) => {
           />
         )}
         {readOnly ? null : (
-          <div className="cancel-save-container">
+          <div className="cancel-save-container u-nowrap">
             <Button
               appearance="base"
               onClick={() => {

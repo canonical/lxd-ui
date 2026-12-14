@@ -413,7 +413,6 @@
 
       .cancel-save-container {
         margin-left: auto;
-        white-space: nowrap;
 
         > button {
           margin-bottom: $spv--x-small;
@@ -597,8 +596,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .device-header {
-  white-space: nowrap;
-
   .status-icon--information {
     flex-shrink: 0;
   }
