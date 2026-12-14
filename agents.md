@@ -122,7 +122,7 @@ import usePanelParams from "util/usePanelParams"; // src/util/usePanelParams.tsx
 
 - **Purpose**: Shared TypeScript type definitions
 - **Pattern**: One file per resource type (e.g., `instance.d.ts`, `network.d.ts`, `storage.d.ts`)
-- **API Contract**: Types reflect the LXD API response structure
+- **API Contract**: Types reflect the LXD API response structure; the LXD server is a separate repo, so check contract changes against the LXD API docs instead of assuming
 
 ### `/src/util`
 
@@ -327,27 +327,31 @@ Special projects used in this repo:
 - **Mutations**: Mutations use `useMutation` for create/update/delete
 - **Automatic Refetching**: Query cache invalidation on mutations
 
-### Example Pattern
+### Example Pattern (simplified)
 
 ```typescript
 // In context/useInstances.tsx
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { queryKeys } from "util/queryKeys";
 import { fetchInstances, createInstance } from "api/instances";
+import { useAuth } from "context/auth";
 
 export const useInstances = (projectName: string) => {
+  const { isFineGrained } = useAuth();
   return useQuery({
-    queryKey: ["instances", projectName],
-    queryFn: () => fetchInstances(projectName),
+    queryKey: [queryKeys.instances, projectName],
+    queryFn: () => fetchInstances(projectName, isFineGrained),
+    enabled: isFineGrained !== null,
   });
 };
 
 export const useCreateInstance = (projectName: string) => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data) => createInstance(projectName, data),
+    mutationFn: (body: string) => createInstance(body, projectName),
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["instances", projectName],
+        queryKey: [queryKeys.instances, projectName],
       });
     },
   });
@@ -361,19 +365,12 @@ Base keys are defined in `/src/util/queryKeys.tsx`. Actual query key composition
 ```typescript
 return useQuery({
   queryKey: [queryKeys.instances, project],
-  queryFn: async () =>
-    fetchInstances(project, isFineGrained, hasInstanceStateSelectiveRecursion),
+  queryFn: async () => fetchInstances(project, isFineGrained),
 });
 
 return useQuery({
   queryKey: [queryKeys.instances, name, project],
-  queryFn: async () =>
-    fetchInstance(
-      name,
-      project,
-      isFineGrained,
-      hasInstanceStateSelectiveRecursion,
-    ),
+  queryFn: async () => fetchInstance(name, project, isFineGrained),
 });
 ```
 
@@ -562,7 +559,7 @@ const MyComponent: FC = () => {
 
 > **Note:** Replace `resource` in the paths below with your actual feature/resource name (e.g., `instances`, `networks`, `storage`, `image-registries`).
 
-1. **Create Types**: Define LXD API types in `src/types/resource.ts`
+1. **Create Types**: Define LXD API types in `src/types/resource.d.ts`
 2. **Create API Layer**: Add fetch/create/update/delete functions in `src/api/resource.tsx`
 3. **Create Hook**: Add React Query integration in `src/context/useResource.tsx`
 4. **Create Components**: Build common UI components in `src/components/`
@@ -615,15 +612,19 @@ npx playwright test tests/instances.spec.ts --project chromium:lxd-latest-edge:u
   - Type checking with TypeScript
   - Linting (ESLint, Prettier, StyleLint)
   - Unit tests (Vitest)
-  - E2E tests (Playwright) against multiple LXD versions and browsers
+  - E2E tests (Playwright) against multiple LXD channels, browsers and deployments
   - Circular dependency check
+  - DCO: every commit must be signed off and GPG-signed (`git commit -s -S`)
+  - Non-ASCII check: use plain ASCII; only `—`, `ü`, `→`, `✓` and `✗` are allowed
+  - Inclusive-naming check and a11y audit (`npx playwright test --project a11y-audit`)
 
 ### Matrix E2E Testing
 
 Tests run against:
 
-- LXD Versions: 5.0/edge, 5.21/edge, latest/edge
+- LXD Channels: latest/edge, latest/stable
 - Browsers: Chromium, Firefox
+- Deployments: unclustered, clustered, single-node-cluster
 
 ### Demo Deployment
 
@@ -639,7 +640,7 @@ Tests run against:
 4. **Circular Dependencies**: Monitor with `yarn check-circular-deps` during refactoring
 5. **React Query DevTools**: Consider enabling React Query DevTools in development for debugging
 6. **Component Library**: Leverage `@canonical/react-components` before creating custom components
-7. **Types Checking**: Run `tsc --noEmit` before committing to catch type errors
+7. **Types Checking**: `yarn lint-js` already runs `tsc --noEmit`; run it before committing to catch type errors
 8. **Performance**: Use React DevTools Profiler to identify rendering performance issues
 9. **API Documentation**: Refer to LXD API docs for available endpoints and response structures
 10. **Test Coverage**: Aim for high coverage on utility functions and complex components
@@ -656,10 +657,14 @@ Tests run against:
 2. Run relevant validation before finalizing changes:
 
 - `yarn lint-js` for type/lint/format checks.
+- `yarn lint-scss` when `.scss` files changed.
+- `yarn check-circular-deps` when imports were added or moved.
 - Targeted tests for touched areas (unit and/or E2E as appropriate).
 
 3. Confirm commands in guidance are runnable for this repository (including full Playwright project names when `--project` is used).
 4. Keep changes scoped and consistent with existing patterns in `src/api`, `src/context`, `src/pages`, and `src/types`.
+5. State which checks were run and their results; say so plainly if any were skipped.
+6. When committing, sign off and GPG-sign (`git commit -s -S`) and keep new text ASCII (except the characters the non-ASCII check allows), or the PR checks fail.
 
 ## Quick Reference: Key Scripts
 
