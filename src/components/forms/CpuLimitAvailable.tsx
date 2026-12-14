@@ -18,7 +18,7 @@ export const CpuLimitAvailable: FC<Props> = ({ formik }) => {
   const showHelpIcon = minCpu !== maxCpu;
   const helpIconText = `The total number of CPU cores depends on the cluster member that the instance will be created on.\
       To determine the number of cores exactly, go to the "Main configuration" section, and from\
-      the "Target" dropdown, select the "Cluster Member" option, then choose a member.`;
+      the "Target" dropdown, select the "Cluster member" option, then choose a member.`;
   return (
     <>
       Total number of CPU cores:{" "}

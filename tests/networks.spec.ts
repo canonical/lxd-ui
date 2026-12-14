@@ -379,7 +379,7 @@ test.describe("Macvlan type", () => {
     await page.getByLabel("Description").fill("A-new-description");
     await page.getByLabel("MTU").fill("1281");
     await page.getByLabel("VLAN Id").fill("1234");
-    await page.getByLabel("GARP Registration").selectOption("Yes");
+    await page.getByLabel("GARP registration").selectOption("Yes");
   });
 });
 
@@ -404,6 +404,6 @@ test("networking lists are available in all projects mode", async ({
   await page.getByRole("link", { name: "IPAM" }).click();
   await expect(page).toHaveURL(/\/ui\/all-projects\/network-ipam/);
   await expect(
-    page.getByRole("heading", { name: "IP Address Management" }),
+    page.getByRole("heading", { name: "IP address management" }),
   ).toBeVisible();
 });

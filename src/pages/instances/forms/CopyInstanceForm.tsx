@@ -167,7 +167,7 @@ const CopyInstanceForm: FC<Props> = ({ instance, close }) => {
     <Modal
       close={close}
       className="copy-instances-modal"
-      title="Copy Instance"
+      title="Copy instance"
       buttonRow={
         <>
           <Button

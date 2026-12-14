@@ -21,9 +21,9 @@ const ClusterMemberDetailNetworks: FC<Props> = ({ resources }) => {
               {card.firmware_version && (
                 <div>Firmware: {card.firmware_version}</div>
               )}
-              {card.pci_address && <div>PCI Address: {card.pci_address}</div>}
-              {card.usb_address && <div>USB Address: {card.usb_address}</div>}
-              <div>NUMA Node: {card.numa_node}</div>
+              {card.pci_address && <div>PCI address: {card.pci_address}</div>}
+              {card.usb_address && <div>USB address: {card.usb_address}</div>}
+              <div>NUMA node: {card.numa_node}</div>
 
               {(card.ports ?? []).length > 0 && (
                 <div>

@@ -48,7 +48,7 @@ const PasswordModal: FC<Props> = ({
   return (
     <Modal
       close={onClose}
-      title="Create Certificate"
+      title="Create certificate"
       buttonRow={
         <>
           {passwordRequired ? (

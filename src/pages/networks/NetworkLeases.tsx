@@ -63,7 +63,7 @@ const NetworkLeases: FC<Props> = ({ network, project }) => {
         ]
       : []),
     { content: "MAC address", sortKey: "macAddress", className: "macAddress" },
-    { content: "IP Address", sortKey: "address", className: "ipAddress" },
+    { content: "IP address", sortKey: "address", className: "ipAddress" },
   ];
 
   const rows = leases.map((lease) => {

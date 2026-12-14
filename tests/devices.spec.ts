@@ -193,7 +193,7 @@ test("add, edit and remove a proxy device", async ({ page }) => {
   //Add Proxy Device
   await startProfileCreation(page, profile);
   await page.getByText("Proxy", { exact: true }).click();
-  await page.getByRole("button", { name: "New Proxy Device" }).click();
+  await page.getByRole("button", { name: "New proxy device" }).click();
   await page.getByLabel("Bind").selectOption({ index: 2 });
   await page.getByLabel("Address").first().fill("127.0.0.1");
   await page.getByLabel("Port").first().fill("3000");

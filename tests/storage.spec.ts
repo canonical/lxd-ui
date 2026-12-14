@@ -128,7 +128,7 @@ test("custom storage volume add snapshot from CTA", async ({ page }) => {
     .getByRole("row", { name: "Name" })
     .filter({ hasText: volume });
   await row.hover();
-  await row.getByRole("button", { name: "Add Snapshot" }).click();
+  await row.getByRole("button", { name: "Add snapshot" }).click();
 
   const snapshot = randomSnapshotName();
   await page.getByLabel("Snapshot name").click();
@@ -173,7 +173,7 @@ test("storage volume of type block", async ({ page }) => {
     page
       .getByRole("row", { name: "Name" })
       .filter({ hasText: volume })
-      .getByRole("cell", { name: "Content Type" }),
+      .getByRole("cell", { name: "Content type" }),
   ).toHaveText("Block");
 
   await deleteVolume(page, volume);

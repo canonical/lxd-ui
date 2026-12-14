@@ -14,7 +14,7 @@ const NetworkGARPField: FC<Props> = ({ formik }) => {
   return (
     <div className="general-field">
       <div className="general-field-label can-edit">
-        <Label forId="gvrp">GARP Registration</Label>
+        <Label forId="gvrp">GARP registration</Label>
       </div>
       <div
         className="general-field-content"

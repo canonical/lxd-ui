@@ -17,7 +17,7 @@ const StoragePoolFormAlletra: FC<Props> = ({ formik }) => {
       rows={[
         getConfigurationRow({
           formik,
-          label: "Verify Certificate",
+          label: "Verify certificate",
           name: "alletra_wsapi_verify",
           defaultValue: "",
           children: <Select options={optionTrueFalse} />,

@@ -73,7 +73,7 @@ const YamlSwitch: FC<Props> = ({
       )}
       <div className="u-flex">
         <Switch
-          label={isSmallScreen ? "YAML" : "YAML Configuration"}
+          label={isSmallScreen ? "YAML" : "YAML configuration"}
           checked={isYamlSection}
           onChange={handleSwitch}
           disabled={disableReason !== undefined}

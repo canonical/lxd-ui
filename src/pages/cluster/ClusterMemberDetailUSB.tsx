@@ -18,8 +18,8 @@ const ClusterMemberDetailUSB: FC<Props> = ({ resources }) => {
           <tr key={i}>
             <th className="u-text--muted">Device #{i + 1}</th>
             <td>
-              <div>Bus Address: {device.bus_address}</div>
-              <div>Device Address: {device.device_address}</div>
+              <div>Bus address: {device.bus_address}</div>
+              <div>Device address: {device.device_address}</div>
               {device.vendor && <div>Vendor: {device.vendor}</div>}
               {device.product && <div>Product: {device.product}</div>}
               {device.serial && device.serial !== "" && (

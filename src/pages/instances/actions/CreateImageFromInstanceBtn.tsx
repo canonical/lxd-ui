@@ -65,7 +65,7 @@ const CreateImageFromInstanceBtn: FC<Props> = ({
         disabled={Boolean(getDisabledReason())}
       >
         <DsIcon icon="plus" />
-        <span>Create Image</span>
+        <span>Create image</span>
       </ActionButton>
     </>
   );

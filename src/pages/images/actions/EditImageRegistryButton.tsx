@@ -46,7 +46,7 @@ const EditImageRegistryButton: FC<Props> = ({
       }}
     >
       {(!hasLabel || !isSmallScreen) && <DsIcon icon="edit" />}
-      {hasLabel && <span>Edit Registry</span>}
+      {hasLabel && <span>Edit registry</span>}
     </Button>
   );
 };

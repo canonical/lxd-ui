@@ -28,7 +28,7 @@ const OpenTerminalBtn: FC<Props> = ({ instance }) => {
       onClick={handleOpen}
       disabled={isDisabled}
       title="Terminal"
-      aria-label="Open Terminal"
+      aria-label="Open terminal"
     >
       <DsIcon icon="code" />
     </Button>

@@ -294,7 +294,7 @@ const StoragePoolForm: FC<Props> = ({
               readOnly={!!formik.values.editRestriction}
               readOnlyMessage={formik.values.editRestriction}
             >
-              <Notification severity="information" title="YAML Configuration">
+              <Notification severity="information" title="YAML configuration">
                 {`${isSupportedStorageDriver ? "" : `The ${formik.values.driver} driver is not fully supported in the web interface. `}This is the YAML representation of the storage pool.`}
                 <br />
                 <DocLink docPath="/explanation/storage/#storage-pools">

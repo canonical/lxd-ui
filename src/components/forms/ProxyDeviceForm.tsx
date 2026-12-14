@@ -313,7 +313,7 @@ const ProxyDeviceForm: FC<Props> = ({ formik, project }) => {
 
       {inheritedRows.length > 0 && (
         <div className="inherited-devices">
-          <h2 className="p-heading--4">Inherited Proxy devices</h2>
+          <h2 className="p-heading--4">Inherited proxy devices</h2>
           <ConfigurationTable rows={inheritedRows} />
         </div>
       )}
@@ -321,7 +321,7 @@ const ProxyDeviceForm: FC<Props> = ({ formik, project }) => {
       {hasCustomProxy && (
         <div className="custom-devices">
           <h2 className="p-heading--4 custom-devices-heading">
-            Custom Proxy devices
+            Custom proxy devices
           </h2>
           <ConfigurationTable rows={customRows} />
         </div>

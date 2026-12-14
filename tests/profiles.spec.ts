@@ -199,7 +199,7 @@ name: ${profile}`);
   await page.getByRole("button", { name: "Save changes" }).click();
   await dismissNotification(page, `Profile ${profile} updated.`);
 
-  await page.locator("#form-footer").getByText("YAML Configuration").click();
+  await page.locator("#form-footer").getByText("YAML configuration").click();
   await assertTextVisible(page, "DescriptionA-new-description");
 });
 

@@ -79,7 +79,7 @@ const StorageBucketKeyForm: FC<Props> = ({ formik, bucket }) => {
       <Input
         {...getFormProps("access-key")}
         type="text"
-        label="Access Key"
+        label="Access key"
         disabled={!!bucketEditRestriction}
         title={bucketEditRestriction}
         help={
@@ -90,7 +90,7 @@ const StorageBucketKeyForm: FC<Props> = ({ formik, bucket }) => {
       />
       <PasswordToggle
         {...getFormProps("secret-key")}
-        label="Secret Key"
+        label="Secret key"
         disabled={!!bucketEditRestriction}
         title={bucketEditRestriction}
         help={

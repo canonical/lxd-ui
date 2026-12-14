@@ -236,7 +236,7 @@ test.describe("Given a user with Viewer Server permissions...", () => {
     await expect(
       page.getByRole("button", { name: "Migrate", exact: true }),
     ).toBeDisabled();
-    await expect(page.getByLabel("Create Image")).toBeDisabled();
+    await expect(page.getByLabel("Create image")).toBeDisabled();
     await expect(page.getByLabel("Copy")).toBeDisabled();
     await expect(
       page.getByRole("button", { name: "Export", exact: true }),

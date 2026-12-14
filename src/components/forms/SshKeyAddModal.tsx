@@ -106,7 +106,7 @@ const SshKeyAddModal: FC<Props> = ({ initialName, onSelect, onClose }) => {
           }}
         />
         <Input
-          label="Linux User"
+          label="Linux user"
           type="text"
           placeholder="ubuntu"
           value={user}

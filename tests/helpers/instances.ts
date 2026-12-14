@@ -48,7 +48,7 @@ export const createInstance = async (
   await visitCreateInstancePage(page, project);
   await page.getByLabel("Instance name").click();
   await page.getByLabel("Instance name").fill(instance);
-  await page.getByRole("button", { name: "* Base Image" }).click();
+  await page.getByRole("button", { name: "* Base image" }).click();
   const dialog = page.getByRole("dialog", { name: "Select base image" });
 
   if (image === UBUNTU_MINIMAL_IMAGE) {
@@ -164,7 +164,7 @@ export const createAndStartInstance = async (
   await page.getByRole("button", { name: "Create instance" }).click();
   await page.getByLabel("Instance name").click();
   await page.getByLabel("Instance name").fill(instance);
-  await page.getByRole("button", { name: "* Base Image" }).click();
+  await page.getByRole("button", { name: "* Base image" }).click();
   await page
     .getByRole("dialog", { name: "Select base image" })
     .getByRole("combobox", { name: "Type" })
@@ -220,9 +220,12 @@ export const createImageFromInstance = async (
 ) => {
   await removeCustomImages(page);
   await visitInstance(page, instance);
-  await page.getByRole("button", { name: "Create Image" }).click();
+  await page.getByRole("button", { name: "Create image" }).click();
   await page.getByLabel("Alias").fill(imageAlias);
-  await page.getByText("Create image", { exact: true }).click();
+  await page
+    .getByLabel("Create image from instance")
+    .getByRole("button", { name: "Create image" })
+    .click();
   await dismissNotification(page, `Image created from instance ${instance}.`);
 };
 

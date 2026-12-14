@@ -25,7 +25,7 @@ const MemoryLimitAvailable: FC<Props> = ({ formik }) => {
   const showHelpIcon = minMemory !== maxMemory;
   const helpIconText = `The available memory depends on the cluster member that the instance will be created on.\
   To determine the available memory exactly, go to the "Main configuration" section, and from\
-  the "Target" dropdown, select the "Cluster Member" option, then choose a member.`;
+  the "Target" dropdown, select the "Cluster member" option, then choose a member.`;
 
   return (
     <>

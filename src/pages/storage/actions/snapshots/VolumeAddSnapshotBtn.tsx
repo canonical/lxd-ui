@@ -28,7 +28,7 @@ const VolumeAddSnapshotBtn: FC<Props> = ({
     if (!canManageStorageVolumeSnapshots(volume)) {
       return "You do not have permission to create snapshots of this volume.";
     }
-    return "Add Snapshot";
+    return "Add snapshot";
   };
 
   return (
@@ -45,7 +45,7 @@ const VolumeAddSnapshotBtn: FC<Props> = ({
           dense={true}
           onClick={openPortal}
           type="button"
-          aria-label="Add Snapshot"
+          aria-label="Add snapshot"
           title={getDisabledReason()}
           disabled={isDisabled || !canManageStorageVolumeSnapshots(volume)}
           className={className}

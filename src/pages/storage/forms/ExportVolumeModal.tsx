@@ -133,7 +133,7 @@ const ExportVolumeModal: FC<Props> = ({ volume, close }) => {
     <Modal
       close={close}
       className="export-volume-modal"
-      title="Export Volume"
+      title="Export volume"
       buttonRow={
         <>
           <Button

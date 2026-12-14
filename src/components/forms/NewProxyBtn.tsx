@@ -17,7 +17,7 @@ const NewProxyBtn: FC<Props> = ({ onSelect, disabledReason }) => {
       title={disabledReason}
     >
       <DsIcon icon="plus" />
-      <span>New Proxy Device</span>
+      <span>New proxy device</span>
     </Button>
   );
 };
