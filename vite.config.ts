@@ -61,6 +61,8 @@ export default defineConfig({
   },
   build: {
     outDir: "./build/ui",
+    // Lightning CSS cannot parse the anchored() queries in Vanilla's tooltips.
+    cssMinify: "esbuild",
     rolldownOptions: {
       output: {
         codeSplitting: {
