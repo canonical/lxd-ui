@@ -190,6 +190,27 @@ export const getLatestReplicatorRunOperation = (
   );
 };
 
+// LXD only reports when the latest successful run finished, so the run is the
+// successful operation that was running at that moment.
+export const getLastSuccessfulReplicatorRunOperation = (
+  operations: LxdOperation[],
+  replicator: LxdReplicator,
+): LxdOperation | undefined => {
+  if (!replicator.last_success_at) {
+    return undefined;
+  }
+  const key = getReplicatorKey(replicator);
+  const successAt = Date.parse(replicator.last_success_at);
+  return operations.find(
+    (operation) =>
+      isRunningReplicatorOperation(operation) &&
+      operation.status === "Success" &&
+      getOperationReplicatorKeys(operation).includes(key) &&
+      Date.parse(operation.created_at) <= successAt &&
+      Date.parse(operation.updated_at) >= successAt,
+  );
+};
+
 export const getReplicatorRunSteps = (
   instances: ReplicatorRunInstance[],
 ): ReplicatorRunStep[] =>

@@ -1,28 +1,31 @@
 import type { FC, ReactNode } from "react";
-import { Accordion } from "@canonical/react-components";
+import ExpandableSection from "components/ExpandableSection";
 
 interface Props {
   header: ReactNode;
+  summary?: ReactNode;
   children?: ReactNode;
+  isDefaultExpanded?: boolean;
 }
 
-const SECTION_KEY = "run";
-
-// Runs open into their details while LXD keeps them (24 hours). After that
-// only the header is left, without the arrow, as in the design.
-const ReplicatorRunAccordion: FC<Props> = ({ header, children }) => {
-  if (!children) {
-    return <h5 className="replicator-run-heading">{header}</h5>;
-  }
-
-  return (
-    <Accordion
-      className="replicator-run-accordion u-no-margin--bottom"
-      titleElement="h5"
-      expanded={SECTION_KEY}
-      sections={[{ key: SECTION_KEY, title: header, content: children }]}
-    />
-  );
-};
+// Runs open into their details while LXD keeps them. After that only the
+// header and summary are left, without the arrow, as in the design.
+const ReplicatorRunAccordion: FC<Props> = ({
+  header,
+  summary,
+  children,
+  isDefaultExpanded = true,
+}) => (
+  <ExpandableSection
+    className="replicator-run-accordion"
+    title={header}
+    titleElement="h5"
+    titleClassName="replicator-run-heading"
+    summary={summary}
+    isDefaultExpanded={isDefaultExpanded}
+  >
+    {children}
+  </ExpandableSection>
+);
 
 export default ReplicatorRunAccordion;

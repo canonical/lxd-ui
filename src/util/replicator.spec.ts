@@ -2,6 +2,7 @@ import {
   countFailedSteps,
   getCephMirroringState,
   getLastSuccessStartedAt,
+  getLastSuccessfulReplicatorRunOperation,
   getLatestReplicatorRunOperation,
   getReplicatorRunError,
   getReplicatorRunInstances,
@@ -271,6 +272,55 @@ describe("getLatestReplicatorRunOperation", () => {
     ];
     expect(
       getLatestReplicatorRunOperation(operations, replicator),
+    ).toBeUndefined();
+  });
+});
+
+describe("getLastSuccessfulReplicatorRunOperation", () => {
+  const replicator = {
+    name: "nightly",
+    project: "rep-demo",
+    last_run_at: "2026-11-05T09:00:00Z",
+    last_success_at: "2026-11-04T15:24:10Z",
+  } as LxdReplicator;
+  const runUrl = "/1.0/replicators/nightly?project=rep-demo";
+  const successfulRun = operation("Running replicator", runUrl, "Success", {
+    created_at: "2026-11-04T15:24:00Z",
+    updated_at: "2026-11-04T15:24:10.008Z",
+  });
+
+  it("picks the successful run even when a newer run failed", () => {
+    const failedRun = operation("Running replicator", runUrl, "Failure", {
+      created_at: "2026-11-05T09:00:00Z",
+      updated_at: "2026-11-05T09:00:05Z",
+    });
+    expect(
+      getLastSuccessfulReplicatorRunOperation(
+        [failedRun, successfulRun],
+        replicator,
+      ),
+    ).toBe(successfulRun);
+  });
+
+  it("ignores successful runs that finished at another time", () => {
+    const olderRun = operation("Running replicator", runUrl, "Success", {
+      created_at: "2026-11-03T15:24:00Z",
+      updated_at: "2026-11-03T15:24:10Z",
+    });
+    expect(
+      getLastSuccessfulReplicatorRunOperation([olderRun], replicator),
+    ).toBeUndefined();
+  });
+
+  it("is undefined when the operation is gone or nothing succeeded yet", () => {
+    expect(
+      getLastSuccessfulReplicatorRunOperation([], replicator),
+    ).toBeUndefined();
+    expect(
+      getLastSuccessfulReplicatorRunOperation([successfulRun], {
+        ...replicator,
+        last_success_at: undefined,
+      }),
     ).toBeUndefined();
   });
 });

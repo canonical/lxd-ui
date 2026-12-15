@@ -99,30 +99,14 @@
     padding-top: $spv--large;
   }
 
-  // The arrow sits in the left margin, as in the design: titles and details start after it.
-  .replicator-run-accordion {
-    .p-accordion__tab {
-      align-items: baseline;
-      display: flex;
-      padding: 0;
-
-      &::before {
-        flex-shrink: 0;
-        margin-right: $sph--small;
-      }
-    }
-
-    .p-accordion__panel {
-      padding-left: 1.5rem;
-    }
-
-    .replicator-run-header {
-      flex: 1;
-    }
+  // Started sits at the far right of the header row.
+  .replicator-run-accordion .replicator-run-header {
+    flex: 1;
   }
 
   // A run without the arrow lines up with the runs that have one.
-  .replicator-runs:has(.replicator-run-accordion) .replicator-run {
+  .replicator-runs:has(.expandable-section-toggle)
+    .replicator-run:not(:has(.expandable-section-toggle)) {
     padding-left: 1.5rem;
   }
 
