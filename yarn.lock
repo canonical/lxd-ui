@@ -373,10 +373,10 @@
   dependencies:
     "@canonical/ds-types" "^0.51.0"
 
-"@canonical/react-components@4.19.1":
-  version "4.19.1"
-  resolved "https://registry.yarnpkg.com/@canonical/react-components/-/react-components-4.19.1.tgz#5d7da028400268b885faae9dd0f62a29141e1675"
-  integrity sha512-AWcjISUqUro5sSRxQeFsSKB6Zm3BJ+xYdB66xS588tP7UYyogQR2KejXU0sPzu4tvU9Hp56IuOi1Ll8Hj4qo8Q==
+"@canonical/react-components@4.19.2":
+  version "4.19.2"
+  resolved "https://registry.yarnpkg.com/@canonical/react-components/-/react-components-4.19.2.tgz#13c0b25b2c3a379baa93dc36110fee35a0e9f30a"
+  integrity sha512-HnCysZFA+ZoWu8F/7eOYUo44JpdDH6hN6PyJ9m4osfEdw46Xy1MtAgDJ+l/CqYCjd/VKoUiOEfUqw0vhJgzd7g==
   dependencies:
     "@types/jest" "30.0.0"
     "@types/node" "20.19.30"
