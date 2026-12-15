@@ -133,6 +133,8 @@ export const loadImagesFromRegistry = async (
 
         return {
           ...item,
+          aliases:
+            image.aliases?.map((alias) => alias.name).join(",") || item.aliases,
           isLts: ltsAlias !== undefined,
           registryBuiltIn: registry.builtin,
           registryName: registry.name,
