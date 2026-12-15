@@ -1,10 +1,12 @@
 import type { FormikProps } from "formik";
 import type { ReplicatorFormValues } from "types/forms/replicator";
+import type { LxdOperation, LxdOperationStatus } from "types/operation";
 import type { LxdReplicator } from "types/replicator";
 import type { LxdInstance } from "types/instance";
 import type { LxdProject } from "types/project";
 import type { LxdStoragePool } from "types/storage";
 import { isDiskDevice } from "util/devices";
+import { getInstanceName, getOperationEntityUrls } from "util/operations";
 import { cephReplicatorConfigPrefix } from "util/storagePoolForm";
 
 export const getPayload = (
@@ -106,3 +108,153 @@ export const getLastSuccessStartedAt = (
   replicator.last_run_status === "Completed"
     ? replicator.last_run_at
     : undefined;
+
+export const getReplicatorKey = ({
+  name,
+  project,
+}: Pick<LxdReplicator, "name" | "project">) => `${project}/${name}`;
+
+export const parseReplicatorKeyFromUrl = (url: string): string | null => {
+  try {
+    const parsed = new URL(url, "http://localhost");
+    const pathParts = parsed.pathname.split("/").filter(Boolean);
+    const replicatorIndex = pathParts.indexOf("replicators");
+
+    if (replicatorIndex === -1 || !pathParts[replicatorIndex + 1]) {
+      return null;
+    }
+
+    const name = decodeURIComponent(pathParts[replicatorIndex + 1]);
+    const project = parsed.searchParams.get("project") || "default";
+
+    return getReplicatorKey({ name, project });
+  } catch {
+    return null;
+  }
+};
+
+export const getOperationReplicatorKeys = (
+  operation: LxdOperation,
+): string[] => {
+  return getOperationEntityUrls(operation, [])
+    .map(parseReplicatorKeyFromUrl)
+    .filter((key): key is string => Boolean(key));
+};
+
+export const isRunningReplicatorOperation = (
+  operation: LxdOperation,
+): boolean => {
+  return operation.description === "Running replicator";
+};
+
+export type ReplicatorRunStep = "snapshot" | "copy" | "restore";
+
+export type ReplicatorRunStepStatus = LxdOperationStatus | "Skipped";
+
+export interface ReplicatorRunStepResult {
+  status: ReplicatorRunStepStatus;
+  error?: string;
+}
+
+export interface ReplicatorRunInstance {
+  name: string;
+  status: "Success" | "Failure";
+  steps: Partial<Record<ReplicatorRunStep, ReplicatorRunStepResult>>;
+}
+
+const RUN_STEPS: ReplicatorRunStep[] = ["snapshot", "copy", "restore"];
+
+const STEP_DESCRIPTIONS: Partial<Record<string, ReplicatorRunStep>> = {
+  "Snapshotting instance for replication": "snapshot",
+  "Replicating instance": "copy",
+  "Restoring replicated instance": "restore",
+};
+
+const isFailedStatus = (status?: ReplicatorRunStepStatus) =>
+  status === "Failure" || status === "Cancelled";
+
+// LXD records the run's start in last_run_at just before it creates the run
+// operation. A run that fails before that has no operation, and operations
+// are only kept for 24 hours.
+export const getLatestReplicatorRunOperation = (
+  operations: LxdOperation[],
+  replicator: LxdReplicator,
+): LxdOperation | undefined => {
+  const key = getReplicatorKey(replicator);
+  const runStart = Date.parse(replicator.last_run_at);
+  return operations.find(
+    (operation) =>
+      isRunningReplicatorOperation(operation) &&
+      getOperationReplicatorKeys(operation).includes(key) &&
+      Date.parse(operation.created_at) >= runStart,
+  );
+};
+
+export const getReplicatorRunSteps = (
+  instances: ReplicatorRunInstance[],
+): ReplicatorRunStep[] =>
+  RUN_STEPS.filter((step) =>
+    instances.some((instance) => instance.steps[step]),
+  );
+
+export const countFailedSteps = (
+  instances: ReplicatorRunInstance[],
+  step: ReplicatorRunStep,
+): number =>
+  instances.filter((instance) => isFailedStatus(instance.steps[step]?.status))
+    .length;
+
+// LXD fails the copy of an instance whose snapshot failed without trying it.
+export const getReplicatorRunInstances = (
+  runOperation: LxdOperation,
+): ReplicatorRunInstance[] => {
+  const instances = new Map<string, ReplicatorRunInstance>();
+
+  (runOperation.children ?? []).forEach((child) => {
+    const step = STEP_DESCRIPTIONS[child.description];
+    const name = getInstanceName(child);
+    if (!step || !name) {
+      return;
+    }
+    const instance = instances.get(name) ?? {
+      name,
+      status: "Success",
+      steps: {},
+    };
+    instance.steps[step] = {
+      status: child.status,
+      error: child.err || undefined,
+    };
+    instances.set(name, instance);
+  });
+
+  return [...instances.values()].map((instance) => {
+    const { snapshot, copy } = instance.steps;
+    if (isFailedStatus(snapshot?.status) && isFailedStatus(copy?.status)) {
+      instance.steps.copy = { status: "Skipped" };
+    }
+    const hasFailedStep = Object.values(instance.steps).some((result) =>
+      isFailedStatus(result.status),
+    );
+    return { ...instance, status: hasFailedStep ? "Failure" : "Success" };
+  });
+};
+
+// A run can fail in a step that belongs to no instance, like mirroring
+// volumes or finalizing the run.
+// The run's own error only repeats instance errors, so it's skipped when an instance failed.
+export const getReplicatorRunError = (
+  runOperation: LxdOperation,
+  hasFailedInstances: boolean,
+): string | undefined => {
+  const failedRunStep = (runOperation.children ?? []).find(
+    (child) =>
+      !STEP_DESCRIPTIONS[child.description] &&
+      isFailedStatus(child.status) &&
+      child.err,
+  );
+  if (failedRunStep?.err) {
+    return failedRunStep.err;
+  }
+  return hasFailedInstances ? undefined : runOperation.err || undefined;
+};

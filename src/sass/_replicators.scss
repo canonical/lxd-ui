@@ -93,6 +93,98 @@
   .replicator-run-started {
     margin-left: auto;
   }
+
+  .replicator-table-run {
+    border-top: $border-default;
+    padding-top: $spv--large;
+  }
+
+  // The arrow sits in the left margin, as in the design: titles and details start after it.
+  .replicator-run-accordion {
+    .p-accordion__tab {
+      align-items: baseline;
+      display: flex;
+      padding: 0;
+
+      &::before {
+        flex-shrink: 0;
+        margin-right: $sph--small;
+      }
+    }
+
+    .p-accordion__panel {
+      padding-left: 1.5rem;
+    }
+
+    .replicator-run-header {
+      flex: 1;
+    }
+  }
+
+  // A run without the arrow lines up with the runs that have one.
+  .replicator-runs:has(.replicator-run-accordion) .replicator-run {
+    padding-left: 1.5rem;
+  }
+
+  .replicator-run-error {
+    margin-top: $spv--large;
+
+    // Undo the uppercase h5 rule above for the notification title.
+    .p-notification__title {
+      text-transform: none;
+    }
+  }
+
+  .replicator-run-table-loading {
+    display: block;
+    margin-top: $spv--large;
+  }
+
+  .replicator-run-table-note {
+    margin-top: $spv--large;
+  }
+
+  .replicator-run-table-filter {
+    align-items: baseline;
+    display: flex;
+    gap: $sph--small;
+    margin-top: $spv--small;
+  }
+
+  .replicator-run-table-heading-detail {
+    font-weight: normal;
+  }
+
+  // Wide enough for the step columns, so narrow screens scroll it sideways.
+  .replicator-run-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .replicator-run-table {
+    min-width: 36rem;
+
+    // Headings as in the design, like the details table.
+    .replicator-run-table-heading {
+      font-size: 1rem;
+      line-height: 1.5rem;
+      text-transform: none;
+      white-space: normal;
+    }
+
+    .replicator-run-table-status-heading {
+      width: 7rem;
+    }
+  }
+
+  .replicator-run-error-link {
+    margin-left: $sph--small;
+    padding-top: 0;
+  }
+}
+
+// The menu opens in a portal, outside the page.
+.replicator-run-status-filter-menu {
+  padding: $spv--small $sph--large;
 }
 
 .run-replicator-modal {

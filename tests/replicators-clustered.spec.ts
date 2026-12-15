@@ -10,6 +10,7 @@ import {
   editReplicatorSidePanel,
   randomReplicatorName,
   runReplicatorFromDetailPage,
+  setRemoteProjectInstanceLimit,
   setupProjectsForReplicator,
 } from "./helpers/replicators";
 import { runCommand } from "./helpers/shell";
@@ -87,6 +88,50 @@ test("Replicator", async ({ page }, testInfo) => {
     `lxc exec ${remoteVm} -- sh -c 'lxc list --project=${project} --format csv -c n | grep -x ${instance}'`,
   );
   expect(replicatedInstance.trim()).toBe(instance);
+
+  // A full target project makes the copy step fail.
+  setRemoteProjectInstanceLimit(project, "1");
+  try {
+    await runReplicatorFromDetailPage(
+      page,
+      replicator,
+      "Run",
+      project,
+      clusterLink,
+      "Failed",
+    );
+  } finally {
+    setRemoteProjectInstanceLimit(project, "");
+  }
+  const failedRun = page.getByRole("region", {
+    name: "Latest run",
+    exact: true,
+  });
+  await expect(failedRun.getByText(/^Started .*\d{4}/)).toBeVisible();
+  const instanceRow = failedRun.getByRole("row").filter({ hasText: instance });
+  await expect(instanceRow.getByRole("cell")).toHaveText([
+    "Failed",
+    "Success",
+    /^Failed/,
+  ]);
+  await instanceRow
+    .getByRole("button", { name: `See error for ${instance}: Copy` })
+    .click();
+  const errorModal = page.getByRole("dialog", {
+    name: `Copy failed: ${instance}`,
+  });
+  await expect(errorModal).toBeVisible();
+  await errorModal.getByRole("button", { name: "Close active modal" }).click();
+  await expect(errorModal).toHaveCount(0);
+  await failedRun.getByRole("button", { name: "Instance status: All" }).click();
+  const successOption = page
+    .getByRole("dialog", { name: "Filter instances by status" })
+    .getByLabel("Success", { exact: true });
+  await successOption.click({ force: true });
+  await expect(instanceRow).toHaveCount(0);
+  await successOption.click({ force: true });
+  await expect(instanceRow).toHaveCount(1);
+  await expect(latestRun).toBeVisible();
 
   await deleteReplicatorFromDetailPage(page, replicator);
 
