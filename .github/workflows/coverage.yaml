@@ -60,7 +60,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup LXD
-        uses: ./.github/actions/setup-lxd
+        uses: $/.github/actions/setup-lxd
         with:
           lxd_channel: "latest/edge"
           deployment: ${{ matrix.deployment }}

@@ -93,7 +93,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup LXD
-        uses: ./.github/actions/setup-lxd
+        uses: $/.github/actions/setup-lxd
         with:
           lxd_channel: "latest/edge"
           deployment: "unclustered"
@@ -138,7 +138,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup LXD
-        uses: ./.github/actions/setup-lxd
+        uses: $/.github/actions/setup-lxd
         with:
           lxd_channel: ${{ matrix.lxd_channel }}
           deployment: ${{ matrix.deployment }}
