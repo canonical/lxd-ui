@@ -3,6 +3,7 @@ import { Button, MainTable } from "@canonical/react-components";
 import type { NetworkAclRuleFormValues } from "types/forms/networkAcl";
 import { capitalizeFirstLetter } from "util/helpers";
 import DsIcon from "components/DsIcon";
+import { wrapIpv6 } from "util/ipv6";
 
 interface Props {
   editRestriction?: string;
@@ -18,7 +19,8 @@ const NetworkAclRuleTable: FC<Props> = ({
   rules,
 }) => {
   const getPeer = (address?: string, port?: string) => {
-    return port ? `${address ?? "*"}:${port}` : `${address ?? "*"}`;
+    const peer = address ?? "*";
+    return port ? `${wrapIpv6(peer)}:${port}` : peer;
   };
 
   return (
