@@ -82,6 +82,7 @@
     "convert-source-map": "2.0.0",
     "dependency-cruiser": "^17.3.6",
     "dotenv": "17.2.3",
+    "esbuild": "0.28.2",
     "eslint": "9.39.2",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-prettier": "5.5.4",
