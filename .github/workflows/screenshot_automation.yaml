@@ -56,10 +56,10 @@ jobs:
           curl --head --fail --retry-delay 2 --retry 100 --retry-connrefused --insecure https://localhost:8407
 
       - name: Setup Ceph
-        uses: canonical/lxd/.github/actions/setup-microceph@59dbddf34b68a3139a1888c0f1dd63e1650b4fd9
+        uses: canonical/lxd/.github/actions/setup-microceph@84b1448c7684646fcb1b4d91dad4f4c54689fff7
 
       - name: Setup OVN
-        uses: canonical/lxd/.github/actions/setup-microovn@59dbddf34b68a3139a1888c0f1dd63e1650b4fd9
+        uses: canonical/lxd/.github/actions/setup-microovn@84b1448c7684646fcb1b4d91dad4f4c54689fff7
 
       - name: Install LXD
         uses: canonical/setup-lxd@8c6a87bfb56aa48f3fb9b830baa18562d8bfd4ee # v1
@@ -76,7 +76,7 @@ jobs:
           sudo lxc config trust add keys/lxd-ui.crt
           sudo lxc config set cluster.https_address "127.0.0.1"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
