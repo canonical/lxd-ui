@@ -9,12 +9,14 @@ import { useListener, useNotify } from "@canonical/react-components";
 import { useMemberLoading } from "context/memberLoading";
 import { ROOT_PATH } from "util/rootPath";
 import type { LxdOperation } from "types/operation";
+import { clearNameCache } from "util/helpers";
 
 const EVENT_HANDLER_DELAY = 250;
 const WS_RETRY_DELAY_MULTIPLIER = 250;
 const OPERATION_RETRY_DELAY = 500;
 const MAX_WS_CONNECTION_RETRIES = 5;
 const EVENT_WS_STALE_TIMEOUT_MS = 3_600_000;
+const NAME_CHANGE_ACTION = /-(created|deleted|renamed)$/;
 
 const Events: FC = () => {
   const { isAuthenticated } = useAuth();
@@ -176,6 +178,7 @@ const Events: FC = () => {
       const wsUrl = `${protocol}://${location.host}${ROOT_PATH}/1.0/events?type=operation,lifecycle&all-projects=true`;
       const ws = new WebSocket(wsUrl);
       ws.onopen = () => {
+        clearNameCache();
         setEventWs(ws);
         setWsOpenTime(getCurrentTime());
       };
@@ -218,6 +221,9 @@ const Events: FC = () => {
           queryClient.invalidateQueries({
             predicate: (query) => query.queryKey[0] === rootQueryKey,
           });
+          if (NAME_CHANGE_ACTION.test(event.metadata.action)) {
+            clearNameCache();
+          }
         }
         updateClusterMemberLoading(event);
         updateReplicators(event);

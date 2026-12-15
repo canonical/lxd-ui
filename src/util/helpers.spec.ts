@@ -1,4 +1,5 @@
-import { cronToTextLines } from "./helpers";
+import { vi } from "vitest";
+import { checkDuplicateName, clearNameCache, cronToTextLines } from "./helpers";
 
 describe("cronToTextLines", () => {
   it("describes a cron expression", () => {
@@ -44,5 +45,61 @@ describe("cronToTextLines", () => {
       "At 00:00",
       "not a schedule",
     ]);
+  });
+});
+
+describe("checkDuplicateName", () => {
+  const fetchMock = vi.fn();
+
+  const check = async (name: string) => {
+    const result = checkDuplicateName(
+      name,
+      "default",
+      [null, vi.fn()],
+      "profiles",
+    );
+    await vi.advanceTimersByTimeAsync(500);
+    return result;
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", fetchMock);
+    fetchMock.mockReset();
+    clearNameCache();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("asks again after the cache is cleared", async () => {
+    fetchMock.mockResolvedValue({ status: 200 });
+    expect(await check("bar")).toBe(false);
+    expect(await check("bar")).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    clearNameCache();
+    fetchMock.mockResolvedValue({ status: 404 });
+    expect(await check("bar")).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("ignores an answer that arrives after the cache is cleared", async () => {
+    let respond: (response: { status: number }) => void = () => {};
+    fetchMock.mockReturnValue(
+      new Promise((resolve) => {
+        respond = resolve;
+      }),
+    );
+    const stale = check("bar");
+    await vi.advanceTimersByTimeAsync(0);
+    clearNameCache();
+    respond({ status: 200 });
+    expect(await stale).toBe(false);
+
+    fetchMock.mockResolvedValue({ status: 404 });
+    expect(await check("bar")).toBe(true);
   });
 });

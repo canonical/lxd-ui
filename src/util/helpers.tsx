@@ -230,8 +230,13 @@ export type AbortControllerState = [
   Dispatch<SetStateAction<AbortController | null>>,
 ];
 
-const validNameCache: Record<string, string[]> = {};
-const invalidNameCache: Record<string, string[]> = {};
+let validNameCache: Record<string, string[]> = {};
+let invalidNameCache: Record<string, string[]> = {};
+
+export const clearNameCache = () => {
+  validNameCache = {};
+  invalidNameCache = {};
+};
 
 const _checkDuplicateName = async (
   candidate: string | undefined,
@@ -253,16 +258,12 @@ const _checkDuplicateName = async (
   addTarget(params, target);
 
   const cacheKey = `${basePath}-${params.toString()}`;
-  if (!validNameCache[cacheKey]) {
-    validNameCache[cacheKey] = [];
-  }
-  if (validNameCache[cacheKey].includes(candidate)) {
+  const validNames = (validNameCache[cacheKey] ??= []);
+  if (validNames.includes(candidate)) {
     return true;
   }
-  if (!invalidNameCache[cacheKey]) {
-    invalidNameCache[cacheKey] = [];
-  }
-  if (invalidNameCache[cacheKey].includes(candidate)) {
+  const invalidNames = (invalidNameCache[cacheKey] ??= []);
+  if (invalidNames.includes(candidate)) {
     return false;
   }
 
@@ -273,10 +274,10 @@ const _checkDuplicateName = async (
     },
   ).then((response) => {
     if (response.status === 404) {
-      validNameCache[cacheKey].push(candidate);
+      validNames.push(candidate);
       return true;
     } else {
-      invalidNameCache[cacheKey].push(candidate);
+      invalidNames.push(candidate);
       return false;
     }
   });
