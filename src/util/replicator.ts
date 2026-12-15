@@ -149,7 +149,11 @@ export const isRunningReplicatorOperation = (
 
 export type ReplicatorRunStep = "snapshot" | "copy" | "restore";
 
-export type ReplicatorRunStepStatus = LxdOperationStatus | "Skipped";
+// LXD lists every step of a run up front, as Pending until it starts.
+export type ReplicatorRunStepStatus =
+  | LxdOperationStatus
+  | "Pending"
+  | "Skipped";
 
 export interface ReplicatorRunStepResult {
   status: ReplicatorRunStepStatus;
@@ -158,7 +162,7 @@ export interface ReplicatorRunStepResult {
 
 export interface ReplicatorRunInstance {
   name: string;
-  status: "Success" | "Failure";
+  status: "Success" | "Failure" | "Pending";
   steps: Partial<Record<ReplicatorRunStep, ReplicatorRunStepResult>>;
 }
 
@@ -172,6 +176,9 @@ const STEP_DESCRIPTIONS: Partial<Record<string, ReplicatorRunStep>> = {
 
 const isFailedStatus = (status?: ReplicatorRunStepStatus) =>
   status === "Failure" || status === "Cancelled";
+
+export const isUnfinishedStatus = (status?: ReplicatorRunStepStatus) =>
+  status === "Pending" || status === "Running";
 
 // LXD records the run's start in last_run_at just before it creates the run
 // operation. A run that fails before that has no operation, and operations
@@ -188,6 +195,36 @@ export const getLatestReplicatorRunOperation = (
       getOperationReplicatorKeys(operation).includes(key) &&
       Date.parse(operation.created_at) >= runStart,
   );
+};
+
+export const getCurrentReplicatorRunOperation = (
+  operations: LxdOperation[],
+  replicator: LxdReplicator,
+): LxdOperation | undefined => {
+  const key = getReplicatorKey(replicator);
+  return operations.find(
+    (operation) =>
+      isRunningReplicatorOperation(operation) &&
+      operation.status === "Running" &&
+      getOperationReplicatorKeys(operation).includes(key),
+  );
+};
+
+// Finished steps out of all instance steps. Steps that belong to no instance
+// are left out, so the bar doesn't wait at 99%.
+export const getReplicatorRunProgress = (
+  instances: ReplicatorRunInstance[],
+): number => {
+  const results = instances.flatMap((instance) =>
+    Object.values(instance.steps),
+  );
+  if (results.length === 0) {
+    return 0;
+  }
+  const finished = results.filter(
+    (result) => !isUnfinishedStatus(result.status),
+  ).length;
+  return Math.round((finished / results.length) * 100);
 };
 
 export const getReplicatorRunSteps = (
@@ -233,10 +270,17 @@ export const getReplicatorRunInstances = (
     if (isFailedStatus(snapshot?.status) && isFailedStatus(copy?.status)) {
       instance.steps.copy = { status: "Skipped" };
     }
-    const hasFailedStep = Object.values(instance.steps).some((result) =>
-      isFailedStatus(result.status),
-    );
-    return { ...instance, status: hasFailedStep ? "Failure" : "Success" };
+    const results = Object.values(instance.steps);
+    const getStatus = () => {
+      if (results.some((result) => isFailedStatus(result.status))) {
+        return "Failure";
+      }
+      if (results.some((result) => isUnfinishedStatus(result.status))) {
+        return "Pending";
+      }
+      return "Success";
+    };
+    return { ...instance, status: getStatus() };
   });
 };
 

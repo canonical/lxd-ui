@@ -5,6 +5,7 @@ import NotFound from "components/NotFound";
 import NotificationRow from "components/NotificationRow";
 import { useReplicatorLoading } from "context/replicatorLoading";
 import { useReplicator } from "context/useReplicators";
+import ReplicatorCurrentRun from "pages/cluster/ReplicatorCurrentRun";
 import ReplicatorDetailHeader from "pages/cluster/ReplicatorDetailHeader";
 import ReplicatorGeneralSection from "pages/cluster/ReplicatorGeneralSection";
 import ReplicatorLatestRun from "pages/cluster/ReplicatorLatestRun";
@@ -34,8 +35,11 @@ const ReplicatorDetail: FC = () => {
   } = useReplicator(name, project || "default");
   const replicatorRunning = useReplicatorLoading();
 
-  const isLatestRunFailed =
-    !!replicator && replicatorRunning.getStatus(replicator) === "Failed";
+  const status = replicator
+    ? replicatorRunning.getStatus(replicator)
+    : undefined;
+  const isLatestRunFailed = status === "Failed";
+  const isRunning = status === "Running";
 
   const lastRunError = replicator
     ? replicatorRunning.getLastRunError(replicator)
@@ -55,9 +59,10 @@ const ReplicatorDetail: FC = () => {
     );
   }
 
-  // The failed run card replaces the empty state when nothing succeeded yet.
+  // The failed or current run replaces the empty state when nothing succeeded yet.
   const showLatestSuccessfulRun =
-    !!isoTimeToString(replicator.last_success_at ?? "") || !isLatestRunFailed;
+    !!isoTimeToString(replicator.last_success_at ?? "") ||
+    (!isLatestRunFailed && !isRunning);
 
   return (
     <>
@@ -73,6 +78,7 @@ const ReplicatorDetail: FC = () => {
             {isLatestRunFailed && (
               <ReplicatorLatestRun replicator={replicator} />
             )}
+            {isRunning && <ReplicatorCurrentRun replicator={replicator} />}
           </div>
 
           <Row className="section replicator-sync">

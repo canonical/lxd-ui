@@ -141,7 +141,40 @@
   }
 
   .replicator-run-table-note {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spv--x-small $sph--large;
     margin-top: $spv--large;
+  }
+
+  .replicator-run-table-step-in-progress {
+    display: flex;
+  }
+
+  .replicator-run-progress {
+    align-items: center;
+    align-self: center;
+    display: flex;
+    gap: $sph--large;
+
+    // The design has more room before the bar; on small screens it wraps to its own line.
+    @include large {
+      margin-left: $sph--small;
+    }
+  }
+
+  // Size and colours from the design; the shared bar is sized for uploads.
+  .replicator-run-progress-bar {
+    border-color: var(--color-border-information);
+    height: 1rem;
+    margin-top: 0;
+    padding: 0;
+    width: 8.75rem;
+
+    .progress-bar-fill {
+      background-color: var(--color-foreground-primary-information);
+    }
   }
 
   .replicator-run-table-filter {

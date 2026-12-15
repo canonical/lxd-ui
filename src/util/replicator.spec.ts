@@ -1,12 +1,15 @@
 import {
   countFailedSteps,
   getCephMirroringState,
+  getCurrentReplicatorRunOperation,
   getLastSuccessStartedAt,
   getLatestReplicatorRunOperation,
   getReplicatorRunError,
   getReplicatorRunInstances,
+  getReplicatorRunProgress,
   getReplicatorRunSteps,
   parseReplicatorKeyFromUrl,
+  type ReplicatorRunInstance,
 } from "./replicator";
 import type { LxdInstance } from "types/instance";
 import type { LxdOperation, LxdOperationStatus } from "types/operation";
@@ -434,6 +437,87 @@ describe("getReplicatorRunError", () => {
       err: "One or more child operations failed",
     });
     expect(getReplicatorRunError(run, true)).toBeUndefined();
+  });
+});
+
+describe("getCurrentReplicatorRunOperation", () => {
+  const replicator = { name: "nightly", project: "rep-demo" } as LxdReplicator;
+  const runUrl = "/1.0/replicators/nightly?project=rep-demo";
+
+  it("picks the run that is still going", () => {
+    const finished = operation("Running replicator", runUrl, "Success");
+    const running = operation("Running replicator", runUrl, "Running");
+    expect(
+      getCurrentReplicatorRunOperation([finished, running], replicator),
+    ).toBe(running);
+  });
+
+  it("is undefined when no run is going", () => {
+    expect(
+      getCurrentReplicatorRunOperation(
+        [operation("Running replicator", runUrl, "Success")],
+        replicator,
+      ),
+    ).toBeUndefined();
+  });
+});
+
+describe("pending runs", () => {
+  const pending = (description: string, name: string) =>
+    ({
+      ...operation(description, instanceUrl(name)),
+      status: "Pending",
+    }) as unknown as LxdOperation;
+
+  it("marks an instance as pending until all its steps finished", () => {
+    const instances = getReplicatorRunInstances(
+      operation(
+        "Running replicator",
+        "/1.0/replicators/nightly?project=rep-demo",
+        "Running",
+        {
+          children: [
+            operation(
+              "Snapshotting instance for replication",
+              instanceUrl("web"),
+            ),
+            pending("Replicating instance", "web"),
+            operation(
+              "Snapshotting instance for replication",
+              instanceUrl("db"),
+              "Failure",
+            ),
+            pending("Replicating instance", "db"),
+          ],
+        },
+      ),
+    );
+    expect(instances.map((instance) => instance.status)).toEqual([
+      "Pending",
+      "Failure",
+    ]);
+  });
+
+  it("counts finished steps for the progress", () => {
+    const instances: ReplicatorRunInstance[] = [
+      {
+        name: "web",
+        status: "Pending",
+        steps: { snapshot: { status: "Success" }, copy: { status: "Running" } },
+      },
+      {
+        name: "db",
+        status: "Pending",
+        steps: { snapshot: { status: "Failure" }, copy: { status: "Pending" } },
+      },
+      {
+        name: "app",
+        status: "Success",
+        steps: { snapshot: { status: "Success" } },
+      },
+    ];
+    expect(getReplicatorRunProgress(instances)).toBe(60);
+    expect(getReplicatorRunProgress([])).toBe(0);
   });
 });
 
