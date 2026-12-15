@@ -106,7 +106,9 @@
       display: flex;
       padding: 0;
 
+      // Centred on the title, like other icons next to text.
       &::before {
+        align-self: center;
         flex-shrink: 0;
         margin-right: $sph--small;
       }
@@ -141,7 +143,7 @@
   }
 
   .replicator-run-table-note {
-    margin-top: $spv--large;
+    margin-top: $spv--small;
   }
 
   .replicator-run-table-filter {
