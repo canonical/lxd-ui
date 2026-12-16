@@ -1,5 +1,5 @@
 import type { LxdInstance, LxdInstanceStatus } from "types/instance";
-import { configMatchesQuery } from "util/configQuery";
+import { configMatchesQuery, matchesWithNegation } from "util/configQuery";
 
 export interface InstanceFilters {
   queries: string[];
@@ -35,8 +35,6 @@ export const enrichStatuses = (
   return statuses;
 };
 
-const NEGATION_PREFIX = "!";
-
 const matchesQuery = (instance: LxdInstance, lowerQuery: string): boolean => {
   return (
     instance.name.toLowerCase().includes(lowerQuery) ||
@@ -54,14 +52,7 @@ export const instanceMatchesQuery = (
   instance: LxdInstance,
   query: string,
 ): boolean => {
-  const lowerQuery = query.toLowerCase();
-  const isNegated =
-    lowerQuery.startsWith(NEGATION_PREFIX) &&
-    lowerQuery.length > NEGATION_PREFIX.length;
-
-  if (isNegated) {
-    return !matchesQuery(instance, lowerQuery.slice(NEGATION_PREFIX.length));
-  }
-
-  return matchesQuery(instance, lowerQuery);
+  return matchesWithNegation(query, (lowerQuery) =>
+    matchesQuery(instance, lowerQuery),
+  );
 };

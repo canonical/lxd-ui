@@ -15,7 +15,7 @@ import {
 } from "@canonical/react-components";
 import { useNavigate, useParams } from "react-router-dom";
 import { getProfileInstances } from "util/usedBy";
-import { configMatchesQuery } from "util/configQuery";
+import { profileMatchesQuery } from "util/profileFilter";
 import usePanelParams, { panels } from "util/usePanelParams";
 import { defaultFirst } from "util/helpers";
 import { ROOT_PATH } from "util/rootPath";
@@ -81,15 +81,8 @@ const ProfileList: FC = () => {
   });
 
   const filteredProfiles = profiles.filter((item) => {
-    if (query) {
-      const q = query.toLowerCase();
-      if (
-        !item.name.toLowerCase().includes(q) &&
-        !item.description.toLowerCase().includes(q) &&
-        !configMatchesQuery(item.config, q)
-      ) {
-        return false;
-      }
+    if (query && !profileMatchesQuery(item, query)) {
+      return false;
     }
     return true;
   });

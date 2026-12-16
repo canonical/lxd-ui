@@ -1,5 +1,7 @@
 import type { LxdConfigPair } from "types/config";
 
+const NEGATION_PREFIX = "!";
+
 // Supports the config filters of lxc list, e.g. "user.owner=alice".
 // Like in lxc list, an empty value matches when the key is not set.
 export const configMatchesQuery = (
@@ -18,4 +20,20 @@ export const configMatchesQuery = (
   const configValue = matchingKey ? (config[matchingKey] ?? "") : "";
 
   return configValue.toLowerCase() === valueParts.join("=").trim();
+};
+
+export const matchesWithNegation = (
+  query: string,
+  matcher: (lowerQuery: string) => boolean,
+): boolean => {
+  const lowerQuery = query.toLowerCase();
+  const isNegated =
+    lowerQuery.startsWith(NEGATION_PREFIX) &&
+    lowerQuery.length > NEGATION_PREFIX.length;
+
+  if (isNegated) {
+    return !matcher(lowerQuery.slice(NEGATION_PREFIX.length));
+  }
+
+  return matcher(lowerQuery);
 };
