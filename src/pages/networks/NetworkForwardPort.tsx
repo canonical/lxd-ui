@@ -1,5 +1,6 @@
 import type { FC } from "react";
 import type { LxdNetworkForwardPort } from "types/network";
+import { wrapIpv6 } from "util/ipv6";
 
 interface Props {
   port: LxdNetworkForwardPort;
@@ -12,7 +13,7 @@ const NetworkForwardPort: FC<Props> = ({ port }) => {
       : port.listen_port;
 
   const rightArrow = String.fromCharCode(8594);
-  const caption = `:${port.listen_port} ${rightArrow} ${port.target_address}:${targetPort} (${port.protocol})`;
+  const caption = `:${port.listen_port} ${rightArrow} ${wrapIpv6(port.target_address)}:${targetPort} (${port.protocol})`;
 
   return (
     <div className="u-truncate" title={caption}>

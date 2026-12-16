@@ -1,3 +1,5 @@
+import { unwrapIpv6, wrapIpv6 } from "util/ipv6";
+
 export interface ProxyAddress {
   type: string;
   address: string;
@@ -5,15 +7,6 @@ export interface ProxyAddress {
 }
 
 const DEFAULT_PROXY_TYPE = "tcp";
-
-const isBracketed = (address: string): boolean =>
-  address.startsWith("[") && address.endsWith("]");
-
-const unwrapIpv6 = (address: string): string =>
-  isBracketed(address) ? address.slice(1, -1) : address;
-
-const wrapIpv6 = (address: string): string =>
-  address.includes(":") && !isBracketed(address) ? `[${address}]` : address;
 
 const splitAddressAndPort = (
   value: string,
