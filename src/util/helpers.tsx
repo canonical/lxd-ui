@@ -258,26 +258,34 @@ const _checkDuplicateName = async (
   addTarget(params, target);
 
   const cacheKey = `${basePath}-${params.toString()}`;
-  const validNames = (validNameCache[cacheKey] ??= []);
-  if (validNames.includes(candidate)) {
+  if (!validNameCache[cacheKey]) {
+    validNameCache[cacheKey] = [];
+  }
+  if (validNameCache[cacheKey].includes(candidate)) {
     return true;
   }
-  const invalidNames = (invalidNameCache[cacheKey] ??= []);
-  if (invalidNames.includes(candidate)) {
+  if (!invalidNameCache[cacheKey]) {
+    invalidNameCache[cacheKey] = [];
+  }
+  if (invalidNameCache[cacheKey].includes(candidate)) {
     return false;
   }
 
+  const cacheBeforeRequest = validNameCache;
   return fetch(
     `${ROOT_PATH}/1.0/${basePath}/${encodeURIComponent(candidate)}?${params.toString()}`,
     {
       signal,
     },
   ).then((response) => {
+    if (validNameCache !== cacheBeforeRequest) {
+      return response.status === 404;
+    }
     if (response.status === 404) {
-      validNames.push(candidate);
+      validNameCache[cacheKey].push(candidate);
       return true;
     } else {
-      invalidNames.push(candidate);
+      invalidNameCache[cacheKey].push(candidate);
       return false;
     }
   });
