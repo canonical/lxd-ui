@@ -10,6 +10,8 @@ import { isIPv4 } from "@canonical/react-components";
 import { testValidPort } from "util/networks";
 import { isValidIPV6 } from "util/devices";
 import forge from "node-forge";
+import { filterUsedByType } from "util/usedBy";
+import { pluralize } from "util/helpers";
 
 export const isBidirectional = (type?: LxdClusterLinkType): boolean =>
   type === "bidirectional";
@@ -133,4 +135,28 @@ export const getLinkIdentity = (
       identity.name === linkName &&
       identity.type.startsWith("Cluster link certificate"),
   );
+};
+
+// Counts what uses a cluster link, e.g. "1 replicator and 2 image registries".
+// Kinds with no entries are left out.
+export const getClusterLinkUsageSummary = (usedBy?: string[]): string => {
+  const paths = usedBy ?? [];
+  const replicators = filterUsedByType("replicator", paths).length;
+  const imageRegistries = filterUsedByType("image-registry", paths).length;
+  const others = paths.length - replicators - imageRegistries;
+
+  const parts = (
+    [
+      [replicators, "replicator"],
+      [imageRegistries, "image registry"],
+      [others, "other"],
+    ] as const
+  )
+    .filter(([count]) => count > 0)
+    .map(([count, item]) => `${count} ${pluralize(item, count)}`);
+
+  if (parts.length <= 1) {
+    return parts.join("");
+  }
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 };

@@ -13,6 +13,7 @@ import { useClusterLinkEntitlements } from "util/entitlements/cluster-links";
 import ClusterLinkRichChip from "pages/cluster/ClusterLinkRichChip";
 import ClusterLinkUsedBy from "pages/cluster/ClusterLinkUsedBy";
 import DsIcon from "components/DsIcon";
+import { getClusterLinkUsageSummary } from "util/clusterLink";
 
 interface Props {
   clusterLink: LxdClusterLink;
@@ -68,7 +69,10 @@ const DeleteClusterLinkBtn: FC<Props> = ({ clusterLink }) => {
           <>
             {isInUse ? (
               <>
-                <p>This cluster link is used by:</p>
+                <p>
+                  This cluster link is used by{" "}
+                  {getClusterLinkUsageSummary(clusterLink.used_by)}:
+                </p>
                 <ClusterLinkUsedBy clusterLink={clusterLink} />
               </>
             ) : (

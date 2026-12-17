@@ -5,6 +5,7 @@ import UsedByRow from "components/UsedByRow";
 import ExpandableList from "components/ExpandableList";
 import { pluralize } from "util/helpers";
 import DsIcon from "components/DsIcon";
+import { filterUsedByType } from "util/usedBy";
 
 interface Props {
   clusterLink: LxdClusterLink;
@@ -21,11 +22,24 @@ const ClusterLinkUsedBy: FC<Props> = ({ clusterLink }) => {
       !path.includes("/1.0/image-registries/"),
   );
 
+  const replicatorCount = filterUsedByType(
+    "replicator",
+    clusterLink.used_by,
+  ).length;
+  const imageRegistryCount = filterUsedByType(
+    "image-registry",
+    clusterLink.used_by,
+  ).length;
+
   return (
     <table className="p-main-table delete-cluster-link-table">
       <tbody>
-        <UsedByRow entityType="replicator" usedBy={clusterLink.used_by} />
-        <UsedByRow entityType="image-registry" usedBy={clusterLink.used_by} />
+        {replicatorCount > 0 && (
+          <UsedByRow entityType="replicator" usedBy={clusterLink.used_by} />
+        )}
+        {imageRegistryCount > 0 && (
+          <UsedByRow entityType="image-registry" usedBy={clusterLink.used_by} />
+        )}
         {otherPaths.length > 0 && (
           <tr className="used-by-row">
             <th className="u-text--muted used-by-row-header">

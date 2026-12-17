@@ -1,6 +1,7 @@
 import {
   getCertificateFingerprint,
   getClusterLinksStatus,
+  getClusterLinkUsageSummary,
   isPendingPublicLink,
   isBidirectional,
   isUnidirectional,
@@ -189,5 +190,31 @@ describe("cluster link type predicates", () => {
     expect(isBidirectional(type)).toBe(bidirectional);
     expect(isUnidirectional(type)).toBe(unidirectional);
     expect(isPublic(type)).toBe(publicLink);
+  });
+});
+
+describe("getClusterLinkUsageSummary", () => {
+  const replicator = (name: string) =>
+    `/1.0/replicators/${name}?project=default`;
+  const imageRegistry = (name: string) => `/1.0/image-registries/${name}`;
+
+  it.each([
+    [[replicator("foo")], "1 replicator"],
+    [[replicator("foo"), replicator("bar")], "2 replicators"],
+    [[imageRegistry("foo")], "1 image registry"],
+    [[imageRegistry("foo"), imageRegistry("bar")], "2 image registries"],
+    [
+      [replicator("foo"), imageRegistry("bar"), imageRegistry("baz")],
+      "1 replicator and 2 image registries",
+    ],
+    [
+      [replicator("foo"), imageRegistry("bar"), "/1.0/something/else"],
+      "1 replicator, 1 image registry and 1 other",
+    ],
+    [["/1.0/something/else", "/1.0/something/more"], "2 others"],
+    [[], ""],
+    [undefined, ""],
+  ])("summarizes %j as %j", (usedBy, expected) => {
+    expect(getClusterLinkUsageSummary(usedBy)).toBe(expected);
   });
 });
