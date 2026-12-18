@@ -82,6 +82,27 @@ export const limitToBytes = (limit?: string): number => {
   }
 };
 
+export const parseProjectResourceLimit = (
+  mode: "cpu" | "memory",
+  limit?: string,
+): number | undefined => {
+  if (!limit) {
+    return undefined;
+  }
+
+  if (mode === "memory") {
+    const bytes = limitToBytes(limit);
+    return Number.isFinite(bytes) && bytes > 0 ? bytes : undefined;
+  }
+
+  if (!/^\d+$/.test(limit)) {
+    return undefined;
+  }
+
+  const count = Number(limit);
+  return Number.isSafeInteger(count) && count > 0 ? count : undefined;
+};
+
 export const formatBytes = (bytes: number, unit: BYTES_UNITS): number => {
   return bytes / getUnitExponent(unit);
 };

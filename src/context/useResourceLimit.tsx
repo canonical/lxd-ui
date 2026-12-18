@@ -3,7 +3,7 @@ import { useResources } from "context/useResources";
 import { getInstanceClusterMember } from "util/instances";
 import { getResourceLimit } from "util/resourceLimits";
 import { useCurrentProject } from "./useCurrentProject";
-import { limitToBytes } from "util/limits";
+import { parseProjectResourceLimit } from "util/limits";
 import { ensureArray } from "util/helpers";
 import type { InstanceAndProfileFormikProps } from "types/forms/instanceAndProfileFormProps";
 
@@ -16,9 +16,10 @@ export const useResourceLimit = (
   const { data: resources, error, isLoading } = useResources(clusterMember);
   const { project } = useCurrentProject();
   const resourceLimitName = mode === "memory" ? "limits.memory" : "limits.cpu";
-  const projectResourceLimit = project?.config[resourceLimitName]
-    ? limitToBytes(project?.config[resourceLimitName])
-    : undefined;
+  const projectResourceLimit = parseProjectResourceLimit(
+    mode,
+    project?.config[resourceLimitName],
+  );
 
   if (error) {
     notify.failure("Loading resources failed", error);
