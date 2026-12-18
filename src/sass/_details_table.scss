@@ -15,7 +15,7 @@
 
 .details-list {
   display: grid;
-  gap: $spv--large $sph--large;
+  gap: $spv--small $sph--large;
   grid-template-columns: minmax(0, 1fr);
 
   .details-list-row {
@@ -23,6 +23,10 @@
     display: grid;
     gap: $sph--large;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+
+    @include large {
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+    }
   }
 
   dt,
