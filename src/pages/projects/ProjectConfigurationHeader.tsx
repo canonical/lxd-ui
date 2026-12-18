@@ -12,6 +12,10 @@ import { useEventQueue } from "context/eventQueue";
 import ProjectRichChip from "pages/projects/ProjectRichChip";
 import { useProjectEntitlements } from "util/entitlements/projects";
 import { useToastNotification } from "@canonical/react-components";
+import { useProjectFavorites } from "context/useProjectFavorites";
+import { useQueryClient } from "@tanstack/react-query";
+import { queryKeys } from "util/queryKeys";
+import { loadLoginProject, saveLoginProject } from "util/loginProject";
 
 interface Props {
   project: LxdProject;
@@ -23,6 +27,8 @@ const ProjectConfigurationHeader: FC<Props> = ({ project }) => {
   const toastNotify = useToastNotification();
   const controllerState = useState<AbortController | null>(null);
   const { canEditProject } = useProjectEntitlements();
+  const { updateFavoriteName } = useProjectFavorites();
+  const queryClient = useQueryClient();
 
   const RenameSchema = Yup.object().shape({
     name: Yup.string()
@@ -59,6 +65,20 @@ const ProjectConfigurationHeader: FC<Props> = ({ project }) => {
           eventQueue.set(
             operation.metadata.id,
             () => {
+              updateFavoriteName(project.name, values.name);
+              try {
+                if (loadLoginProject() === project.name) {
+                  saveLoginProject(values.name);
+                }
+              } catch (error) {
+                toastNotify.failure(
+                  "Failed to update login project after rename",
+                  error,
+                );
+              }
+              void queryClient.invalidateQueries({
+                predicate: (query) => query.queryKey[0] === queryKeys.projects,
+              });
               const url = `${ROOT_PATH}/ui/project/${encodeURIComponent(values.name)}/configuration`;
               navigate(url);
               toastNotify.success(
@@ -73,12 +93,13 @@ const ProjectConfigurationHeader: FC<Props> = ({ project }) => {
               );
               formik.setFieldValue("isRenaming", false);
             },
-            (msg) =>
+            (msg) => {
               toastNotify.failure(
                 `Renaming project ${project.name} failed`,
                 new Error(msg),
                 oldProjectLink,
-              ),
+              );
+            },
             () => {
               formik.setSubmitting(false);
             },

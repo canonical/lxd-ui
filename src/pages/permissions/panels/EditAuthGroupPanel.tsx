@@ -216,6 +216,9 @@ const EditAuthGroupPanel: FC<Props> = ({ group, onClose }) => {
           queryKey: [queryKeys.authGroups],
         });
         queryClient.invalidateQueries({
+          queryKey: [queryKeys.identities],
+        });
+        queryClient.invalidateQueries({
           queryKey: [queryKeys.currentIdentity],
         });
       });

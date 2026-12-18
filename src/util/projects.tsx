@@ -9,6 +9,22 @@ import type { LxdProject, ProjectReplicaMode } from "types/project";
 export const ALL_PROJECTS = "All projects";
 export const ALL_PROJECTS_OVERVIEW_PATH = `${ROOT_PATH}/ui/all-projects/overview`;
 export const ALL_STORAGE_POOLS_LIST_URL = `${ROOT_PATH}/ui/all-projects/storage/pools`;
+
+export const sortProjectsWithFavorites = <T extends { name: string }>(
+  projects: readonly T[],
+  favorites: ReadonlySet<string>,
+): T[] =>
+  [...projects].sort((a, b) => {
+    if (a.name === ALL_PROJECTS || b.name === ALL_PROJECTS) {
+      return Number(b.name === ALL_PROJECTS) - Number(a.name === ALL_PROJECTS);
+    }
+
+    return (
+      Number(favorites.has(b.name)) - Number(favorites.has(a.name)) ||
+      a.name.localeCompare(b.name)
+    );
+  });
+
 export const addProjectOrAllProjects = (
   params: URLSearchParams,
   project: string,

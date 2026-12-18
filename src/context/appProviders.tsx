@@ -16,6 +16,7 @@ import { ReplicatorRunningProvider } from "context/replicatorLoading";
 import { MetricHistoryProvider } from "context/metricHistory";
 import { MemberLoadingProvider } from "context/memberLoading";
 import { ModalProvider } from "context/useModal";
+import { ProjectFavoritesProvider } from "context/useProjectFavorites";
 import { LxdApiError } from "util/helpers";
 
 const queryClient = new QueryClient({
@@ -54,32 +55,34 @@ const AppProviders: FC<AppProvidersProps> = ({ children }) => {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <ProjectProvider>
-          <OperationsProvider>
-            <InstanceLoadingProvider>
-              <MemberLoadingProvider>
-                <EventQueueProvider>
-                  <ModalProvider>
-                    <ToastNotificationProvider>
-                      <NotificationProvider
-                        state={notificationState}
-                        pathname={pathname}
-                      >
-                        <MetricHistoryProvider>
-                          <ReplicatorRunningProvider>
-                            <FeatureFlagProvider>
-                              {children}
-                            </FeatureFlagProvider>
-                          </ReplicatorRunningProvider>
-                        </MetricHistoryProvider>
-                      </NotificationProvider>
-                    </ToastNotificationProvider>
-                  </ModalProvider>
-                </EventQueueProvider>
-              </MemberLoadingProvider>
-            </InstanceLoadingProvider>
-          </OperationsProvider>
-        </ProjectProvider>
+        <ProjectFavoritesProvider>
+          <ProjectProvider>
+            <OperationsProvider>
+              <InstanceLoadingProvider>
+                <MemberLoadingProvider>
+                  <EventQueueProvider>
+                    <ModalProvider>
+                      <ToastNotificationProvider>
+                        <NotificationProvider
+                          state={notificationState}
+                          pathname={pathname}
+                        >
+                          <MetricHistoryProvider>
+                            <ReplicatorRunningProvider>
+                              <FeatureFlagProvider>
+                                {children}
+                              </FeatureFlagProvider>
+                            </ReplicatorRunningProvider>
+                          </MetricHistoryProvider>
+                        </NotificationProvider>
+                      </ToastNotificationProvider>
+                    </ModalProvider>
+                  </EventQueueProvider>
+                </MemberLoadingProvider>
+              </InstanceLoadingProvider>
+            </OperationsProvider>
+          </ProjectProvider>
+        </ProjectFavoritesProvider>
       </AuthProvider>
     </QueryClientProvider>
   );

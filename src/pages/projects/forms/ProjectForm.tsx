@@ -30,6 +30,8 @@ interface Props {
   section: string;
   project?: LxdProject;
   isEdit: boolean;
+  isFavorite: boolean;
+  onFavoriteChange: (favorite: boolean) => void;
 }
 
 const ProjectForm: FC<Props> = ({
@@ -38,6 +40,8 @@ const ProjectForm: FC<Props> = ({
   section,
   project,
   isEdit,
+  isFavorite,
+  onFavoriteChange,
 }) => {
   const [isRestrictionsOpen, setRestrictionsOpen] = useState(true);
 
@@ -63,6 +67,8 @@ const ProjectForm: FC<Props> = ({
                 formik={formik}
                 project={project}
                 isEdit={isEdit}
+                isFavorite={isFavorite}
+                onFavoriteChange={onFavoriteChange}
               />
             )}
             {section === slugify(RESOURCE_LIMITS) && (

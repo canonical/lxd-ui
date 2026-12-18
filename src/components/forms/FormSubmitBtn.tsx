@@ -11,6 +11,7 @@ interface Props {
   includeSubPaths?: boolean;
   disabled: boolean;
   isYaml?: boolean;
+  additionalChangeCount?: number;
 }
 
 const FormSubmitBtn: FC<Props> = ({
@@ -19,8 +20,9 @@ const FormSubmitBtn: FC<Props> = ({
   includeSubPaths,
   disabled,
   isYaml = false,
+  additionalChangeCount = 0,
 }) => {
-  const changeCount = getFormChangeCount(formik);
+  const changeCount = getFormChangeCount(formik) + additionalChangeCount;
   useUnsavedChangesGuard(changeCount > 0, baseUrl, includeSubPaths);
 
   return (

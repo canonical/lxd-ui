@@ -293,6 +293,57 @@
 
     &.projects {
       .overview-table {
+        .favorite-column {
+          padding-left: 0;
+          padding-right: 0;
+          text-align: center;
+          width: 1rem;
+        }
+
+        @media (width < $threshold-6-12-col) {
+          @supports (display: grid) {
+            &.p-table--mobile-card {
+              tbody tr {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+              }
+
+              tbody .favorite-column {
+                align-self: end;
+                grid-column: 1;
+                grid-row: 1;
+                min-width: 0;
+                pointer-events: none;
+                width: 1rem;
+                z-index: 1;
+
+                &::before {
+                  content: none;
+                }
+              }
+
+              tbody .favorite-column:has(svg) + [role="rowheader"] .u-truncate {
+                display: block;
+                padding-left: 1.5rem;
+              }
+
+              tbody [role="rowheader"] {
+                grid-column: 1;
+                grid-row: 1;
+                min-width: 0;
+
+                &::after {
+                  content: none;
+                }
+              }
+
+              tbody td:not(.favorite-column, [role="rowheader"]) {
+                grid-column: 1 / -1;
+              }
+            }
+          }
+        }
+
         .description {
           overflow: hidden;
           text-overflow: ellipsis;
