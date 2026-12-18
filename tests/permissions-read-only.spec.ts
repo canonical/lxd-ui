@@ -124,6 +124,12 @@ test.describe("Given a user with Viewer Server permissions...", () => {
     expect(title).toContain("You do not have permission to create instances");
 
     // Bulk actions on instance list page
+    const table = page.locator("#instances-table");
+    for (const name of [instanceName1, instanceName2]) {
+      await expect(
+        table.getByRole("link", { name, exact: true }),
+      ).toBeVisible();
+    }
     await selectAllInstances(page);
     await expect(
       page.getByTitle(
