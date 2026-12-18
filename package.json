@@ -54,7 +54,7 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-router-dom": "7.18.7",
-    "vanilla-framework": "4.62.4",
+    "vanilla-framework": "4.63.0",
     "yup": "1.7.1"
   },
   "devDependencies": {

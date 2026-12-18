@@ -6603,10 +6603,10 @@ v8-to-istanbul@9.3.0:
     "@types/istanbul-lib-coverage" "^2.0.1"
     convert-source-map "^2.0.0"
 
-vanilla-framework@4.62.4:
-  version "4.62.4"
-  resolved "https://registry.yarnpkg.com/vanilla-framework/-/vanilla-framework-4.62.4.tgz#a5a6181fab1ff7a728b93ee8bb38c5e590a70da9"
-  integrity sha512-1pRab6d+qc+1UOUGaEQ+OZ9dYhKJjj4qLlwj1d26kZtO/najyK1qqqGer68Vf3JnVwLD94AX/sjz8jcqvikjCw==
+vanilla-framework@4.63.0:
+  version "4.63.0"
+  resolved "https://registry.yarnpkg.com/vanilla-framework/-/vanilla-framework-4.63.0.tgz#edd16f27605475f6982c4c0dab70f0f1f6133921"
+  integrity sha512-5dwTYbTfuNalcDcj0DyJMusZ0CiLnQ2IIXswZaVnsqUmUG8HyX5XReyoI1uha1yG2olF6XrOJkWZ1GkTwBs/iQ==
 
 vary@~1.1.2:
   version "1.1.2"
