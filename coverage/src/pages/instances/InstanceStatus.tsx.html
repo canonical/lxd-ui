@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">80.43% </span>
+                <span class="strong">86.95% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>37/46</span>
+                <span class='fraction'>40/46</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">25% </span>
+                <span class="strong">55.55% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>2/8</span>
+                <span class='fraction'>5/9</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">50% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>2/4</span>
+                <span class='fraction'>3/6</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">83.33% </span>
+                <span class="strong">90.47% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>35/42</span>
+                <span class='fraction'>38/42</span>
             </div>
         
             
@@ -115,38 +115,38 @@
 <span class="cline-any cline-yes">464x</span>
 <span class="cline-any cline-yes">464x</span>
 <span class="cline-any cline-yes">464x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1825x</span>
 <span class="cline-any cline-yes">464x</span>
 <span class="cline-any cline-yes">464x</span>
-<span class="cline-any cline-yes">1852x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">1852x</span>
-<span class="cline-any cline-yes">464x</span>
-<span class="cline-any cline-yes">464x</span>
+<span class="cline-any cline-yes">1824x</span>
+<span class="cline-any cline-yes">1824x</span>
+<span class="cline-any cline-yes">1824x</span>
+<span class="cline-any cline-yes">1825x</span>
+<span class="cline-any cline-yes">1824x</span>
+<span class="cline-any cline-yes">1824x</span>
+<span class="cline-any cline-yes">1824x</span>
+<span class="cline-any cline-yes">1824x</span>
+<span class="cline-any cline-yes">463x</span>
+<span class="cline-any cline-yes">463x</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import type { FC } from "react";
 import DsIcon from "components/DsIcon";
 import StatusIcon from "components/StatusIcon";
@@ -166,15 +166,15 @@ const <span class="fstat-no" title="function not covered" >getToneForStatus = (s
         Running: "positive",
         Stopped: "neutral",
       } as const
-    )[<span class="branch-0 cbranch-no" title="branch not covered" >status] ?? "neutral"</span>
+    )[status] ?? "neutral"
   );
 };
 &nbsp;
 const <span class="fstat-no" title="function not covered" >InstanceStatus: FC&lt;Props&gt; = ({</span> status }) =&gt; {
-<span class="cstat-no" title="statement not covered" >  if (status === "Freezing") <span class="branch-0 cbranch-no" title="branch not covered" >{</span></span>
-<span class="cstat-no" title="statement not covered" >    return (</span>
-<span class="cstat-no" title="statement not covered" >      &lt;&gt;</span>
-<span class="cstat-no" title="statement not covered" >        &lt;DsIcon className="u-animation--spin status-icon" icon="spinner" /&gt;</span>
+<span class="cstat-no" title="statement not covered" >  if (status === "Freezing") {</span>
+    return (
+      &lt;&gt;
+        &lt;DsIcon className="u-animation--spin status-icon" icon="spinner" /&gt;
 <span class="cstat-no" title="statement not covered" >        {status}</span>
 <span class="cstat-no" title="statement not covered" >      &lt;/&gt;</span>
 <span class="cstat-no" title="statement not covered" >    );</span>
@@ -182,7 +182,7 @@ const <span class="fstat-no" title="function not covered" >InstanceStatus: FC&lt
 &nbsp;
   return (
     &lt;&gt;
-      &lt;StatusIcon tone={getToneForStatus(status)} className="status-icon" /&gt;
+      &lt;StatusIcon tone={getToneForStatus(status)} className="status-i<span class="fstat-no" title="function not covered" >con" /&gt;</span>
       {status}
     &lt;/&gt;
   );
@@ -196,7 +196,7 @@ export default InstanceStatus;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T14:56:20.612Z
+                at 2026-12-18T18:00:48.973Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
