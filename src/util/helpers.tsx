@@ -230,8 +230,13 @@ export type AbortControllerState = [
   Dispatch<SetStateAction<AbortController | null>>,
 ];
 
-const validNameCache: Record<string, string[]> = {};
-const invalidNameCache: Record<string, string[]> = {};
+let validNameCache: Record<string, string[]> = {};
+let invalidNameCache: Record<string, string[]> = {};
+
+export const clearNameCache = () => {
+  validNameCache = {};
+  invalidNameCache = {};
+};
 
 const _checkDuplicateName = async (
   candidate: string | undefined,
@@ -266,12 +271,16 @@ const _checkDuplicateName = async (
     return false;
   }
 
+  const cacheBeforeRequest = validNameCache;
   return fetch(
     `${ROOT_PATH}/1.0/${basePath}/${encodeURIComponent(candidate)}?${params.toString()}`,
     {
       signal,
     },
   ).then((response) => {
+    if (validNameCache !== cacheBeforeRequest) {
+      return response.status === 404;
+    }
     if (response.status === 404) {
       validNameCache[cacheKey].push(candidate);
       return true;
