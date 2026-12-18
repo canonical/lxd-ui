@@ -1,5 +1,6 @@
 import { useEffect, type FC } from "react";
 import {
+  AppMain,
   CodeSnippet,
   CodeSnippetBlockAppearance,
   Notification,
@@ -52,18 +53,20 @@ If the problem continues, ensure your connection to the LXD server is active or 
   }
 
   return (
-    <Strip className="u-no-padding--bottom">
-      <Notification severity="negative" title="Error">
-        Something has gone wrong. If this issue persists,{" "}
-        <a href={url} rel="noopener noreferrer" target="_blank">
-          please raise an issue on GitHub.
-        </a>
-      </Notification>
-      <CodeSnippet
-        className="error-info u-no-margin--bottom"
-        blocks={errorBlocks}
-      />
-    </Strip>
+    <AppMain id="main-content">
+      <Strip className="u-no-padding--bottom">
+        <Notification severity="negative" title="Error">
+          Something has gone wrong. If this issue persists,{" "}
+          <a href={url} rel="noopener noreferrer" target="_blank">
+            please raise an issue on GitHub.
+          </a>
+        </Notification>
+        <CodeSnippet
+          className="error-info u-no-margin--bottom"
+          blocks={errorBlocks}
+        />
+      </Strip>
+    </AppMain>
   );
 };
 
