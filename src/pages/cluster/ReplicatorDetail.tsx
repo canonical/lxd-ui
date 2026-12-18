@@ -7,6 +7,7 @@ import { useReplicatorLoading } from "context/replicatorLoading";
 import { useReplicator } from "context/useReplicators";
 import ReplicatorDetailHeader from "pages/cluster/ReplicatorDetailHeader";
 import ReplicatorGeneralSection from "pages/cluster/ReplicatorGeneralSection";
+import ReplicatorProjectSection from "pages/cluster/ReplicatorProjectSection";
 import ReplicatorRunTime from "pages/cluster/ReplicatorRunTime";
 import ReplicatorStatus from "pages/cluster/ReplicatorStatus";
 import EditReplicatorPanel from "pages/cluster/panels/EditReplicatorPanel";
@@ -54,6 +55,7 @@ const ReplicatorDetail: FC = () => {
       <CustomLayout header={<ReplicatorDetailHeader replicator={replicator} />}>
         <NotificationRow />
         <Row className="replicator-detail">
+          <ReplicatorProjectSection replicator={replicator} />
           <ReplicatorGeneralSection replicator={replicator} />
 
           <Row className="section replicator-sync">
