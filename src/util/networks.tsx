@@ -264,7 +264,12 @@ export const renderNetworkType = (type: LxdNetwork["type"]) => {
 
 export const getNetworkAcls = (network?: LxdNetwork) => {
   if (network) {
-    return network.config["security.acls"]?.split(",").filter((t) => t) || [];
+    return (
+      network.config["security.acls"]
+        ?.split(",")
+        .map((t) => t.trim())
+        .filter((t) => t) || []
+    );
   }
   return [];
 };

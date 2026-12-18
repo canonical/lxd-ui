@@ -1,6 +1,7 @@
 import type { IpAddress, IpFamily, LxdInstance } from "types/instance";
 import {
   areNetworksEqual,
+  combineAcls,
   getIpAddresses,
   getManagedInterfaces,
   getNetworkAcls,
@@ -14,6 +15,8 @@ import {
   testValidPort,
 } from "./networks";
 import type { LxdNetwork } from "types/network";
+import { getDeviceAcls } from "./devices";
+import type { LxdNicDevice } from "types/device";
 
 describe("areNetworksEqual", () => {
   it("accepts matches", () => {
@@ -493,11 +496,9 @@ describe("getNetworkAcls", () => {
         "security.acls": "default,,test-acl,   ,production-acl,",
       },
     };
-    // Note: The current implementation does not trim whitespace.
     expect(getNetworkAcls(network)).toEqual([
       "default",
       "test-acl",
-      "   ",
       "production-acl",
     ]);
   });
@@ -511,6 +512,52 @@ describe("getNetworkAcls", () => {
       },
     };
     expect(getNetworkAcls(network)).toEqual(["acl1", "acl2", "acl3"]);
+  });
+
+  it("should trim leading and trailing whitespace around acl names", () => {
+    const network: LxdNetwork = {
+      name: "network-name",
+      type: "bridge",
+      config: {
+        "security.acls": " default , test-acl ,production-acl ",
+      },
+    };
+    expect(getNetworkAcls(network)).toEqual([
+      "default",
+      "test-acl",
+      "production-acl",
+    ]);
+  });
+
+  it("should return an empty array for whitespace-only entries", () => {
+    const network: LxdNetwork = {
+      name: "network-name",
+      type: "bridge",
+      config: {
+        "security.acls": "   , \t ,  ",
+      },
+    };
+    expect(getNetworkAcls(network)).toEqual([]);
+  });
+});
+
+describe("combineAcls", () => {
+  it("should deduplicate trimmed network and device acls with padded duplicates", () => {
+    const network: LxdNetwork = {
+      name: "network-name",
+      type: "bridge",
+      config: {
+        "security.acls": "default, test-acl",
+      },
+    };
+    const device: LxdNicDevice = {
+      "security.acls": "test-acl, device-acl",
+      type: "nic",
+      network: "network-name",
+    };
+    expect(combineAcls(getNetworkAcls(network), getDeviceAcls(device))).toEqual(
+      ["default", "test-acl", "device-acl"],
+    );
   });
 });
 

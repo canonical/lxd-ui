@@ -4,10 +4,10 @@ import type { TooltipRow } from "components/RichTooltipRow";
 import { RichTooltipTable } from "components/RichTooltipTable";
 import ResourceLabel from "components/ResourceLabel";
 import { useNetwork, useNetworkState } from "context/useNetworks";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import TruncatedList from "components/TruncatedList";
 import ResourceLink from "components/ResourceLink";
-import { typesWithAcls } from "util/networks";
+import { getNetworkAcls, typesWithAcls } from "util/networks";
 import { humanFileSize } from "util/helpers";
 import { NetworkParentTooltipRow } from "./NetworkParentTooltipRow";
 import { ROOT_PATH } from "util/rootPath";
@@ -47,7 +47,7 @@ const NetworkRichTooltip: FC<Props> = ({
   }
 
   const networkDescription = network?.description || "-";
-  const networkAcls = network?.config["security.acls"]?.split(",");
+  const networkAcls = getNetworkAcls(network);
   const ipv4 = network?.config["ipv4.address"] || "-";
   const ipv6 = network?.config["ipv6.address"] || "-";
   const vlanid = network?.config.vlan || "-";
@@ -104,7 +104,7 @@ const NetworkRichTooltip: FC<Props> = ({
       value: (
         <TruncatedList
           items={
-            networkAcls
+            networkAcls.length > 0
               ? networkAcls.map((acl) => (
                   <ResourceLink
                     key={acl}
