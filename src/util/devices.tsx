@@ -228,7 +228,12 @@ export const getAttachedNetworkNames = (
 
 export const getDeviceAcls = (device?: LxdNicDevice | null) => {
   if (device) {
-    return device["security.acls"]?.split(",").filter((t) => t) || [];
+    return (
+      device["security.acls"]
+        ?.split(",")
+        .map((t) => t.trim())
+        .filter((t) => t) || []
+    );
   }
   return [];
 };

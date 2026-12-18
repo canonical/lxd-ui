@@ -119,11 +119,9 @@ describe("getDeviceAcls", () => {
       type: "nic",
       network: "network-name",
     };
-    // Note: The current implementation does not trim whitespace.
     expect(getDeviceAcls(device)).toEqual([
       "default",
       "test-acl",
-      "   ",
       "production-acl",
     ]);
   });
@@ -135,6 +133,28 @@ describe("getDeviceAcls", () => {
       network: "network-name",
     };
     expect(getDeviceAcls(device)).toEqual(["acl1", "acl2", "acl3"]);
+  });
+
+  it("should trim leading and trailing whitespace around acl names", () => {
+    const device: LxdNicDevice = {
+      "security.acls": " default , test-acl ,production-acl ",
+      type: "nic",
+      network: "network-name",
+    };
+    expect(getDeviceAcls(device)).toEqual([
+      "default",
+      "test-acl",
+      "production-acl",
+    ]);
+  });
+
+  it("should return an empty array for whitespace-only entries", () => {
+    const device: LxdNicDevice = {
+      "security.acls": "   , \t ,  ",
+      type: "nic",
+      network: "network-name",
+    };
+    expect(getDeviceAcls(device)).toEqual([]);
   });
 });
 
