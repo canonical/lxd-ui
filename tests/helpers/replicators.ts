@@ -137,6 +137,7 @@ export const runReplicatorFromDetailPage = async (
   mode: "Run" | "Restore" = "Run",
   project: string,
   clusterLink: string,
+  expectedStatus: "Completed" | "Failed" = "Completed",
 ) => {
   await page.getByRole("button", { name: mode }).click();
   const runDialog = page.getByRole("dialog", { name: `${mode} replicator` });
@@ -157,7 +158,7 @@ export const runReplicatorFromDetailPage = async (
     .filter({ has: page.getByRole("heading", { name: "Sync" }) });
   const statusRow = syncSection.locator("tr").filter({ hasText: "Status" });
   await expect(statusRow).toContainText("Running");
-  await expect(statusRow).toContainText("Completed", { timeout: 180000 });
+  await expect(statusRow).toContainText(expectedStatus, { timeout: 180000 });
 };
 
 export const testLeaderPreflightChecks = async (
@@ -343,4 +344,13 @@ export const visitReplicators = async (page: Page) => {
   await expect(
     page.getByRole("heading", { name: "Replicators" }),
   ).toBeVisible();
+};
+
+export const setRemoteProjectInstanceLimit = (
+  project: string,
+  limit: string,
+) => {
+  runCommand(
+    `lxc exec ${getRemoteClusterVm()} -- lxc project set ${project} limits.instances=${limit}`,
+  );
 };

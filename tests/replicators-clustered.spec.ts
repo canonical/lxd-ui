@@ -10,6 +10,7 @@ import {
   editReplicatorSidePanel,
   randomReplicatorName,
   runReplicatorFromDetailPage,
+  setRemoteProjectInstanceLimit,
   setupProjectsForReplicator,
 } from "./helpers/replicators";
 import { runCommand } from "./helpers/shell";
@@ -36,6 +37,10 @@ test("Replicator", async ({ page }, testInfo) => {
   await expect(
     page.getByRole("gridcell", { name: "Not configured" }),
   ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Runs" })).toBeVisible();
+  await expect(
+    page.getByText("No run history found for this replicator."),
+  ).toBeVisible();
 
   // Edit replicator from detail page before running it.
   const updatedDescription = "Replication schedule updated by Replicator test";
@@ -60,12 +65,73 @@ test("Replicator", async ({ page }, testInfo) => {
     clusterLink,
   );
 
+  const latestRun = page.getByRole("region", {
+    name: "Latest successful run",
+  });
+  await expect(latestRun).toBeVisible();
+  await expect(latestRun.getByRole("term")).toHaveText([
+    "Completed",
+    "Recovery point",
+  ]);
+  await expect(latestRun.getByRole("definition")).toHaveText([
+    /\d{4}/,
+    /\d{4}/,
+  ]);
+  await expect(latestRun.getByText("Completed", { exact: true })).toHaveCount(
+    2,
+  );
+  await expect(latestRun.getByText(/^Started .*\d{4}/)).toBeVisible();
+
   // Verify instance was copied to the standby remote cluster.
   const remoteVm = getRemoteClusterVm();
   const replicatedInstance = runCommand(
     `lxc exec ${remoteVm} -- sh -c 'lxc list --project=${project} --format csv -c n | grep -x ${instance}'`,
   );
   expect(replicatedInstance.trim()).toBe(instance);
+
+  // A full target project makes the copy step fail.
+  setRemoteProjectInstanceLimit(project, "1");
+  try {
+    await runReplicatorFromDetailPage(
+      page,
+      replicator,
+      "Run",
+      project,
+      clusterLink,
+      "Failed",
+    );
+  } finally {
+    setRemoteProjectInstanceLimit(project, "");
+  }
+  const failedRun = page.getByRole("region", {
+    name: "Latest run",
+    exact: true,
+  });
+  await expect(failedRun.getByText(/^Started .*\d{4}/)).toBeVisible();
+  const instanceRow = failedRun.getByRole("row").filter({ hasText: instance });
+  await expect(instanceRow.getByRole("cell")).toHaveText([
+    "Failed",
+    "Success",
+    /^Failed/,
+  ]);
+  await instanceRow
+    .getByRole("button", { name: `See error for ${instance}: Copy` })
+    .click();
+  const errorModal = page.getByRole("dialog", {
+    name: `Copy failed: ${instance}`,
+  });
+  await expect(errorModal).toBeVisible();
+  await errorModal.getByRole("button", { name: "Close active modal" }).click();
+  await expect(errorModal).toHaveCount(0);
+  await failedRun.getByRole("button", { name: "Instance status: All" }).click();
+  const successOption = page
+    .getByRole("dialog", { name: "Filter instances by status" })
+    .getByLabel("Success", { exact: true });
+  await successOption.click({ force: true });
+  await expect(instanceRow).toHaveCount(0);
+  await successOption.click({ force: true });
+  await expect(instanceRow).toHaveCount(1);
+  await expect(latestRun).toBeVisible();
 
   await deleteReplicatorFromDetailPage(page, replicator);
 
