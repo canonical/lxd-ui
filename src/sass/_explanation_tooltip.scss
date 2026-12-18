@@ -1,12 +1,10 @@
-.explanation-tooltip-wrapper {
-  align-items: center;
-  display: flex;
-  gap: $spv--small;
-}
-
 .explanation-tooltip-icon {
   height: 1rem !important;
   width: 1rem !important;
+
+  &--with-label {
+    margin-left: $sph--small;
+  }
 
   :is(
       h1,
@@ -25,10 +23,6 @@
     & {
     vertical-align: baseline !important;
   }
-}
-
-.explanation-tooltip-wrapper--inline {
-  display: inline-flex;
 }
 
 .explanation-tooltip {
@@ -56,8 +50,4 @@
   .network-create-action-btn {
     margin-left: $sph--large;
   }
-}
-
-.inline-explanation-wrap {
-  white-space: nowrap;
 }

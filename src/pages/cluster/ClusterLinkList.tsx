@@ -96,6 +96,7 @@ const ClusterLinkList: FC = () => {
           content: <ClusterLinkStatus link={clusterLink} />,
           role: "cell",
           "aria-label": "Status",
+          className: "u-nowrap",
         },
         {
           content: capitalizeFirstLetter(clusterLink.type.toLowerCase()),

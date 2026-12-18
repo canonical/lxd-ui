@@ -14,7 +14,6 @@ export const ImageRegistryProtocolSelector: FC<Props> = ({ formik }) => {
         docPath="/reference/image_registries/#registry-protocols"
         explanation="Select the protocol for the remote image server."
         docLabel="Learn more about image registry protocols."
-        className="explanation-tooltip-wrapper--inline"
       >
         <label htmlFor="protocol">Protocol</label>
       </ExplanationTooltip>

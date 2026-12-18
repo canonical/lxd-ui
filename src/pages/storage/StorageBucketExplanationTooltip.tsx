@@ -6,7 +6,6 @@ const StorageBucketExplanationTooltip: FC<{
 }> = ({ children }) => {
   return (
     <ExplanationTooltip
-      className="explanation-tooltip-wrapper--inline"
       explanation="Storage buckets provide storage for unstructured data."
       docPath="/explanation/storage/#storage-buckets"
       docLabel="Learn more about storage buckets"

@@ -11,10 +11,6 @@
     }
   }
 
-  .status-cell {
-    white-space: nowrap;
-  }
-
   .actions {
     width: calc(3 * (16px + 2rem) + 2px);
   }
@@ -41,15 +37,6 @@
     // line up "+N" with the schedule above it
     .overflow-list__toggle {
       padding-left: 0;
-    }
-
-    // Keep the help icon next to the last word when a label wraps.
-    .explanation-tooltip-wrapper {
-      display: inline;
-
-      .explanation-tooltip-icon {
-        margin-left: $sph--small;
-      }
     }
   }
 

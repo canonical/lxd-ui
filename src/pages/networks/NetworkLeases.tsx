@@ -148,7 +148,7 @@ const NetworkLeases: FC<Props> = ({ network, project }) => {
           Leases represent IP addresses allocated to instances by a
           network&apos;s DHCP server.{" "}
           <DocLink
-            className="inline-explanation-wrap"
+            className="u-nowrap"
             docPath={
               "/howto/network_ipam/#view-dhcp-leases-for-fully-controlled-networks"
             }

@@ -3,6 +3,7 @@ import { AppMain, Panel } from "@canonical/react-components";
 
 interface Props {
   title: string | ReactNode;
+  titleLabel?: string;
   controls?: ReactNode;
   children: ReactNode;
   mainClassName?: string;
@@ -11,6 +12,7 @@ interface Props {
 
 const BaseLayout: FC<Props> = ({
   title,
+  titleLabel,
   controls,
   children,
   mainClassName,
@@ -19,8 +21,18 @@ const BaseLayout: FC<Props> = ({
   return (
     <AppMain className={mainClassName} id="main-content">
       <Panel
-        title={title}
-        controls={controls}
+        {...(titleLabel === undefined
+          ? { title, controls }
+          : {
+              header: (
+                <div className="p-panel__header">
+                  <h4 className="p-panel__title" aria-label={titleLabel}>
+                    {title}
+                  </h4>
+                  <div className="p-panel__controls">{controls}</div>
+                </div>
+              ),
+            })}
         wrapContent
         contentClassName={contentClassName}
       >

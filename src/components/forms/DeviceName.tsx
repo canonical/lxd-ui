@@ -10,7 +10,7 @@ interface Props {
 
 const DeviceName: FC<Props> = ({ name, hasChanges, isDetached = false }) => {
   return (
-    <div className="device-header device-name u-gap--small u-flex">
+    <div className="device-header device-name u-gap--small u-flex u-nowrap">
       <b
         className={classnames("device-header-name", {
           "u-text--muted u-text--line-through": isDetached,

@@ -6,7 +6,6 @@ const ImageRegistryExplanationTooltip: FC<{
 }> = ({ children }) => {
   return (
     <ExplanationTooltip
-      className="explanation-tooltip-wrapper--inline"
       explanation="Image registries connect to other LXD clusters to use custom images."
       docPath="/howto/image_registries/"
       docLabel="Learn more about image registries"
