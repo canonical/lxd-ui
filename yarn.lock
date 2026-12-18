@@ -356,22 +356,22 @@
   resolved "https://registry.yarnpkg.com/@canonical/design-tokens/-/design-tokens-0.51.0.tgz#01181348b63f4060e2bdf00e49851071265ec6b2"
   integrity sha512-bU7nmeaDea8twX524vMIdvEUWX3qeUMiXbv5c9zVHysuGejFW0rYKIM54UvSSk2eNhEuTCcHDtkV08cUHftiNg==
 
-"@canonical/ds-assets@0.51.0", "@canonical/ds-assets@^0.51.0":
-  version "0.51.0"
-  resolved "https://registry.yarnpkg.com/@canonical/ds-assets/-/ds-assets-0.51.0.tgz#7fb2af7a24fb1ced5dd209aec0bf51238ea083c9"
-  integrity sha512-/Lv9Df2N1XBavWMqsICfp04PIRDyiCODPBRmYYT1lgop1hvNwtVjN9iCEj5wcNv0SOuR1b3guN9HrS0XWCmU5Q==
+"@canonical/ds-assets@0.52.0", "@canonical/ds-assets@^0.52.0":
+  version "0.52.0"
+  resolved "https://registry.yarnpkg.com/@canonical/ds-assets/-/ds-assets-0.52.0.tgz#a2a687cc76ba2993876d59018840b7cac49a994f"
+  integrity sha512-83UOaTRiDD8o9BGlgsnd4sgnQoK5p9XL8JYNp2YHPGE+iclkvpe6VFCXKi2fx1PpSLmaM2yJvBprukFeQ5qf8w==
 
-"@canonical/ds-types@^0.51.0":
-  version "0.51.0"
-  resolved "https://registry.yarnpkg.com/@canonical/ds-types/-/ds-types-0.51.0.tgz#62df5eeed6f47ea3d45ad9e6a8909bc7041cd528"
-  integrity sha512-fxZ6QZejCgQmzPigMAHxWXaNGJQzDjPFpV+fBKELHDo/k86CXld10autp29yqJUPAJWQNwiLNI4bSh1UAAVAxQ==
+"@canonical/ds-types@^0.52.0":
+  version "0.52.0"
+  resolved "https://registry.yarnpkg.com/@canonical/ds-types/-/ds-types-0.52.0.tgz#bdedf373deb890602d51f0f36725bd206010bdb7"
+  integrity sha512-vwE1uLPtQUwOfnvLuiJmVW4aJI4BUkz1o21OGBbThFGNmDda8wEY8TgK5bUpJ0toZ82qKekALK8hqIBYJ0H8OA==
 
-"@canonical/ds-utils@^0.51.0":
-  version "0.51.0"
-  resolved "https://registry.yarnpkg.com/@canonical/ds-utils/-/ds-utils-0.51.0.tgz#50ebad59571311af71561911fb223f297543f575"
-  integrity sha512-TfMLSJiWSzluL4oP0yMOhIa5m6gwdEUjnbM2W9SuqWVqPByKrKrgJ58vMyNsw3kkp89Dg2loUHIpBz+jNd0Lnw==
+"@canonical/ds-utils@^0.52.0":
+  version "0.52.0"
+  resolved "https://registry.yarnpkg.com/@canonical/ds-utils/-/ds-utils-0.52.0.tgz#3aa0810d73b7a665fba148943174431237d6005a"
+  integrity sha512-kPqRRPBfovEkq2SIMmJNtxMqiW08xYFZ8WR/vJ8FLGmnhANOeFR+DQkJAWqhpatwbJjyMlvYdTcv+G6QV7smhA==
   dependencies:
-    "@canonical/ds-types" "^0.51.0"
+    "@canonical/ds-types" "^0.52.0"
 
 "@canonical/react-components@4.20.0":
   version "4.20.0"
@@ -389,63 +389,63 @@
     prop-types "15.8.1"
     react-table "7.8.0"
 
-"@canonical/react-ds-global-form@0.51.0":
-  version "0.51.0"
-  resolved "https://registry.yarnpkg.com/@canonical/react-ds-global-form/-/react-ds-global-form-0.51.0.tgz#04f1a778a13359d044f66b7dbd4f01c9024538e1"
-  integrity sha512-dily9dVwbPCbJ6yc2iVbynNqKgFgiXHjpyf48S4u1VwQhty9ZVGdgHRYJfhrZfacZyq6FcaiQ5b2PBQ6GMUjgA==
+"@canonical/react-ds-global-form@0.52.0":
+  version "0.52.0"
+  resolved "https://registry.yarnpkg.com/@canonical/react-ds-global-form/-/react-ds-global-form-0.52.0.tgz#315f14c30ad6aa4fff3b495bb74629117e589e02"
+  integrity sha512-jDTBRVjP55AU8fqgG1aNUpVtqAtRD2If6SX7Cdha+NWr3fEqrGoTo7DkuTQyuaywdeRZTWTGA2taAeOJXb/y8Q==
   dependencies:
-    "@canonical/ds-utils" "^0.51.0"
-    "@canonical/react-ds-global" "^0.51.0"
-    "@canonical/styles" "^0.51.0"
+    "@canonical/ds-utils" "^0.52.0"
+    "@canonical/react-ds-global" "^0.52.0"
+    "@canonical/styles" "^0.52.0"
     "@canonical/utils" "^0.51.0"
     downshift "^9.3.2"
     react "^19.2.4"
     react-dom "^19.2.4"
     react-hook-form "^7.71.2"
 
-"@canonical/react-ds-global@0.51.0", "@canonical/react-ds-global@^0.51.0":
-  version "0.51.0"
-  resolved "https://registry.yarnpkg.com/@canonical/react-ds-global/-/react-ds-global-0.51.0.tgz#cb4505b40650e79f3f9b4e634b75632d9d724b42"
-  integrity sha512-+pjH6UofVplye7sBkODG5ebIA64+UFoUiA/2ZsH5vic9y12yZQVKaPizAEYmcbpvv8UU7nnKYdYyaglWnxLPUw==
+"@canonical/react-ds-global@0.52.0", "@canonical/react-ds-global@^0.52.0":
+  version "0.52.0"
+  resolved "https://registry.yarnpkg.com/@canonical/react-ds-global/-/react-ds-global-0.52.0.tgz#55ab6e9d43ec5d8f28246a67a1dda0a318ec7057"
+  integrity sha512-H8oJ/UZHU3MvNLthov4rjJK5TGuSXmSxmoCPeMOAUYhMVH0jKJDi8nKYYsvpQuYXMEzgQ1/CErU098eUS35pMA==
   dependencies:
-    "@canonical/ds-assets" "^0.51.0"
-    "@canonical/ds-types" "^0.51.0"
-    "@canonical/ds-utils" "^0.51.0"
-    "@canonical/react-hooks" "^0.51.0"
-    "@canonical/styles" "^0.51.0"
+    "@canonical/ds-assets" "^0.52.0"
+    "@canonical/ds-types" "^0.52.0"
+    "@canonical/ds-utils" "^0.52.0"
+    "@canonical/react-hooks" "^0.52.0"
+    "@canonical/styles" "^0.52.0"
     react "^19.2.4"
     react-dom "^19.2.4"
 
-"@canonical/react-hooks@^0.51.0":
-  version "0.51.0"
-  resolved "https://registry.yarnpkg.com/@canonical/react-hooks/-/react-hooks-0.51.0.tgz#b681eabcb37ed07c0ce66b63e4cf0d30acf98183"
-  integrity sha512-Jr0qaPnF02zeF9Frr4NiuPoK8HKoo1xCxGgc+Bmddh29GrTHiStRvWcTJvggWkBftZafVYn2o2NYdo54gMOS/g==
+"@canonical/react-hooks@^0.52.0":
+  version "0.52.0"
+  resolved "https://registry.yarnpkg.com/@canonical/react-hooks/-/react-hooks-0.52.0.tgz#ba044b13ecd9431debee43bac13bd33c9199661b"
+  integrity sha512-WKTJnUBIaVllnKCWIV0LPOsIVy2bXW/c6lXbUptZwwtB6c8YLkzwWOrSjHlxS+Ac+d23a7Fz/tqFp9hAuXhzpg==
   dependencies:
-    "@canonical/ds-types" "^0.51.0"
-    "@canonical/ds-utils" "^0.51.0"
+    "@canonical/ds-types" "^0.52.0"
+    "@canonical/ds-utils" "^0.52.0"
     react "^19.2.4"
     react-dom "^19.2.4"
 
-"@canonical/styles-typography@^0.51.0":
-  version "0.51.0"
-  resolved "https://registry.yarnpkg.com/@canonical/styles-typography/-/styles-typography-0.51.0.tgz#5f489d5a8c4758fbad0a3da429fb3040fc393271"
-  integrity sha512-NmLlnYleJBDiee9fQnRNw4rh2/ZmSLFS4tPpNP9KSGifYjyEY7XHTES3wAwUL8lXcP+nwCm4GcK5qxgQoZr9KA==
+"@canonical/styles-typography@^0.52.0":
+  version "0.52.0"
+  resolved "https://registry.yarnpkg.com/@canonical/styles-typography/-/styles-typography-0.52.0.tgz#5d4cf53b3a9582966f5a50cba16b22d582c22205"
+  integrity sha512-Qn9HKQEG/4IA1eXbuqkJgPIrSHkNZKnJVGPLREXfLfW000bDsDkSfa0nCOJE0iXlCv+G+clcKk7+1PId+Qwdyw==
   dependencies:
     "@canonical/design-tokens" "^0.51.0"
     opentype.js "^1.3.4"
 
-"@canonical/styles@0.51.0", "@canonical/styles@^0.51.0":
-  version "0.51.0"
-  resolved "https://registry.yarnpkg.com/@canonical/styles/-/styles-0.51.0.tgz#e283102f7bc47af2fd1749c72a8d38cca795cc92"
-  integrity sha512-H52HOjDKNwOV58XbNIMG3dIQ71TykOdyW6t19/pBthnZRTZctwhXtHSROUUzn13KqWRHxTVk4DcH5rMeCw6kLw==
+"@canonical/styles@0.52.0", "@canonical/styles@^0.52.0":
+  version "0.52.0"
+  resolved "https://registry.yarnpkg.com/@canonical/styles/-/styles-0.52.0.tgz#5289364205eabac866d36f4123b5131398c53c51"
+  integrity sha512-oMyWGFFmTD7RbBK5Ol1ygPD/+IN9m4NAexqczkLseT98LXIj1DRjqp2AeAfl/QX4KJ0NP3KWJUDt6yRuI/4P5g==
   dependencies:
     "@canonical/design-tokens" "^0.51.0"
-    "@canonical/styles-typography" "^0.51.0"
+    "@canonical/styles-typography" "^0.52.0"
 
-"@canonical/typescript-config-react@0.51.0":
-  version "0.51.0"
-  resolved "https://registry.yarnpkg.com/@canonical/typescript-config-react/-/typescript-config-react-0.51.0.tgz#d8f04807ff1b821634cba2492e6415c623c66e38"
-  integrity sha512-H578wfpTqpLSUAqmpJRbxsuyHem+QpAcvC5rH1L8hUo2ed+cckHFniBr9eG8IvRVazDXk2EGGKRRLATHmjV89A==
+"@canonical/typescript-config-react@0.52.0":
+  version "0.52.0"
+  resolved "https://registry.yarnpkg.com/@canonical/typescript-config-react/-/typescript-config-react-0.52.0.tgz#d38c0c2dfcb930bf52dee5675916ba2970b094cf"
+  integrity sha512-N5kjSLew3DZ+VcMrcD7rmMTcspKaLNTV/d4sIT6Sy6dMk2dmm5J75+vRaM7n7+BUN2tDspR874JsVGmRQR6t2A==
   dependencies:
     "@canonical/typescript-config" "^0.51.0"
 
