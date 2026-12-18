@@ -4,7 +4,7 @@ import type { TooltipRow } from "components/RichTooltipRow";
 import { RichTooltipTable } from "components/RichTooltipTable";
 import ResourceLabel from "components/ResourceLabel";
 import { useNetwork, useNetworkState } from "context/useNetworks";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import TruncatedList from "components/TruncatedList";
 import ResourceLink from "components/ResourceLink";
 import { getNetworkAcls, typesWithAcls } from "util/networks";

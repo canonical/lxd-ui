@@ -1,7 +1,6 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { MemoryRouter } from "react-router";
-import { MemoryRouter as MemoryRouterDom } from "react-router-dom";
+import { MemoryRouter } from "react-router-dom";
 import { useNetwork, useNetworkState } from "context/useNetworks";
 import type { LxdNetwork } from "types/network";
 import NetworkRichTooltip from "./NetworkRichTooltip";
@@ -55,13 +54,11 @@ describe("NetworkRichTooltip", () => {
     act(() => {
       root.render(
         <MemoryRouter>
-          <MemoryRouterDom>
-            <NetworkRichTooltip
-              networkName="ovn-net"
-              projectName="default"
-              networkUrl="/ui/project/default/network/ovn-net"
-            />
-          </MemoryRouterDom>
+          <NetworkRichTooltip
+            networkName="ovn-net"
+            projectName="default"
+            networkUrl="/ui/project/default/network/ovn-net"
+          />
         </MemoryRouter>,
       );
     });
