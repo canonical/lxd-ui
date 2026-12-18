@@ -266,7 +266,7 @@ export const getPoolStatus = (
       return false;
     }
     return getOperationEntityUrls(op).some((url) => {
-      return url === `/1.0/storage-pools/${pool?.name}`;
+      return decodeURIComponent(url) === `/1.0/storage-pools/${pool?.name}`;
     });
   });
 
