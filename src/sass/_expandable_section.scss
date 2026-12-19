@@ -1,0 +1,34 @@
+.expandable-section {
+  .expandable-section-title {
+    margin-bottom: 0;
+    max-width: none;
+    padding: 0;
+  }
+
+  // A plain row: the title stays as it looks without the arrow.
+  .expandable-section-toggle {
+    align-items: baseline;
+    display: flex;
+    font: inherit;
+    gap: $sph--small;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    width: 100%;
+
+    // Like the child operations toggle: no grey background while open.
+    &[aria-expanded="true"] {
+      background-color: unset;
+    }
+  }
+
+  .expandable-section-chevron {
+    align-self: center;
+    flex-shrink: 0;
+  }
+
+  // Lines up with the title after the arrow.
+  .expandable-section-indented {
+    padding-left: 1.5rem;
+  }
+}

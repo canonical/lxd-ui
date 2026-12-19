@@ -21,6 +21,10 @@
 }
 
 .replicator-detail {
+  .replicator-run-list {
+    margin-top: $spv--small;
+  }
+
   .replicator-sync {
     th {
       width: 33%;
@@ -57,6 +61,114 @@
   h5 {
     text-transform: uppercase;
   }
+
+  .replicator-runs {
+    margin-bottom: $spv--x-large;
+  }
+
+  .replicator-run {
+    border-top: $border-default;
+    padding: $spv--small 0 $spv--large;
+  }
+
+  .replicator-run-heading {
+    margin-bottom: 0;
+    max-width: none;
+    padding: 0;
+    text-transform: none;
+  }
+
+  .replicator-run-header {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    font-weight: normal;
+    gap: $spv--x-small $sph--large;
+  }
+
+  .replicator-run-title {
+    font-weight: $font-weight-bold;
+  }
+
+  .replicator-run-started {
+    margin-left: auto;
+  }
+
+  .replicator-table-run {
+    border-top: $border-default;
+    padding-top: $spv--large;
+  }
+
+  // Started sits at the far right of the header row.
+  .replicator-run-accordion .replicator-run-header {
+    flex: 1;
+  }
+
+  // A run without the arrow lines up with the runs that have one.
+  .replicator-runs:has(.expandable-section-toggle)
+    .replicator-run:not(:has(.expandable-section-toggle)) {
+    padding-left: 1.5rem;
+  }
+
+  .replicator-run-error {
+    margin-top: $spv--large;
+
+    // Undo the uppercase h5 rule above for the notification title.
+    .p-notification__title {
+      text-transform: none;
+    }
+  }
+
+  .replicator-run-table-loading {
+    display: block;
+    margin-top: $spv--large;
+  }
+
+  .replicator-run-table-note {
+    margin-top: $spv--large;
+  }
+
+  .replicator-run-table-filter {
+    align-items: baseline;
+    display: flex;
+    gap: $sph--small;
+    margin-top: $spv--small;
+  }
+
+  .replicator-run-table-heading-detail {
+    font-weight: normal;
+  }
+
+  // Wide enough for the step columns, so narrow screens scroll it sideways.
+  .replicator-run-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .replicator-run-table {
+    min-width: 36rem;
+
+    // Headings as in the design, like the details table.
+    .replicator-run-table-heading {
+      font-size: 1rem;
+      line-height: 1.5rem;
+      text-transform: none;
+      white-space: normal;
+    }
+
+    .replicator-run-table-status-heading {
+      width: 7rem;
+    }
+  }
+
+  .replicator-run-error-link {
+    margin-left: $sph--small;
+    padding-top: 0;
+  }
+}
+
+// The menu opens in a portal, outside the page.
+.replicator-run-status-filter-menu {
+  padding: $spv--small $sph--large;
 }
 
 .run-replicator-modal {
