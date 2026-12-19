@@ -144,7 +144,8 @@ export const useOperations = () => {
   return useContext(OperationsContext);
 };
 
-export const useOperationsWithChildren = () => {
+// Events don't refresh this list, so a page that follows a running operation polls it.
+export const useOperationsWithChildren = (refetchInterval?: number) => {
   const { isAuthenticated } = useAuth();
 
   const {
@@ -152,10 +153,12 @@ export const useOperationsWithChildren = () => {
     error,
     isLoading,
     isFetching,
+    dataUpdatedAt,
   } = useQuery({
     queryKey: [queryKeys.operations, "with-children"],
     queryFn: async () => fetchOperations(null, "2"),
     enabled: isAuthenticated,
+    refetchInterval,
   });
 
   const failure = operationList?.failure ?? [];
@@ -168,5 +171,6 @@ export const useOperationsWithChildren = () => {
     error,
     isLoading,
     isFetching,
+    dataUpdatedAt,
   };
 };
