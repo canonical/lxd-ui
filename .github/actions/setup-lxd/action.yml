@@ -2,6 +2,10 @@ name: "Setup E2E Environment"
 description: "Sets up LXD, Workshop, backend, LXD-UI, Node.js, and Playwright for e2e/a11y tests"
 
 inputs:
+  static_ui:
+    description: Serve prebuilt UI files from build/ for release testing
+    required: false
+    default: 'false'
   lxd_channel:
     description: "LXD snap channel to install in the VM"
     required: false
@@ -119,14 +123,19 @@ runs:
         ENVIRONMENT: devel
         PORT: 8407
         VITE_PORT: 3000
+        UI_ACTION: ${{ inputs.static_ui == 'true' && 'serve-static' || 'serve' }}
       run: |
+        if [[ "$UI_ACTION" == "serve-static" ]]; then
+          # Use the same port as the static server, overriding the dev default.
+          printf '\nVITE_PORT=3000\n' >> .env.local
+        fi
         echo "Backend configuration:"
         if [ -f .env.local ]; then
           cat .env.local
         else
           echo "Using default backend configuration"
         fi
-        workshop run dev serve &
+        workshop run dev "$UI_ACTION" &
         sleep 10
         curl --head --fail --retry-delay 2 --retry 100 --retry-connrefused --insecure https://localhost:8407
 

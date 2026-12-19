@@ -21,3 +21,8 @@ actions:
   serve: source /home/workshop/.nvm/nvm.sh && yarn install && yarn start
   build: source /home/workshop/.nvm/nvm.sh && yarn install && yarn build
   test-js: source /home/workshop/.nvm/nvm.sh && yarn test-js
+  serve-static: >
+    source /home/workshop/.nvm/nvm.sh &&
+    yarn concurrently --kill-others --raw
+    './node_modules/.bin/serve --single --no-clipboard --listen 3000 build'
+    'yarn serve'
