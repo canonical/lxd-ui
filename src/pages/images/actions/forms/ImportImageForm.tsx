@@ -111,9 +111,10 @@ const ImportImageForm: FC<Props> = ({ close, projectName }) => {
             eventQueue.set(
               operation.metadata.id,
               (result) => {
-                if (values.alias) {
+                const alias = values.alias.trim();
+                if (alias) {
                   const fingerprint = getFingerprint(result);
-                  createImageAlias(fingerprint, values.alias, projectName)
+                  createImageAlias(fingerprint, alias, projectName)
                     .then(clearCache)
                     .catch((e) => {
                       toastNotify.failure(
