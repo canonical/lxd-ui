@@ -56,10 +56,10 @@ jobs:
           curl --head --fail --retry-delay 2 --retry 100 --retry-connrefused --insecure https://localhost:8407
 
       - name: Setup Ceph
-        uses: canonical/lxd/.github/actions/setup-microceph@84b1448c7684646fcb1b4d91dad4f4c54689fff7
+        uses: canonical/lxd/.github/actions/setup-microceph@aab179711dbc4ab6c3ad58e5522067d603b4e21a
 
       - name: Setup OVN
-        uses: canonical/lxd/.github/actions/setup-microovn@84b1448c7684646fcb1b4d91dad4f4c54689fff7
+        uses: canonical/lxd/.github/actions/setup-microovn@aab179711dbc4ab6c3ad58e5522067d603b4e21a
 
       - name: Install LXD
         uses: canonical/setup-lxd@8c6a87bfb56aa48f3fb9b830baa18562d8bfd4ee # v1
