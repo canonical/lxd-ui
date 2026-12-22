@@ -200,9 +200,11 @@ export const getImageAlias = (image: LxdImage) => {
 // API format for aliases on image posts
 // @see https://github.com/canonical/lxd/blob/main/shared/api/image.go#L60-L64
 export const imageAliasPost = (aliases: string) => {
-  return aliases.split(",").map((alias) => ({
-    name: alias,
-  }));
+  const names = aliases
+    .split(",")
+    .map((alias) => alias.trim())
+    .filter(Boolean);
+  return [...new Set(names)].map((name) => ({ name }));
 };
 
 export const getImageTypeDisplayName = (image: LxdImage): string => {
