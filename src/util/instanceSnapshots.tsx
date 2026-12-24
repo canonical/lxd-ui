@@ -16,7 +16,12 @@ import { isSnapshot, splitVolumeSnapshotName } from "./storageVolume";
 
 /*** Instance snapshot utils ***/
 export const isInstanceStateful = (instance: LxdInstance): boolean => {
-  return Boolean(instance.config["migration.stateful"]);
+  if (instance.type === "container") {
+    return false;
+  }
+  const config = instance.expanded_config ?? instance.config;
+  const value = config["migration.stateful"]?.toLowerCase() ?? "";
+  return ["true", "1", "yes", "on"].includes(value);
 };
 
 export const CUSTOM_DISK_DEVICES_MESSAGE_SUFFIX =
