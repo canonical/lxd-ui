@@ -6,8 +6,10 @@ import {
   getOverviewUrl,
   getProjectSwitchTarget,
   getSubpageFromUrl,
+  isProjectEmpty,
   sortProjectsWithFavorites,
 } from "./projects";
+import type { LxdProject } from "types/project";
 import { ROOT_PATH } from "util/rootPath";
 
 describe("getOverviewUrl", () => {
@@ -275,5 +277,53 @@ describe("sortProjectsWithFavorites", () => {
     expect(sorted[0]).toBe(alpha);
     expect(sorted[1]).toBe(zulu);
     expect(favorites).toEqual(new Set(["alpha"]));
+  });
+});
+
+describe("isProjectEmpty", () => {
+  const craftProject = (name: string, usedBy?: string[] | null) =>
+    ({ name, used_by: usedBy }) as LxdProject;
+
+  it.each([
+    ["ab", "/1.0/profiles/default?project=ab"],
+    ["a&b", "/1.0/profiles/default?project=a%26b"],
+    ["a:b", "/1.0/profiles/default?project=a%3Ab"],
+    ["a+b", "/1.0/profiles/default?project=a%2Bb"],
+    ["a@b", "/1.0/profiles/default?project=a%40b"],
+    ["50%", "/1.0/profiles/default?project=50%25"],
+    ["a(b)!*", "/1.0/profiles/default?project=a%28b%29%21%2A"],
+    ["a#b?c=d", "/1.0/profiles/default?project=a%23b%3Fc%3Dd"],
+    ["a b", "/1.0/profiles/default?project=a+b"],
+    ["caf\u00e9", "/1.0/profiles/default?project=caf%C3%A9"],
+    ["default", "/1.0/profiles/default"],
+  ])("is empty for project %s used only by %s", (name, defaultProfile) => {
+    expect(isProjectEmpty(craftProject(name, [defaultProfile]))).toBe(true);
+  });
+
+  it.each([[undefined], [null], [[]]])(
+    "is empty when used_by is %s",
+    (usedBy) => {
+      expect(isProjectEmpty(craftProject("a&b", usedBy))).toBe(true);
+    },
+  );
+
+  it.each([
+    "/1.0/profiles/web?project=a%26b",
+    "/1.0/profiles/default-2?project=a%26b",
+    "/1.0/profiles/default%3Fx?project=a%26b",
+    "/1.0/instances/default?project=a%26b",
+    "/1.0/images/b5509ae406f4?project=a%26b",
+    "/1.0/networks/default?project=a%26b",
+    "/1.0/storage-pools/default/volumes/custom/default?project=a%26b",
+  ])("is not empty when used by %s", (resource) => {
+    const defaultProfile = "/1.0/profiles/default?project=a%26b";
+
+    expect(isProjectEmpty(craftProject("a&b", [resource]))).toBe(false);
+    expect(
+      isProjectEmpty(craftProject("a&b", [defaultProfile, resource])),
+    ).toBe(false);
+    expect(
+      isProjectEmpty(craftProject("a&b", [resource, defaultProfile])),
+    ).toBe(false);
   });
 });
