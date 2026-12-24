@@ -158,11 +158,14 @@ const CreateInstanceSnapshotForm: FC<Props> = ({
   const isStateful = isInstanceStateful(instance);
   const isRunning = instance.status === "Running";
   const getStatefulHelp = () => {
+    if (instance.type === "container") {
+      return "Stateful snapshots are not supported for containers.";
+    }
     if (!isStateful) {
       return (
         <>
-          <code>migration.stateful</code> config on this instance must be set to
-          true.
+          <code>migration.stateful</code> must be true on this instance or in a
+          profile.
         </>
       );
     }

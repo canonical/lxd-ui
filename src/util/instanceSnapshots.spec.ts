@@ -1,4 +1,5 @@
 import type { LxdInstance, LxdInstanceSnapshot } from "types/instance";
+import type { LxdConfigPair } from "types/config";
 import type { LxdDevices, LxdDiskDevice } from "types/device";
 import type { LxdStorageVolume } from "types/storage";
 import {
@@ -10,6 +11,7 @@ import {
   getInstanceSnapshotsByVolumeSnapshotUuid,
   getVolumeSnapshotsByUuid,
   hasUnreadableCustomVolumeSnapshotDevices,
+  isInstanceStateful,
 } from "./instanceSnapshots";
 
 const rootDisk: LxdDiskDevice = { type: "disk", path: "/", pool: "default" };
@@ -37,6 +39,73 @@ const getSnapshot = (attachedVolumes?: string): LxdInstanceSnapshot =>
         ? {}
         : { "volatile.attached_volumes": attachedVolumes },
   }) as unknown as LxdInstanceSnapshot;
+
+describe("isInstanceStateful", () => {
+  const getInstanceWithConfig = (
+    config: LxdConfigPair,
+    expandedConfig?: LxdConfigPair,
+    type: LxdInstance["type"] = "virtual-machine",
+  ): LxdInstance =>
+    ({ type, config, expanded_config: expandedConfig }) as LxdInstance;
+
+  it("uses the value inherited from a profile", () => {
+    const enabled = { "migration.stateful": "true" };
+    const disabled = { "migration.stateful": "false" };
+    expect(isInstanceStateful(getInstanceWithConfig({}, enabled))).toBe(true);
+    expect(isInstanceStateful(getInstanceWithConfig({}, disabled))).toBe(false);
+  });
+
+  it("uses the value set on the instance over the profile value", () => {
+    const enabled = { "migration.stateful": "true" };
+    const disabled = { "migration.stateful": "false" };
+    expect(isInstanceStateful(getInstanceWithConfig(enabled, enabled))).toBe(
+      true,
+    );
+    expect(isInstanceStateful(getInstanceWithConfig(disabled, disabled))).toBe(
+      false,
+    );
+  });
+
+  it.each(["true", "TRUE", "1", "yes", "Yes", "on", "On"])(
+    "accepts %s as true",
+    (value) => {
+      const config = { "migration.stateful": value };
+      expect(isInstanceStateful(getInstanceWithConfig(config, config))).toBe(
+        true,
+      );
+    },
+  );
+
+  it.each(["false", "False", "0", "no", "off", "", undefined])(
+    "treats %s as false",
+    (value) => {
+      const config = { "migration.stateful": value };
+      expect(isInstanceStateful(getInstanceWithConfig(config, config))).toBe(
+        false,
+      );
+    },
+  );
+
+  it("is false when the value is not set anywhere", () => {
+    expect(isInstanceStateful(getInstanceWithConfig({}, {}))).toBe(false);
+  });
+
+  it("falls back to the instance config without an expanded config", () => {
+    const config = { "migration.stateful": "true" };
+    expect(isInstanceStateful(getInstanceWithConfig(config))).toBe(true);
+    expect(isInstanceStateful(getInstanceWithConfig({}))).toBe(false);
+  });
+
+  it("is false for containers", () => {
+    const config = { "migration.stateful": "true" };
+    expect(
+      isInstanceStateful(getInstanceWithConfig({}, config, "container")),
+    ).toBe(false);
+    expect(
+      isInstanceStateful(getInstanceWithConfig(config, config, "container")),
+    ).toBe(false);
+  });
+});
 
 describe("getCustomVolumeDevices", () => {
   it("returns attached custom volume devices sorted, without root disk or host paths", () => {
