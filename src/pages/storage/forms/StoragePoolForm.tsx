@@ -107,6 +107,7 @@ export const toStoragePool = (
         [getPoolKey("cephfs_fscache")]: values.cephfs_fscache,
         [getPoolKey("cephfs_osd_pg_num")]: values.cephfs_osd_pg_num?.toString(),
         [getPoolKey("cephfs_path")]: values.cephfs_path,
+        [getPoolKey("cephfs_user_name")]: values.cephfs_user_name,
       };
     }
     if (isCephObjectDriver) {
