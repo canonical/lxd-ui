@@ -1,6 +1,7 @@
 import type { LxdSettings, LXDSettingOnClusterMember } from "types/server";
 import type { ConfigField, LxdConfigPair } from "types/config";
 import type { ClusterSpecificValues } from "types/cluster";
+import { USER_KEY_PREFIX } from "util/userKeys";
 
 export type UserSetting = ConfigField & {
   value?: string;
@@ -58,7 +59,10 @@ export const getConfigFieldClusteredValue = (
   return settingPerClusterMember;
 };
 
-export const getUserSettings = (configPairs: LxdConfigPair): UserSetting[] => {
+export const getUserSettings = (
+  configPairs: LxdConfigPair,
+  serverConfigFields: ConfigField[],
+): UserSetting[] => {
   const settings: UserSetting[] = [
     {
       key: "user.ui_grafana_base_url",
@@ -100,6 +104,18 @@ export const getUserSettings = (configPairs: LxdConfigPair): UserSetting[] => {
       isSaved: true,
     },
   ];
+
+  // user keys documented by LXD, except for the user.* wildcard
+  serverConfigFields
+    .filter(
+      ({ key }) =>
+        key.startsWith(USER_KEY_PREFIX) &&
+        key !== `${USER_KEY_PREFIX}*` &&
+        !settings.some((s) => s.key === key),
+    )
+    .forEach((field) => {
+      settings.push({ ...field, category: "user", isSaved: true });
+    });
 
   Object.entries(configPairs ?? {})
     .filter(

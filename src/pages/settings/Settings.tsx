@@ -24,6 +24,7 @@ import {
   getConfigFieldClusteredValue,
   getUserSettings,
 } from "util/settings";
+import { USER_KEY_PREFIX } from "util/userKeys";
 import {
   getMovedSettingRow,
   getSettingRow,
@@ -44,11 +45,24 @@ const Settings: FC = () => {
 
   const { settings, isSettingsLoading, settingsError } = useSupportedFeatures();
 
+  const { data: configOptions, isLoading: isConfigOptionsLoading } =
+    useConfigOptions();
+
+  const serverConfigFields = toConfigFields(
+    configOptions?.configs?.server ?? {},
+  );
+
   useEffect(() => {
-    if (userSettings.length === 0 && !isSettingsLoading) {
-      setUserSettings(getUserSettings(settings?.config ?? {}));
+    if (
+      userSettings.length === 0 &&
+      !isSettingsLoading &&
+      !isConfigOptionsLoading
+    ) {
+      setUserSettings(
+        getUserSettings(settings?.config ?? {}, serverConfigFields),
+      );
     }
-  }, [settings, isSettingsLoading]);
+  }, [settings, isSettingsLoading, configOptions, isConfigOptionsLoading]);
 
   const saveUserSetting = (index: number) => {
     const key = `user.${userSettings[index].key}`;
@@ -101,8 +115,6 @@ const Settings: FC = () => {
 
   const { canEditServerConfiguration } = useServerEntitlements();
 
-  const { data: configOptions, isLoading: isConfigOptionsLoading } =
-    useConfigOptions();
   const { data: clusteredSettings = [], error: clusterError } =
     useClusteredSettings();
 
@@ -124,7 +136,10 @@ const Settings: FC = () => {
     { content: "Value" },
   ];
 
-  const configFields = toConfigFields(configOptions?.configs?.server ?? {});
+  // user keys are listed separately in the user group below
+  const configFields = serverConfigFields.filter(
+    (field) => !field.key.startsWith(USER_KEY_PREFIX),
+  );
 
   let lastCategory = "";
   const rows: MainTableRow[] = configFields
