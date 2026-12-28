@@ -49,7 +49,7 @@
     "formik": "2.4.9",
     "js-yaml": "5.5.1",
     "lodash.isequal": "4.5.0",
-    "node-forge": "1.4.4",
+    "node-forge": "1.5.0",
     "parse-prometheus-text-format": "1.1.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
