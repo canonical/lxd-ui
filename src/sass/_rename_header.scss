@@ -1,4 +1,12 @@
 .rename-header {
+  @include mobile {
+    flex-wrap: wrap;
+
+    .p-panel__title {
+      flex: 1 1 14rem;
+    }
+  }
+
   .p-panel__title {
     display: flex;
     flex-direction: column;
