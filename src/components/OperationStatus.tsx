@@ -13,9 +13,8 @@ const OperationStatus = () => {
     return null;
   }
 
-  const operationsStatus = isSmallScreen
-    ? `${runningOperations.length} ${pluralize("op", runningOperations.length)}...`
-    : `${runningOperations.length} ${pluralize("operation", runningOperations.length)} in progress...`;
+  const count = `${runningOperations.length} ${pluralize("operation", runningOperations.length)}`;
+  const operationsStatus = isSmallScreen ? count : `${count} in progress...`;
 
   return (
     <div className="operation-status" role="alert">

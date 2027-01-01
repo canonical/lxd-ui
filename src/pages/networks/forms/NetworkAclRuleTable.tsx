@@ -26,6 +26,7 @@ const NetworkAclRuleTable: FC<Props> = ({
   return (
     <MainTable
       className="network-acl-rule-table"
+      responsive
       sortable
       headers={[
         { content: "Action", sortKey: "action" },
